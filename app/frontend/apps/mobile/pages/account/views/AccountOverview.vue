@@ -39,9 +39,11 @@ useHeader({
 const session = useSessionStore()
 const user = toRef(session, 'user')
 
-const { modelCurrentLocale, localeOptions, isSavingLocale, translation } = useLocaleUpdate()
+const { modelCurrentLocale, localeOptions, isSavingLocale } = useLocaleUpdate()
 
 const hasVersionPermission = session.hasPermission('admin')
+
+const canUseDesktop = session.hasPermission(['ticket.agent', 'admin'])
 
 const productAboutQuery = new QueryHandler(
   useProductAboutQuery({
@@ -119,7 +121,7 @@ const { forceDesktop } = useForceDesktop()
         icon-bg="bg-pink"
         link="/account/avatar"
       >
-        {{ $t('Avatar') }}
+        {{ $t('Profile photo') }}
       </CommonSectionMenuLink>
       <CommonSectionMenuLink
         v-if="showInstallButton"
@@ -129,7 +131,10 @@ const { forceDesktop } = useForceDesktop()
       >
         {{ $t('Install App') }}
       </CommonSectionMenuLink>
+      <!-- WCL customization: the desktop app is for agents; employees who tap this stay stuck in
+        it on their phone, because the choice is remembered. -->
       <CommonSectionMenuLink
+        v-if="canUseDesktop"
         link="/"
         link-external
         :icon="{ name: 'desktop', size: 'base' }"
@@ -156,13 +161,6 @@ const { forceDesktop } = useForceDesktop()
         :no-options-label-translation="true"
         sorting="value"
       />
-
-      <template #help>
-        {{ $t('Did you know?') }}
-        <CommonLink class="text-blue" :link="translation.link" size="small" open-in-new-tab>
-          {{ $t('You can help translating Zammad.') }}
-        </CommonLink>
-      </template>
     </FormGroup>
 
     <CommonSectionMenu v-if="hasVersionPermission">

@@ -1,6 +1,7 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 import { renderComponent } from '#tests/support/components/index.ts'
+import { mockPermissions } from '#tests/support/mock-permissions.ts'
 
 import { TicketState } from '#shared/entities/ticket/types.ts'
 import { createDummyTicket } from '#shared/entities/ticket-article/__tests__/mocks/ticket.ts'
@@ -105,5 +106,31 @@ describe('ticket item display', () => {
         'Currently processing this ticket…',
       )
     })
+  })
+
+  // WCL customization: employees see the team and the status in words.
+  it('shows employees the team and a labelled status', () => {
+    mockPermissions(['ticket.customer'])
+
+    const view = renderComponent(TicketItem, {
+      props: {
+        entity: {
+          id: '54321',
+          number: '12345',
+          internalId: 1,
+          state: { name: TicketState.New },
+          title: 'Printer is out of toner',
+          customer: { fullname: 'Uma Example' },
+          group: { name: 'Facilities' },
+          stateColorCode: EnumTicketStateColorCode.Open,
+        } satisfies TicketItemData,
+      },
+      store: true,
+      router: true,
+    })
+
+    expect(view.getByText('#12345 · Facilities')).toBeInTheDocument()
+    expect(view.queryByText(/Uma Example/)).not.toBeInTheDocument()
+    expect(view.getByText('Received')).toBeInTheDocument()
   })
 })

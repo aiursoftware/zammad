@@ -40,6 +40,8 @@ module Wcl::Setup # rubocop:disable Metrics/ModuleLength
     notifications_via_graph
     phone_view_devices
     public_messages_only
+    product_name
+    priority_labels
     true
   end
 
@@ -1033,5 +1035,40 @@ module Wcl::Setup # rubocop:disable Metrics/ModuleLength
       preferences: { prio: 102, permission: ['admin.ui'] },
       frontend:    true,
     )
+  end
+
+  PRODUCT_NAME = 'WCL Support Desk'.freeze
+
+  # One name on every screen (sign-in, browser tab, emails). Only replaces Zammad's own defaults,
+  # so a name an admin chose stays.
+  def self.product_name
+    return if !Setting.get('product_name').to_s.start_with?('Zammad')
+
+    Setting.set('product_name', PRODUCT_NAME)
+  end
+
+  # Priorities show as words. The names stay "2 normal" etc., because code and imports look them
+  # up by name; only the English display text is changed (Admin > System > Translations).
+  PRIORITY_LABELS = {
+    '1 low'    => 'Low',
+    '2 normal' => 'Normal',
+    '3 high'   => 'High',
+    '4 urgent' => 'Urgent',
+  }.freeze
+
+  def self.priority_labels
+    PRIORITY_LABELS.each do |source, label|
+      translation = Translation.find_or_initialize_by(locale: 'en-us', source: source)
+      next if translation.persisted? && translation.target != source
+
+      if translation.new_record?
+        translation.is_synchronized_from_codebase = false
+        translation.created_by_id = 1
+      end
+      translation.updated_by_id = 1
+      translation.target_initial ||= source
+      translation.target = label
+      translation.save!
+    end
   end
 end

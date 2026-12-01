@@ -201,7 +201,7 @@ const { switchValue, toggleBetaUiSwitch } = useBetaUi()
     <!-- eslint-disable vue/no-v-html -->
     <div
       v-if="$c.maintenance_login && $c.maintenance_login_message"
-      class="mb-1 rounded-lg bg-green-500 px-4 py-2 text-sm text-white"
+      class="mb-1 rounded-lg bg-green-500 px-4 py-2 text-center text-sm text-white **:text-center!"
       v-html="$c.maintenance_login_message"
     ></div>
 

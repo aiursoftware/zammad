@@ -23,8 +23,9 @@ const variantClasses = computed(() => {
       if (props.transparentBackground) return ['text-blue']
       return ['bg-blue', 'text-white']
     case 'submit':
-      if (props.transparentBackground) return ['font-medium', 'text-yellow']
-      return ['bg-yellow', 'font-medium', 'text-black-full']
+      // WCL customization: WCL blue for the main action (Zammad: yellow).
+      if (props.transparentBackground) return ['font-semibold', 'text-blue']
+      return ['bg-blue', 'font-semibold', 'text-white']
     case 'danger':
       if (props.transparentBackground) return ['text-red-bright']
       return ['bg-red-dark', 'text-red-bright']

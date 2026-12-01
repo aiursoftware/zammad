@@ -167,9 +167,8 @@ const showError = (error: UserError) => {
     >
       {{ $t('Contact the administrator if you have any problems logging in.') }}
     </div>
-    <CommonLink link="/#login" class="leading-4 font-medium text-gray" @click="forceDesktop">
-      {{ $t('Continue to desktop') }}
-    </CommonLink>
+    <!-- WCL customization: no "Continue to desktop" here. Before signing in nobody knows who is
+      an agent, and an employee who taps it is kept on the desktop app; agents find it in Account. -->
     <nav
       v-if="links.length"
       class="mt-4 flex w-full max-w-md flex-wrap items-center justify-center gap-1"

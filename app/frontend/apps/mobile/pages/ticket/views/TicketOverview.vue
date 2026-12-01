@@ -15,6 +15,7 @@ import CommonLoader from '#mobile/components/CommonLoader/CommonLoader.vue'
 import CommonSelectPill from '#mobile/components/CommonSelectPill/CommonSelectPill.vue'
 import CommonTicketCreateLink from '#mobile/components/CommonTicketCreateLink/CommonTicketCreateLink.vue'
 import LayoutHeader from '#mobile/components/layout/LayoutHeader.vue'
+import { useIsEmployee } from '#mobile/composables/useIsEmployee.ts'
 import { useTicketOverviews } from '#mobile/entities/ticket/composables/useTicketOverviews.ts'
 
 import TicketList from '../components/TicketList/TicketList.vue'
@@ -47,6 +48,7 @@ const selectedOverviewLink = computed(() => {
 })
 
 const session = useSessionStore()
+const isEmployee = useIsEmployee()
 
 const hiddenColumns = computed(() => {
   if (session.hasPermission(['ticket.agent'])) return []
@@ -155,7 +157,7 @@ const showRefetch = ref(false)
         class="h-16 border-none first:px-0"
         back-avoid-home-button
         :refetch="showRefetch"
-        :title="__('Tickets')"
+        :title="isEmployee ? __('My requests') : __('Tickets')"
       >
         <template #after>
           <CommonTicketCreateLink class="justify-self-end text-base" />

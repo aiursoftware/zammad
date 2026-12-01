@@ -1,0 +1,6 @@
+/* WCL customization: the sign-in message (Admin > System > Maintenance > Login) is always
+   centered, whatever text or formatting is saved, so it lines up with the logo and the form. */
+.wcl-login-message,
+.wcl-login-message * {
+  text-align: center !important;
+}

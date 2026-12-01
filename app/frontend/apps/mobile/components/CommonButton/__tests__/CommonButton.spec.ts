@@ -65,7 +65,7 @@ describe('CommonButton.vue', () => {
     },
     {
       variant: 'submit',
-      classes: ['bg-yellow', 'font-medium', 'text-black-full'],
+      classes: ['bg-blue', 'font-semibold', 'text-white'],
     },
     {
       variant: 'danger',
@@ -92,7 +92,7 @@ describe('CommonButton.vue', () => {
     },
     {
       variant: 'submit',
-      classes: ['font-medium', 'text-yellow'],
+      classes: ['font-semibold', 'text-blue'],
     },
     {
       variant: 'danger',

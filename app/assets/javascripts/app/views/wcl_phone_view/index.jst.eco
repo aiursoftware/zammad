@@ -9,25 +9,46 @@
   <div class="wcl-phone-view-layout">
     <div class="wcl-phone-view-stage">
       <div class="wcl-phone-view-toolbar">
-        <div class="controls controls--select">
-          <select class="form-control js-device" aria-label="<%= @Ti('Device') %>">
-            <% for device, i in @devices: %>
-              <option value="<%= i %>" <% if i is @index: %>selected<% end %>><%= device.name %> (<%= device.width %>×<%= device.height %>)</option>
-            <% end %>
-          </select>
-          <%- @Icon('arrow-down', 'dropdown-arrow') %>
+        <div class="wcl-phone-view-device">
+          <div class="controls controls--select">
+            <select class="form-control js-device" aria-label="<%= @Ti('Device') %>">
+              <% for device, i in @devices: %>
+                <option value="<%= i %>" <% if i is @index: %>selected<% end %>><%= device.name %></option>
+              <% end %>
+            </select>
+            <%- @Icon('arrow-down', 'dropdown-arrow') %>
+          </div>
+          <span class="wcl-phone-view-dims"><%= @width %> × <%= @height %></span>
         </div>
-        <button class="btn js-rotate"><% if @landscape: %><%- @T('Portrait') %><% else: %><%- @T('Landscape') %><% end %></button>
-        <button class="btn js-reload"><%- @T('Reload') %></button>
-        <a class="btn" href="<%= @url %>" target="_blank" rel="noopener"><%- @T('Open in new tab') %></a>
+
+        <div class="wcl-phone-view-actions" role="toolbar" aria-label="<%= @Ti('Preview') %>">
+          <button class="wcl-phone-view-action js-rotate <% if @landscape: %>is-active<% end %>" title="<%= @Ti('Rotate the phone') %>" aria-pressed="<%= if @landscape then 'true' else 'false' %>">
+            <%- @Icon('switchView') %><span><% if @landscape: %><%- @T('Portrait') %><% else: %><%- @T('Landscape') %><% end %></span>
+          </button>
+          <button class="wcl-phone-view-action js-reload" title="<%= @Ti('Reload the page shown in the phone') %>">
+            <%- @Icon('reload') %><span><%- @T('Reload') %></span>
+          </button>
+          <button class="wcl-phone-view-action js-reset" title="<%= @Ti('Go back to the mobile app if the preview switched to the desktop app') %>">
+            <%- @Icon('mobile') %><span><%- @T('Back to mobile app') %></span>
+          </button>
+          <span class="wcl-phone-view-divider" aria-hidden="true"></span>
+          <button class="wcl-phone-view-action js-fullscreen" title="<%= @Ti('Show the phone full screen (Esc to leave)') %>">
+            <%- @Icon('zoom-in') %><span><%- @T('Full screen') %></span>
+          </button>
+          <a class="wcl-phone-view-action" href="<%= @url %>" target="_blank" rel="noopener" title="<%= @Ti('Open the mobile app in a new browser tab') %>">
+            <%- @Icon('external') %><span><%- @T('New tab') %></span>
+          </a>
+        </div>
       </div>
 
       <div class="wcl-phone-view-holder js-phoneHolder">
+        <button class="wcl-phone-view-action wcl-phone-view-exit js-fullscreen" title="<%= @Ti('Leave full screen (Esc)') %>">
+          <%- @Icon('zoom-out') %><span><%- @T('Exit full screen') %></span>
+        </button>
         <div class="wcl-phone js-phone" style="width: <%= @width + 24 %>px; height: <%= @height + 24 %>px">
           <iframe class="wcl-phone-screen js-frame" src="/mobile" title="<%= @Ti('Phone View') %>" style="width: <%= @width %>px; height: <%= @height %>px"></iframe>
         </div>
       </div>
-      <p class="text-muted wcl-phone-view-size"><%= @width %> × <%= @height %> px</p>
     </div>
 
     <div class="wcl-phone-view-devices">

@@ -91,7 +91,7 @@ const scrollDown = () => {
           <FormKit
             v-if="canSave"
             variant="submit"
-            input-class="font-medium text-base px-4 py-1 !text-black formkit-variant-primary:bg-yellow rounded select-none"
+            input-class="font-medium text-base px-4 py-1 rounded select-none"
             wrapper-class="flex justify-center items-center"
             type="button"
             form="form-ticket-edit"

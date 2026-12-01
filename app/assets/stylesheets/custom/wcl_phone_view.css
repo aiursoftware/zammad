@@ -9,23 +9,152 @@
 .wcl-phone-view-stage {
   flex: 1 1 420px;
   min-width: 0;
+  container: wcl-phone-stage / inline-size;
 }
 
 .wcl-phone-view-toolbar {
   display: flex;
-  gap: 8px;
   flex-wrap: wrap;
   align-items: center;
-  margin-bottom: 16px;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--background-secondary);
 }
 
-.wcl-phone-view-toolbar .controls--select {
-  min-width: 280px;
+.wcl-phone-view-device {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.wcl-phone-view-device .controls--select {
+  flex: 1 1 auto;
+  max-width: 300px;
+  margin: 0;
+}
+
+.wcl-phone-view-dims {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--background-primary);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.wcl-phone-view-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+
+.wcl-phone-view-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-normal);
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.wcl-phone-view-action .icon {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  opacity: 0.75;
+}
+
+.wcl-phone-view-action:hover,
+.wcl-phone-view-action:focus-visible {
+  background: var(--background-modifier-hover, rgba(127, 127, 127, 0.15));
+  color: var(--text-normal);
+  text-decoration: none;
+}
+
+.wcl-phone-view-action:hover .icon {
+  opacity: 1;
+}
+
+.wcl-phone-view-action:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 1px;
+}
+
+.wcl-phone-view-action.is-active {
+  background: var(--background-primary);
+  color: var(--highlight);
+}
+
+.wcl-phone-view-action.is-active .icon {
+  opacity: 1;
+}
+
+.wcl-phone-view-divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 6px;
+  background: var(--border);
+}
+
+/* Narrow column: icons only; the title shows what each button does. */
+@container wcl-phone-stage (max-width: 760px) {
+  .wcl-phone-view-action span {
+    display: none;
+  }
+
+  .wcl-phone-view-action {
+    padding: 0 9px;
+  }
 }
 
 .wcl-phone-view-holder {
   display: flex;
   justify-content: center;
+}
+
+.wcl-phone-view-holder:fullscreen {
+  align-items: center;
+  background: #0b0f14;
+}
+
+.wcl-phone-view-exit {
+  display: none;
+}
+
+.wcl-phone-view-holder:fullscreen .wcl-phone-view-exit {
+  display: inline-flex;
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e6e9ee;
+}
+
+.wcl-phone-view-holder:fullscreen .wcl-phone-view-exit span {
+  display: inline;
+}
+
+.wcl-phone-view-holder:fullscreen .wcl-phone {
+  transform-origin: center center;
 }
 
 .wcl-phone {
@@ -41,11 +170,6 @@
   border: 0;
   border-radius: 26px;
   background: #fff;
-}
-
-.wcl-phone-view-size {
-  margin-top: 8px;
-  text-align: center;
 }
 
 .wcl-phone-view-devices {

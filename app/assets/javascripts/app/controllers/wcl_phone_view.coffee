@@ -8,6 +8,8 @@ class WclPhoneView extends App.ControllerSubContent
     'change .js-device':        'selectDevice'
     'click .js-rotate':         'rotate'
     'click .js-reload':         'reload'
+    'click .js-reset':          'reset'
+    'click .js-fullscreen':     'fullscreen'
     'click .js-removeDevice':   'removeDevice'
     'submit .js-addDevice':     'addDevice'
 
@@ -18,9 +20,13 @@ class WclPhoneView extends App.ControllerSubContent
     super
     @landscape   = false
     @subscribeId = App.Setting.subscribe(@render, initFetch: true, clear: false)
+    $(document).on('fullscreenchange.wclPhoneView', @fitToSpace)
+    $(window).on('resize.wclPhoneView', @fitToSpace)
 
   release: =>
     App.Setting.unsubscribe(@subscribeId)
+    $(document).off('.wclPhoneView')
+    $(window).off('.wclPhoneView')
 
   devices: ->
     list = App.Config.get(SETTING)
@@ -52,13 +58,25 @@ class WclPhoneView extends App.ControllerSubContent
     @fitToSpace()
 
   # Scales the phone down when it is taller than the window, so it is shown whole.
+  #   In full screen it is scaled to fill the screen (up or down).
   fitToSpace: =>
-    frame = @$('.js-phone')
+    frame  = @$('.js-phone')
+    holder = @$('.js-phoneHolder')
     return if !frame.length
+
+    if document.fullscreenElement && document.fullscreenElement is holder.get(0)
+      scale = Math.min(
+        (window.innerHeight - 32) / frame.outerHeight(),
+        (window.innerWidth - 32) / frame.outerWidth()
+      )
+      frame.css('transform', "scale(#{scale})")
+      holder.css('height', '')
+      return
+
     available = $(window).height() - frame.offset().top - 40
-    scale     = Math.min(1, available / frame.outerHeight())
+    scale     = Math.min(1, available / frame.outerHeight(), holder.width() / frame.outerWidth())
     frame.css('transform', "scale(#{scale})")
-    @$('.js-phoneHolder').css('height', frame.outerHeight() * scale)
+    holder.css('height', frame.outerHeight() * scale)
 
   selectDevice: (e) =>
     App.LocalStorage.set(STORE_KEY, $(e.currentTarget).val())
@@ -74,6 +92,25 @@ class WclPhoneView extends App.ControllerSubContent
     e.preventDefault()
     frame = @$('.js-frame').get(0)
     frame.src = frame.src if frame
+
+  # Brings the preview back to the mobile app. Tapping "Continue to desktop app" inside the
+  #   preview saves forceDesktopApp in this browser, after which /mobile always goes to the
+  #   desktop app; clear it and load /mobile again.
+  reset: (e) =>
+    e.preventDefault()
+    try window.localStorage.removeItem('forceDesktopApp')
+    App.LocalStorage.delete('forceDesktopApp')
+    frame = @$('.js-frame').get(0)
+    frame.src = '/mobile' if frame
+
+  fullscreen: (e) =>
+    e.preventDefault()
+    holder = @$('.js-phoneHolder').get(0)
+    return if !holder?.requestFullscreen
+    if document.fullscreenElement
+      document.exitFullscreen()
+    else
+      holder.requestFullscreen()
 
   removeDevice: (e) =>
     e.preventDefault()

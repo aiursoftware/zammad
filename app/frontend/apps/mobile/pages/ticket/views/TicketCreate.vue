@@ -1,6 +1,7 @@
 <!-- Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/ -->
 
 <script setup lang="ts">
+import { createMessage } from '@formkit/core'
 import { useEventListener } from '@vueuse/core'
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { onBeforeRouteLeave, useRouter } from 'vue-router'
@@ -347,11 +348,113 @@ const ticketArticleMessageSection = getFormSchemaGroupSection(
   ],
 )
 
-const customerSchema = [
-  ticketTitleSection,
-  ticketMetaInformationSection,
-  ticketArticleMessageSection,
-]
+// WCL customization: employees (customer role) get two steps in their own words: what and where
+//   first, then the description. A title alone was a whole step, and "Group" meant nothing to them.
+const customerDetailsSection = getFormSchemaGroupSection(
+  'ticketDetails',
+  __('What do you need help with?'),
+  [
+    {
+      isLayout: true,
+      component: 'FormGroup',
+      children: [
+        {
+          name: 'ticket_duplicate_detection',
+          type: 'hidden',
+          value: {
+            count: 0,
+            items: [],
+          },
+        },
+        {
+          name: 'group_id',
+          screen: 'create_middle',
+          entity: EnumObjectManagerObjects.Ticket,
+          label: __('Team'),
+        },
+        {
+          name: 'title',
+          required: true,
+          screen: 'create_top',
+          entity: EnumObjectManagerObjects.Ticket,
+          label: __('Short summary'),
+          props: {
+            placeholder: __('e.g. Printer on the 2nd floor is out of toner'),
+            // Enter goes to the next step rather than submitting the whole form.
+            onSubmit: () => moveStep(),
+          },
+        },
+        {
+          screen: 'create_top',
+          entity: EnumObjectManagerObjects.Ticket,
+        },
+      ],
+    },
+    {
+      isLayout: true,
+      component: 'FormGroup',
+      children: [
+        {
+          screen: 'create_middle',
+          entity: EnumObjectManagerObjects.Ticket,
+        },
+      ],
+    },
+    {
+      isLayout: true,
+      component: 'FormGroup',
+      children: [
+        {
+          screen: 'create_bottom',
+          entity: EnumObjectManagerObjects.Ticket,
+        },
+      ],
+    },
+  ],
+)
+
+const customerMessageSection = getFormSchemaGroupSection('ticketArticleMessage', __('Tell us more'), [
+  {
+    isLayout: true,
+    component: 'FormGroup',
+    children: [
+      {
+        name: 'body',
+        screen: 'create_top',
+        entity: EnumObjectManagerObjects.TicketArticle,
+        label: __('Describe the problem'),
+        props: {
+          extensionSet: 'reduced',
+          placeholder: __('What happened, where, and since when?'),
+          meta: {
+            mentionText: {
+              customerNodeName: 'customer_id',
+              groupNodeName: 'group_id',
+            },
+          },
+        },
+        triggerFormUpdater: false,
+      },
+    ],
+  },
+  {
+    isLayout: true,
+    component: 'FormGroup',
+    children: [
+      {
+        type: 'file',
+        name: 'attachments',
+        label: __('Attachment'),
+        labelSrOnly: true,
+        props: {
+          multiple: true,
+        },
+      },
+    ],
+  },
+])
+
+const customerSchema = [customerDetailsSection, customerMessageSection]
 
 const agentSchema = [
   ticketTitleSection,
@@ -390,11 +493,46 @@ const submitButtonDisabled = computed(() => {
   )
 })
 
-const moveStep = () => {
+// WCL customization: stay on a step until its required fields are filled and show what is
+//   missing there, instead of a small error count on the stepper once the user has moved on.
+const showStepErrors = (stepName: string) => {
+  node.value?.at(stepName)?.walk((fieldNode) => {
+    fieldNode.store.set(createMessage({ key: 'submitted', value: true, visible: false }))
+  })
+}
+
+const moveStep = async () => {
   if (activeStep.value === lastStepName.value) {
     formSubmit()
     return
   }
+
+  // Agents may skip ahead and come back, as in Zammad.
+  if (!isTicketCustomer.value) {
+    setMultiStep()
+    return
+  }
+
+  const stepName = activeStep.value
+  const isStepValid = async () => {
+    await node.value?.at(stepName)?.settled
+    await nextTick()
+    return allSteps.value[stepName]?.valid !== false
+  }
+
+  // Text fields commit their value 300 ms after the last keystroke (formUpdaterTrigger "delayed"),
+  //   so a quick tap on Continue can come before the field knows it is filled.
+  if (!(await isStepValid())) {
+    await new Promise((resolve) => {
+      setTimeout(resolve, 350)
+    })
+
+    if (!(await isStepValid())) {
+      showStepErrors(stepName)
+      return
+    }
+  }
+
   setMultiStep()
 }
 
@@ -493,9 +631,9 @@ export default {
     class="h-16!"
     :style="stickyStyles.header"
     back-url="/"
-    :title="__('Create ticket')"
+    :title="isTicketCustomer ? __('New request') : __('Create ticket')"
   >
-    <template #after>
+    <template v-if="!isTicketCustomer" #after>
       <CommonButton
         variant="submit"
         form="ticket-create"
@@ -541,8 +679,20 @@ export default {
       input-class="py-2 px-4 w-full h-14 text-lg rounded-xl select-none"
       @click="moveStep()"
     >
-      {{ lastStepName === activeStep ? $t('Create ticket') : $t('Continue') }}
+      <template v-if="lastStepName !== activeStep">{{ $t('Continue') }}</template>
+      <template v-else-if="isTicketCustomer">{{ $t('Send request') }}</template>
+      <template v-else>{{ $t('Create ticket') }}</template>
     </FormKit>
     <CommonStepper v-model="activeStep" :steps="allSteps" class="mt-4 mb-8 px-8" />
   </footer>
 </template>
+
+<style scoped>
+/* WCL customization: text and date fields get a visible box, so they read as something to type
+   in rather than a label with a hint (e.g. Location, Target date). */
+:deep(.absolute-floating-input .formkit-wrapper) {
+  margin-block: 0.375rem;
+  border-radius: 0.5rem;
+  background-color: rgb(255 255 255 / 0.06);
+}
+</style>

@@ -108,8 +108,16 @@ const haveUnread = computed(() => (unseenCount.value ? unseenCount.value > 0 : f
         @seen="runSeenNotification"
       />
 
-      <div v-if="!notifications.length" class="px-4 py-3 text-center text-base">
-        {{ $t('No entries') }}
+      <!-- WCL customization: say what will show up here, not just that the list is empty. -->
+      <div
+        v-if="!notifications.length"
+        class="flex flex-col items-center gap-2 px-6 py-16 text-center"
+      >
+        <CommonIcon name="notification-subscribed" size="large" class="text-gray" decorative />
+        <p class="text-lg font-semibold">{{ $t('No notifications yet') }}</p>
+        <p class="text-base text-gray">
+          {{ $t('When someone replies to your request or its status changes, you will see it here.') }}
+        </p>
       </div>
 
       <!-- TODO: Add some better solution when mark as seen is running.

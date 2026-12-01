@@ -18,7 +18,8 @@ beforeEach(() => {
 })
 
 describe('testing login public links', () => {
-  it('always renders a single link to desktop app', async () => {
+  // WCL customization: agents switch to the desktop app from Account, after signing in.
+  it('does not offer the desktop app before signing in', async () => {
     const publicLinkQuery = mockPublicLinks([])
     mockPublicLinksSubscription()
 
@@ -26,10 +27,7 @@ describe('testing login public links', () => {
 
     await waitUntilApisResolved(publicLinkQuery)
 
-    const link = view.getByText('Continue to desktop')
-
-    expect(link).toHaveAttribute('href', '/#login')
-    expect(link).not.toHaveAttribute('target', '_blank')
+    expect(view.queryByText('Continue to desktop')).not.toBeInTheDocument()
   })
 
   it('renders all public links correctly', async () => {

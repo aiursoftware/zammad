@@ -14,6 +14,8 @@ import { useLocaleStore } from '#shared/stores/locale.ts'
 import CommonTicketEscalationIndicator from '#mobile/components/CommonTicketEscalationIndicator/CommonTicketEscalationIndicator.vue'
 import CommonTicketPriorityIndicator from '#mobile/components/CommonTicketPriorityIndicator/CommonTicketPriorityIndicator.vue'
 import CommonTicketStateIndicator from '#mobile/components/CommonTicketStateIndicator/CommonTicketStateIndicator.vue'
+import { employeeStateLabel } from '#mobile/components/Ticket/employeeStateLabel.ts'
+import { useIsEmployee } from '#mobile/composables/useIsEmployee.ts'
 
 interface Props {
   ticket: TicketById
@@ -40,6 +42,15 @@ const customer = computed(() => {
 })
 
 const hasCustomerLine = computed(() => Boolean(customer.value || props.ticket.organization))
+
+// WCL customization: employees see who has their request instead of their own name.
+const isEmployee = useIsEmployee()
+
+const handler = computed(() => {
+  const { owner } = props.ticket
+  if (!owner || isSystemUser(owner)) return ''
+  return [owner.firstname, owner.lastname].filter(Boolean).join(' ')
+})
 </script>
 
 <template>
@@ -68,7 +79,10 @@ const hasCustomerLine = computed(() => Boolean(customer.value || props.ticket.or
           class="overflow-hidden ltr:mr-1 rtl:ml-1"
           :class="{ 'ltr:-ml-1 rtl:-mr-1': ticket.organization, 'pt-1.75': !hasCustomerLine }"
         >
-          <div v-if="hasCustomerLine" class="flex text-sm/4 text-gray-100">
+          <div v-if="isEmployee && ticket.group" class="truncate text-sm/4 text-gray-100">
+            {{ ticket.group.name }}
+          </div>
+          <div v-else-if="hasCustomerLine" class="flex text-sm/4 text-gray-100">
             <div
               class="truncate"
               :class="{
@@ -95,11 +109,15 @@ const hasCustomerLine = computed(() => Boolean(customer.value || props.ticket.or
             />
             <CommonTicketStateIndicator
               :color-code="ticket.stateColorCode"
-              :label="ticket.state.name"
+              :label="isEmployee ? employeeStateLabel(ticket.state.name) : ticket.state.name"
               pill
             />
             <CommonTicketPriorityIndicator v-if="isTicketAgent" :priority="ticket.priority" />
           </div>
+          <p v-if="isEmployee" class="mt-2 text-sm text-gray-100">
+            <template v-if="handler">{{ $t('Handled by %s', handler) }}</template>
+            <template v-else>{{ $t('Waiting for someone in the team to pick it up') }}</template>
+          </p>
         </div>
         <CommonIcon
           :name="`chevron-${locale.localeData?.dir === 'rtl' ? 'left' : 'right'}`"

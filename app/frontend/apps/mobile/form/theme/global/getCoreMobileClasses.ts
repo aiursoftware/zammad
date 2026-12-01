@@ -13,7 +13,8 @@ const addButtonVariants = (classes: Classes = {}): Classes => {
   return extendClasses(classes, {
     wrapper: 'relative',
     input:
-      'formkit-variant-primary:bg-blue formkit-variant-submit:text-black formkit-variant-submit:bg-yellow formkit-variant-submit:font-medium formkit-variant-danger:bg-red-dark formkit-variant-danger:text-red-bright bg-transparent text-white',
+      // WCL customization: one primary colour (WCL blue) for every main action; Zammad uses yellow for submit.
+      'formkit-variant-primary:bg-blue formkit-variant-submit:text-white formkit-variant-submit:bg-blue formkit-variant-submit:font-semibold formkit-variant-danger:bg-red-dark formkit-variant-danger:text-red-bright bg-transparent text-white',
   })
 }
 

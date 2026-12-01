@@ -328,12 +328,27 @@ describe('Creating new ticket as customer', () => {
     })
   })
 
-  it('shows 3 steps for customers', async () => {
+  // WCL customization: two steps for employees, and they stay on a step until it is complete.
+  it('shows 2 steps for customers', async () => {
     const { view } = await visitTicketCreate()
 
-    checkShownSteps(view, ['1', '2', '3'])
+    checkShownSteps(view, ['1', '2'])
 
-    expect(view.queryByRole('button', { name: '4' })).not.toBeInTheDocument()
+    expect(view.queryByRole('button', { name: '3' })).not.toBeInTheDocument()
+  })
+
+  it('keeps customers on the step until its required fields are filled', async () => {
+    const { mockFormUpdater, view } = await visitTicketCreate()
+
+    await waitUntil(() => mockFormUpdater.calls.resolve)
+
+    await nextStep(view)
+
+    expect(
+      await view.findAllByText('This field is required.', undefined, { timeout: 2000 }),
+    ).not.toHaveLength(0)
+
+    expect(view.getByText('Tell us more').closest('section')).toHaveStyle({ display: 'none' })
   })
 
   it('redirects to the error page if ticket creation is turned off', async () => {
@@ -357,11 +372,9 @@ describe('Creating new ticket as customer', () => {
 
     const { mockFormUpdater, view } = await visitTicketCreate()
 
-    await view.events.type(view.getByLabelText('Title'), 'Foobar')
+    await view.events.type(view.getByLabelText('Short summary'), 'Foobar')
 
     await waitUntil(() => mockFormUpdater.calls.resolve)
-
-    await nextStep(view)
 
     expect(view.queryByLabelText('Organization')).not.toBeInTheDocument()
   })
@@ -377,11 +390,9 @@ describe('Creating new ticket as customer', () => {
 
     const { mockFormUpdater, view } = await visitTicketCreate()
 
-    await view.events.type(view.getByLabelText('Title'), 'Foobar')
+    await view.events.type(view.getByLabelText('Short summary'), 'Foobar')
 
     await waitUntil(() => mockFormUpdater.calls.resolve)
-
-    await nextStep(view)
 
     expect(view.queryByLabelText('Organization')).toBeInTheDocument()
   })
@@ -394,7 +405,7 @@ describe('Creating new ticket as customer', () => {
     await view.events.click(view.getByLabelText('Go home'))
 
     await waitFor(() => {
-      expect(view.queryByText('Additional information')).not.toBeInTheDocument()
+      expect(view.queryByText('What do you need help with?')).not.toBeInTheDocument()
     })
 
     expect(view.queryByText('Confirm dialog')).not.toBeInTheDocument()

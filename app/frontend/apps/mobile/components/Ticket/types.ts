@@ -19,6 +19,9 @@ export interface TicketItemData {
   customer?: {
     fullname?: Maybe<string>
   }
+  group?: Maybe<{
+    name?: Maybe<string>
+  }>
   updatedAt?: string
   updatedBy?: Maybe<{
     id: string

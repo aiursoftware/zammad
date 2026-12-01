@@ -6,7 +6,9 @@ import { computed, toRef } from 'vue'
 import CommonTicketPriorityIndicator from '#mobile/components/CommonTicketPriorityIndicator/CommonTicketPriorityIndicator.vue'
 import CommonTicketStateIndicator from '#mobile/components/CommonTicketStateIndicator/CommonTicketStateIndicator.vue'
 import { useEditedBy } from '#mobile/composables/useEditedBy.ts'
+import { useIsEmployee } from '#mobile/composables/useIsEmployee.ts'
 
+import { employeeStateLabel } from './employeeStateLabel.ts'
 import { type TicketItemData } from './types.ts'
 
 export interface Props {
@@ -24,11 +26,18 @@ const customer = computed(() => {
   if (fullname === '-') return ''
   return fullname
 })
+
+// WCL customization: employees see their own requests only, so the row names the team handling it
+//   instead of their own name, and spells out the status.
+const isEmployee = useIsEmployee()
+const subline = computed(() => (isEmployee.value ? props.entity.group?.name : customer.value))
 </script>
 
 <template>
   <div class="flex cursor-pointer ltr:pr-3 rtl:pl-3">
-    <div class="flex w-14 items-center justify-center">
+    <!-- Employees get the status as a labelled pill below the title instead. -->
+    <div v-if="isEmployee" class="w-4" />
+    <div v-else class="flex w-14 items-center justify-center">
       <CommonIcon
         v-if="entity.aiAgentRunning"
         role="status"
@@ -48,9 +57,9 @@ const customer = computed(() => {
       <div class="flex-1 truncate">
         <span>
           #{{ entity.number }}
-          <template v-if="customer">
+          <template v-if="subline">
             ·
-            {{ customer }}
+            {{ subline }}
           </template>
         </span>
         <span class="mb-1 line-clamp-3 text-lg/5 font-bold whitespace-normal">
@@ -58,6 +67,13 @@ const customer = computed(() => {
             {{ entity.title }}
           </slot>
         </span>
+        <CommonTicketStateIndicator
+          v-if="isEmployee"
+          class="mb-1 w-fit"
+          :color-code="entity.stateColorCode"
+          :label="employeeStateLabel(entity.state.name)"
+          pill
+        />
         <div v-if="stringUpdated" data-test-id="stringUpdated" class="truncate text-gray">
           {{ stringUpdated }}
         </div>

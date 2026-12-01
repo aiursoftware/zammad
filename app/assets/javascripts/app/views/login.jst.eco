@@ -7,7 +7,7 @@
         <div class="hero-unit alert alert--danger js-maintenanceMode"><%- @T('Zammad is currently in maintenance mode. Only administrators can log in. Please wait until the maintenance window is over.') %></div>
       <% end %>
       <% if @C('maintenance_login') && @C('maintenance_login_message'): %>
-        <div class="hero-unit alert alert--success js-maintenanceLogin"><%- @C('maintenance_login_message') %></div>
+        <div class="hero-unit alert alert--success wcl-login-message js-maintenanceLogin"><%- @C('maintenance_login_message') %></div>
       <% end %>
 
       <% user_show_password_login = @C('user_show_password_login') || _.isEmpty(@auth_providers) %>
@@ -87,6 +87,31 @@
             <% end %>
           </div>
         <% end %>
+      </div>
+
+      <%# WCL customization: QR code to open the support desk on a phone (hidden on small screens). %>
+      <div class="wcl-login-qr">
+        <div class="wcl-login-qr-head">
+          <img class="wcl-login-qr-code" src="/assets/images/wcl-support-desk-qr.png" alt="<%- @Ti('QR code for %s', @C('product_name')) %>" width="112" height="112">
+          <div class="wcl-login-qr-text">
+            <strong><%- @T('Get the app on your phone') %></strong>
+            <span><%- @T('No app store needed. It takes less than a minute.') %></span>
+          </div>
+        </div>
+        <ol class="wcl-login-qr-steps">
+          <li><%- @T('Scan this code with your phone camera and open the link.') %></li>
+          <li><%- @T('Sign in with your work account.') %></li>
+          <li>
+            <%- @T('Add it to your home screen:') %>
+            <dl>
+              <dt><%- @T('iPhone') %></dt>
+              <dd><%- @T('In Safari, tap |Share| (the square with an arrow), then |Add to Home Screen|.') %></dd>
+              <dt><%- @T('Android') %></dt>
+              <dd><%- @T('In Chrome, tap the menu |⋮|, then |Install app| or |Add to Home screen|.') %></dd>
+            </dl>
+          </li>
+        </ol>
+        <p class="wcl-login-qr-note"><%- @T('The %s icon then opens the app full screen, like any other app.', @C('product_name')) %></p>
       </div>
 
       <div class="js-footer">

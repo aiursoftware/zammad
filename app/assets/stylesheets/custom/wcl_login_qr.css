@@ -1,0 +1,89 @@
+/* WCL customization: QR code on the sign-in page to open the support desk on a phone. */
+.wcl-login-qr {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+
+  /* Same width as the sign-in box above, which the centred column sizes itself to. */
+  width: 430px;
+  max-width: 100%;
+  margin: 0 0 28px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--wcl-radius, 0);
+  background: var(--background-secondary);
+  text-align: left;
+}
+
+.wcl-login-qr-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.wcl-login-qr-steps {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text-normal);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.wcl-login-qr-steps li + li {
+  margin-top: 4px;
+}
+
+.wcl-login-qr-steps dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  margin: 6px 0 0;
+}
+
+.wcl-login-qr-steps dt {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.wcl-login-qr-steps dd {
+  margin: 0;
+}
+
+.wcl-login-qr .wcl-login-qr-note {
+  margin: 0;
+  text-align: left;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.wcl-login-qr-code {
+  flex: none;
+  width: 112px;
+  height: 112px;
+  padding: 6px;
+  border-radius: 4px;
+  background: #fff; /* scanners need a light quiet zone around the code, in both themes */
+}
+
+.wcl-login-qr-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.wcl-login-qr-text strong {
+  color: var(--text-normal);
+  font-size: 14px;
+}
+
+/* On a phone you cannot scan your own screen. */
+@media (max-width: 760px) {
+  .wcl-login-qr {
+    display: none;
+  }
+}
