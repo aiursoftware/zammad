@@ -25,6 +25,7 @@ const notificationCount = computed(() => {
       </CommonLink>
       <CommonLink
         link="/notifications"
+        :aria-label="$t('Notifications')"
         exact-active-class="text-blue"
         class="relative flex flex-1 justify-center"
       >

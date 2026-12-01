@@ -16,7 +16,8 @@ class MobileController < ApplicationController
       layout:       false,
       json:         {
         id:               '/mobile/',
-        short_name:       'Zammad',
+        # WCL customization: the name under the icon on the home screen.
+        short_name:       Setting.get('product_name').presence || 'Zammad',
         name:             name,
         # TODO
         # dir: "ltr",

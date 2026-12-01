@@ -26,7 +26,9 @@ export const useEditedBy = (entity: Ref<Entity>) => {
     const { updatedBy } = entity.value
     if (!updatedBy) return ''
 
-    return userDisplayName(updatedBy)
+    const name = userDisplayName(updatedBy)
+    // The system user (e.g. a change by a trigger) is called "-"; "edited … by -" reads as an error.
+    return name === '-' ? '' : name
   })
 
   const date = computed(() => {

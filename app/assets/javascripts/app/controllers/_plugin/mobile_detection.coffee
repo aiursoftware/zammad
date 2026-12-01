@@ -40,7 +40,16 @@ class App.MobileDetection
   #   - the system was already initialized
   #   - on mobile device
   #   - not forcing desktop view.
+  # WCL customization: account pages the mobile app does not have (password reset, sign-up, email
+  #   verification, admin password login) open here without a redirect, so the mobile app can link
+  #   to them without switching the phone to the desktop app for good.
+  @DESKTOP_ONLY_PAGES = /^#(password_reset|signup|email_verify|admin_password_auth)/
+
+  @isDesktopOnlyPage: =>
+    @DESKTOP_ONLY_PAGES.test(window.location.hash)
+
   @autoRedirectToMobile: =>
+    return if @isDesktopOnlyPage()
     @redirectToMobile() if @isSystemInitialized() and @isMobile() and !@isForcingDesktopView()
 
 class App.MobileDetectionWorker

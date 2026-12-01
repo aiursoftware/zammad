@@ -35,7 +35,8 @@ class Reporting extends App.ControllerAppContent
       @params = paramsRaw
       return @params
 
-    @params.timeRange = 'year'
+    # WCL customization: managers look at this month first; the year view squeezes it into one point.
+    @params.timeRange = 'month'
     current           = new Date()
     currentDay        = current.getDate()
     currentMonth      = current.getMonth() + 1
@@ -142,8 +143,8 @@ class Graph extends App.Controller
     @lastParams = $.extend(true, {}, @params)
 
     @draw(dataNew)
-    t = new Date
-    @el.find('#download-chart').html(t.toString())
+    # WCL customization: "Updated 30/11/2026 16:37" in the user's format, not the raw JS date string.
+    @el.find('#download-chart').text(App.i18n.translateInline('Updated %s', App.i18n.translateTimestamp(new Date().toISOString())))
     if @downloadWidget
       @downloadWidget.update(
         config: @config

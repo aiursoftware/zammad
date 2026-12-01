@@ -9,7 +9,6 @@ import { useClearFormInput } from '#shared/components/Form/composables/useClearF
 import Form from '#shared/components/Form/Form.vue'
 import type { FormSubmitData } from '#shared/components/Form/types.ts'
 import { useForm } from '#shared/components/Form/useForm.ts'
-import { useForceDesktop } from '#shared/composables/useForceDesktop.ts'
 import type { LoginCredentials } from '#shared/entities/two-factor/types.ts'
 import UserError from '#shared/errors/UserError.ts'
 import { defineFormSchema } from '#shared/form/defineFormSchema.ts'
@@ -28,7 +27,6 @@ const emit = defineEmits<{
   ]
 }>()
 
-const { forceDesktop } = useForceDesktop()
 
 const loginSchema = defineFormSchema([
   {
@@ -75,9 +73,10 @@ const loginSchema = defineFormSchema([
         isLayout: true,
         component: 'CommonLink',
         props: {
-          class: 'text-right text-white text-sm',
+          // WCL customization: a taller tap area, and no forceDesktop (the desktop app no longer
+          //   redirects its account pages, see App.MobileDetection.isDesktopOnlyPage).
+          class: 'py-3 text-right text-white text-sm',
           link: '/#password_reset',
-          onClick: forceDesktop,
         },
         children: '$t("Forgot password?")',
       },
@@ -144,8 +143,7 @@ const sendCredentials = (formData: FormSubmitData<LoginCredentials>) => {
         <span class="ltr:mr-1 rtl:ml-1">{{ $t('New user?') }}</span>
         <CommonLink
           link="/#signup"
-          class="cursor-pointer text-sm text-blue underline select-none"
-          @click="forceDesktop"
+          class="cursor-pointer py-3 text-sm text-blue underline select-none"
         >
           {{ $t('Register') }}
         </CommonLink>

@@ -85,7 +85,9 @@ const headerClass = computed(() => {
       class="flex items-center justify-self-end text-base"
     >
       <slot name="after" :data="{ actionButtonProps }">
+        <!-- WCL customization: no empty, unnamed button when a page has an action but no title. -->
         <CommonButton
+          v-if="actionTitle"
           v-bind="{
             variant: 'primary',
             transparentBackground: true,

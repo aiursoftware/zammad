@@ -11,7 +11,6 @@ import {
 import useLoginTwoFactor from '#shared/composables/authentication/useLoginTwoFactor.ts'
 import { useThirdPartyAuthentication } from '#shared/composables/authentication/useThirdPartyAuthentication.ts'
 import { useThirdPartyAuthenticationAutoRedirect } from '#shared/composables/authentication/useThirdPartyAuthenticationAutoRedirect.ts'
-import { useForceDesktop } from '#shared/composables/useForceDesktop.ts'
 import { usePublicLinks } from '#shared/composables/usePublicLinks.ts'
 import type UserError from '#shared/errors/UserError.ts'
 import { EnumPublicLinksScreen } from '#shared/graphql/types.ts'
@@ -69,7 +68,6 @@ const showPasswordLogin = computed(
   () => application.config.user_show_password_login || !hasEnabledProviders.value,
 )
 
-const { forceDesktop } = useForceDesktop()
 
 const finishLogin = () => {
   const { redirect: redirectUrl } = route.query
@@ -157,7 +155,7 @@ const showError = (error: UserError) => {
           )
         }}
       </p>
-      <CommonLink link="/#admin_password_auth" class="font-medium text-gray" @click="forceDesktop">
+      <CommonLink link="/#admin_password_auth" class="font-medium text-gray">
         {{ $t('Request the password login here.') }}
       </CommonLink>
     </section>

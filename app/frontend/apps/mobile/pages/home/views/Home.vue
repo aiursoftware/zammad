@@ -74,7 +74,7 @@ const ticketOverview = computed<MenuItem[]>(() => {
     <CommonLink
       v-if="ticketCreateEnabled"
       link="/tickets/create"
-      class="mb-6 flex w-full items-center justify-center gap-2 rounded-xl bg-blue p-4 text-lg font-semibold text-white"
+      class="mb-6 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-action p-4 text-lg font-semibold text-white"
     >
       <CommonIcon name="add" size="small" decorative />
       {{ $t('New request') }}
@@ -101,7 +101,7 @@ const ticketOverview = computed<MenuItem[]>(() => {
       v-if="ticketCreateEnabled"
       link="/tickets/create"
       :aria-label="$t('Create new ticket')"
-      class="mb-4 flex w-full items-center justify-center gap-2 rounded-xl bg-blue px-4 py-3 text-base font-semibold text-white"
+      class="mb-4 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-action px-4 py-3 text-base font-semibold text-white"
     >
       <CommonIcon name="add" size="small" decorative />
       {{ $t('New ticket') }}

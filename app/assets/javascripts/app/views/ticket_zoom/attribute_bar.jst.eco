@@ -62,12 +62,14 @@
   </ul>
 </div>
 <form class="buttonDropdown<% if !@ticket.editable(): %> hide<% end %>">
+<%# WCL customization: employees send their reply; "Update" is agent wording. %>
+<% submitLabel = if @ticket.currentView() is 'customer' then 'Send' else 'Update' %>
 <% if @macroDisabled && @sharedDraftsDisabled: %>
-  <button class="btn btn--primary js-submit"><span><%- @T('Update') %></span></button>
+  <button class="btn btn--primary js-submit"><span><%- @T(submitLabel) %></span></button>
 <% else: %>
   <div class="buttonDropdown dropdown dropup js-submitDropdown">
-    <button class="btn btn--primary btn--split--first js-submit"><span><%- @T('Update') %></span></button>
-    <button class="btn btn--primary btn--slim btn--only-icon btn--split--last js-openDropdownMacro"><%- @Icon('arrow-up') %></button>
+    <button class="btn btn--primary btn--split--first js-submit"><span><%- @T(submitLabel) %></span></button>
+    <button class="btn btn--primary btn--slim btn--only-icon btn--split--last js-openDropdownMacro" aria-label="<%= @Ti('More actions') %>"><%- @Icon('arrow-up') %></button>
       <ul class="dropdown-menu dropdown-menu-right" role="menu" aria-labelledby="userAction">
         <% if !@sharedDraftsDisabled: %>
           <li class="dropdown-header" role="menuitem"><%- @T('Draft') %></li>

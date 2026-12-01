@@ -18,7 +18,7 @@ class CustomerTicketCreate extends App.ControllerAppContent
     @sidebarState = {}
 
     # set title
-    @title __('New Ticket')
+    @title __('New request')
     @form_id = App.ControllerForm.formId()
 
     @navupdate '#customer_ticket_new'
@@ -53,7 +53,7 @@ class CustomerTicketCreate extends App.ControllerAppContent
     handlers = @Config.get('TicketCreateFormHandler')
 
     @html App.view('customer_ticket_create')(
-      head: __('New Ticket')
+      head: __('New request')
       form_id: @form_id
     )
 
@@ -62,6 +62,13 @@ class CustomerTicketCreate extends App.ControllerAppContent
     article_top = App.TicketArticle.attributesGet('create_top', attributes = false, noDefaultAttributes = true, className = undefined, renderTarget = '.article-form-top')
     middle      = App.Ticket.attributesGet('create_middle', attributes = false, noDefaultAttributes = true, className = undefined, renderTarget = '.ticket-form-middle')
     bottom      = App.Ticket.attributesGet('create_bottom', attributes = false, noDefaultAttributes = true, className = undefined, renderTarget = '.ticket-form-bottom')
+
+    # WCL customization: field names in the employee's words (copies, so agents keep theirs).
+    relabel = (attrs, name, display, extra = {}) ->
+      attrs[name] = Object.assign({}, attrs[name], { display: display }, extra) if attrs[name]
+    relabel(top, 'title', __('Short summary'), { placeholder: __('e.g. Printer on the 2nd floor is out of toner') })
+    relabel(article_top, 'body', __('Describe the problem'))
+    relabel(middle, 'group_id', __('Team'))
 
     @controllerFormCreateMiddle = new App.ControllerForm(
       el:                      @el.find('.ticket-create')
@@ -211,7 +218,7 @@ App.Config.set('customer_ticket_new', CustomerTicketCreate, 'Routes')
 App.Config.set('CustomerTicketNew', {
   prio: 8003,
   parent: '#new',
-  name: __('New Ticket'),
+  name: __('New request'),
   translate: true,
   target: '#customer_ticket_new',
   permission: (navigation) ->

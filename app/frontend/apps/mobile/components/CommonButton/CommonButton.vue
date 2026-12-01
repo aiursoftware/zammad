@@ -21,11 +21,11 @@ const variantClasses = computed(() => {
   switch (props.variant) {
     case 'primary':
       if (props.transparentBackground) return ['text-blue']
-      return ['bg-blue', 'text-white']
+      return ['bg-blue-action', 'text-white']
     case 'submit':
       // WCL customization: WCL blue for the main action (Zammad: yellow).
       if (props.transparentBackground) return ['font-semibold', 'text-blue']
-      return ['bg-blue', 'font-semibold', 'text-white']
+      return ['bg-blue-action', 'font-semibold', 'text-white']
     case 'danger':
       if (props.transparentBackground) return ['text-red-bright']
       return ['bg-red-dark', 'text-red-bright']

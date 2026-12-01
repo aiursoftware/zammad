@@ -22,9 +22,9 @@
 
   /* text */
   --header-primary: hsl(212, 38%, 16%);
-  --header-secondary: hsl(212, 14%, 58%);
+  --header-secondary: hsl(212, 14%, 42%); /* 5.5:1 on white (WCAG AA); 58% was 3.1:1 */
   --text-normal: hsl(212, 16%, 27%);
-  --text-muted: hsl(212, 10%, 48%);
+  --text-muted: hsl(212, 10%, 44%); /* 4.5:1 or more on the light surfaces (WCAG AA); 48% was 4.4:1 */
   --text-muted-alt: hsl(212, 12%, 55%);
   --text-link: var(--wcl-accent);
   --text-nav: var(--text-normal);
@@ -665,4 +665,12 @@ body {
   .login .hero-unit.js-maintenanceLogin::before {
     animation: none;
   }
+}
+
+/* ---------- Contrast (WCAG 2.2 AA) ---------- */
+
+/* The open (yellow) and closed (green) ticket tab: dark text instead of white (1.9:1). */
+.nav-tab.task-state-open.is-active,
+.nav-tab.task-state-closed.is-active {
+  color: var(--wcl-navy-deep);
 }

@@ -12,6 +12,8 @@ import type { Ref, ShallowRef } from 'vue'
 
 interface ReplyDialogOptions {
   updateFormLocation: (location: string) => void
+  // WCL customization: when given, the dialog sends the reply itself (employees), no "Done" + "Save".
+  onSend?: () => void
 }
 
 export const useTicketArticleReply = (
@@ -64,7 +66,7 @@ export const useTicketArticleReply = (
     return true
   }
 
-  const openArticleReplyDialog = async ({ updateFormLocation }: ReplyDialogOptions) => {
+  const openArticleReplyDialog = async ({ updateFormLocation, onSend }: ReplyDialogOptions) => {
     if (!ticket.value) return
 
     return articleReplyDialog.open({
@@ -75,8 +77,13 @@ export const useTicketArticleReply = (
       newTicketArticlePresent,
       articleFormGroupNode,
       updateFormLocation,
+      sendDirectly: !!onSend,
       onDone() {
         rememberArticleFormGroup()
+      },
+      onSend() {
+        rememberArticleFormGroup()
+        onSend?.()
       },
       onDiscard() {
         newTicketArticlePresent.value = false

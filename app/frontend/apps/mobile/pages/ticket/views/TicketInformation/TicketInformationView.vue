@@ -12,6 +12,7 @@ import type { CommonButtonOption } from '#mobile/components/CommonButtonGroup/ty
 import CommonLoader from '#mobile/components/CommonLoader/CommonLoader.vue'
 import LayoutHeader from '#mobile/components/layout/LayoutHeader.vue'
 import { useDialog } from '#mobile/composables/useDialog.ts'
+import { useIsEmployee } from '#mobile/composables/useIsEmployee.ts'
 
 import { useTicketInformation } from '../../composable/useTicketInformation.ts'
 
@@ -60,6 +61,8 @@ const { stickyStyles, headerElement } = useStickyHeader()
 
 const route = useRoute()
 const router = useRouter()
+
+const isEmployee = useIsEmployee()
 </script>
 
 <template>
@@ -71,7 +74,7 @@ const router = useRouter()
   >
     <div class="flex flex-col items-center text-center text-sm/4">
       <span class="order-2 text-base font-bold">
-        {{ $t('Ticket information') }}
+        {{ isEmployee ? $t('Request details') : $t('Ticket information') }}
       </span>
       <span v-if="ticket" class="order-1 line-clamp-1 break-all text-gray">
         <span class="sr-only">{{ $t('Ticket number') }}</span>

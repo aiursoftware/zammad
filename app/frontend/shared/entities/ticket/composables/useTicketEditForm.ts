@@ -37,9 +37,12 @@ export const useTicketEditForm = (
   {
     knowledgeBaseRelatedAnswers,
     articleBodyNotice,
+    plainReply = false,
   }: {
     knowledgeBaseRelatedAnswers?: () => MentionKnowledgeBaseRelatedAnswers
     articleBodyNotice?: () => FieldEditorNotice | undefined
+    // WCL customization: a plain reply box (no formatting toolbar) in the employee's words.
+    plainReply?: boolean
   } = {},
 ) => {
   const appName = useAppName()
@@ -317,7 +320,12 @@ export const useTicketEditForm = (
       screen: 'edit',
       entity: EnumObjectManagerObjects.TicketArticle,
       validation: articleTypeFieldProps.body.validation,
+      ...(plainReply && { label: __('Your reply') }),
       props: {
+        ...(plainReply && {
+          extensionSet: 'reduced',
+          placeholder: __('Write your reply…'),
+        }),
         ticketId: computed(() => ticket.value?.internalId),
         customerId: computed(() => ticket.value?.customer.internalId),
         groupId: computed(() =>

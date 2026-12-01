@@ -77,7 +77,7 @@ const scrollDown = () => {
           <FormKit
             v-if="canReply"
             variant="secondary"
-            input-class="flex gap-1 flex justify-center items-center font-medium text-base px-3 py-1 !text-white formkit-variant-secondary:bg-blue rounded select-none"
+            input-class="flex gap-1 flex justify-center items-center font-medium text-base px-3 py-1 !text-white formkit-variant-secondary:bg-blue-action rounded select-none"
             type="button"
             @click.prevent="emit('reply')"
           >

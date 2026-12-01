@@ -44,6 +44,7 @@ import { QueryHandler } from '#shared/server/apollo/handler/index.ts'
 import CommonLoader from '#mobile/components/CommonLoader/CommonLoader.vue'
 import { useCommonSelect } from '#mobile/components/CommonSelect/useCommonSelect.ts'
 import { getOpenedDialogs, useDialog } from '#mobile/composables/useDialog.ts'
+import { useIsEmployee } from '#mobile/composables/useIsEmployee.ts'
 import { useTicketWithMentionLimitQuery } from '#mobile/entities/ticket/graphql/queries/ticketWithMentionLimit.api.ts'
 import type { TicketInformation } from '#mobile/entities/ticket/types.ts'
 
@@ -97,6 +98,9 @@ const { form, canSubmit, isDirty, formSubmit, formReset } = useForm()
 const { initialTicketValue, isTicketFormGroupValid, editTicket, buildTicketResetValues } =
   useTicketEdit(ticket, form)
 
+// WCL customization: employees get a plain reply box and send it in one step.
+const isEmployee = useIsEmployee()
+
 const {
   currentArticleType,
   ticketSchema,
@@ -107,9 +111,11 @@ const {
   articleTypeHandler,
   articleTypeSelectHandler,
   additionalAddArticleNotes,
-} = useTicketEditForm(ticket, form)
+} = useTicketEditForm(ticket, form, { plainReply: isEmployee.value })
 
-const needSpaceForSaveBanner = computed(() => isTicketEditable.value && isDirty.value)
+const needSpaceForSaveBanner = computed(
+  () => isTicketEditable.value && isDirty.value && !isEmployee.value,
+)
 
 const {
   articleReplyDialog,
@@ -218,7 +224,7 @@ const saveTicketForm = async (formData: FormSubmitData<TicketUpdateFormData>) =>
       notify({
         id: 'ticket-update',
         type: NotificationTypes.Success,
-        message: __('Ticket updated successfully.'),
+        message: isEmployee.value ? __('Your reply was sent.') : __('Ticket updated successfully.'),
       })
 
       // Reset article form after ticket update and reset form.
@@ -268,7 +274,11 @@ const isFormValid = computed(() => {
 })
 
 const showArticleReplyDialog = () => {
-  return openArticleReplyDialog({ updateFormLocation })
+  return openArticleReplyDialog({
+    updateFormLocation,
+    // WCL customization: employees send the reply from the dialog in one step.
+    onSend: isEmployee.value ? () => nextTick(submitForm) : undefined,
+  })
 }
 
 const { openReplyForm } = useTicketArticleReplyAction(form, showArticleReplyDialog)
@@ -444,7 +454,7 @@ const showBottomBanner = computed(() => {
       :new-replies-count="newArticlesIds.size"
       :new-article-present="newTicketArticlePresent"
       :can-reply="showReplyButton"
-      :can-save="isTicketEditable && isDirty"
+      :can-save="isTicketEditable && isDirty && !isEmployee"
       :can-scroll-down="showScrollDown"
       :hidden="!showBottomBanner"
       @reply="openArticleReplyForm()"

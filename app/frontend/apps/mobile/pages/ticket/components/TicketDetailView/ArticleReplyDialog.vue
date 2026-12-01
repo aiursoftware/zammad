@@ -22,6 +22,7 @@ interface Props {
   newTicketArticlePresent: boolean
   needSpaceForSaveBanner: boolean
   form: ShallowRef<FormRef | undefined>
+  sendDirectly?: boolean
 }
 
 const props = defineProps<Props>()
@@ -31,9 +32,13 @@ const emit = defineEmits<{
   'hide-article-form': []
   discard: []
   done: []
+  send: []
 }>()
 
-const label = computed(() => (props.newTicketArticlePresent ? __('Edit reply') : __('Add reply')))
+const label = computed(() => {
+  if (props.sendDirectly) return __('Reply')
+  return props.newTicketArticlePresent ? __('Edit reply') : __('Add reply')
+})
 const firstChangeDetected = ref(false)
 
 const articleFormGroupNodeContext = computed(() => props.articleFormGroupNode?.context)
@@ -118,6 +123,12 @@ const close = () => {
   emit('done')
   closeDialog(props.name)
 }
+
+// WCL customization: employees send from here; the page saves the ticket with the reply.
+const send = () => {
+  emit('send')
+  closeDialog(props.name)
+}
 </script>
 
 <template>
@@ -133,14 +144,26 @@ const close = () => {
         :disabled="!dialogFormIsDirty"
         transparent-background
         @pointerdown.stop
-        @click="close()"
-        @keypress.space.prevent="close()"
+        @click="sendDirectly ? send() : close()"
+        @keypress.space.prevent="sendDirectly ? send() : close()"
       >
-        {{ $t('Done') }}
+        {{ sendDirectly ? $t('Send') : $t('Done') }}
       </CommonButton>
     </template>
     <div class="w-full p-4">
       <div data-ticket-article-reply-form />
+      <FormKit
+        v-if="sendDirectly"
+        variant="submit"
+        wrapper-class="mt-4 flex grow justify-center items-center"
+        input-class="py-2 px-4 w-full h-14 text-lg rounded-xl select-none"
+        name="sendReply"
+        type="button"
+        :disabled="!dialogFormIsDirty"
+        @click="send"
+      >
+        {{ $t('Send reply') }}
+      </FormKit>
       <FormKit
         v-if="newTicketArticlePresent"
         variant="danger"

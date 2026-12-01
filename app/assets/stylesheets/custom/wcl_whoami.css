@@ -20,7 +20,7 @@
 
 .wcl-role {
   padding: 2px 8px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--wcl-accent-bright, var(--text-link));
@@ -52,4 +52,9 @@
   height: auto;
   min-height: 0;
   line-height: 1.4;
+}
+
+/* On the light avatar menu the bright accent is 2.3:1; the strong one is above 6:1. */
+.dropdown-menu .wcl-role {
+  color: var(--wcl-accent-strong, var(--text-link));
 }

@@ -121,6 +121,8 @@ class App.TicketOverviewTable extends App.Controller
       overview:   @overview
       view_modes: view_modes
       edit:       edit
+      # WCL customization: employees (customer role only) get a clear way to ask for help.
+      newRequest: !@permissionCheck('ticket.agent') && @permissionCheck('ticket.customer') && @Config.get('customer_ticket_create')
     )
     html = $(html)
 

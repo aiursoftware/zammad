@@ -16,7 +16,10 @@ import CommonLoader from '#mobile/components/CommonLoader/CommonLoader.vue'
 import CommonSectionMenu from '#mobile/components/CommonSectionMenu/CommonSectionMenu.vue'
 import CommonSectionMenuItem from '#mobile/components/CommonSectionMenu/CommonSectionMenuItem.vue'
 import CommonShowMoreButton from '#mobile/components/CommonShowMoreButton/CommonShowMoreButton.vue'
+import CommonTicketStateIndicator from '#mobile/components/CommonTicketStateIndicator/CommonTicketStateIndicator.vue'
 import CommonUsersList from '#mobile/components/CommonUsersList/CommonUsersList.vue'
+import { employeeStateLabel } from '#mobile/components/Ticket/employeeStateLabel.ts'
+import { useIsEmployee } from '#mobile/composables/useIsEmployee.ts'
 
 import TicketEscalationTimeMenuItem from '../../components/TicketDetailView/TicketEscalationTimeMenuItem.vue'
 import TicketObjectAttributes from '../../components/TicketDetailView/TicketObjectAttributes.vue'
@@ -59,7 +62,12 @@ const discardTicketEditDialog = async () => {
   )
 }
 
+// WCL customization: employees only read the details here; changing the state or the title was
+//   too easy to do by accident. Their status uses the same words as in their list.
+const isEmployee = useIsEmployee()
+
 onMounted(() => {
+  if (isEmployee.value) return
   updateFormLocation('[data-ticket-edit-form]')
 })
 
@@ -134,11 +142,26 @@ const hasEscalation = computed(() => {
     {{ $t('Discard your unsaved changes') }}
   </FormKit>
 
+  <CommonSectionMenu v-if="isEmployee && ticket">
+    <CommonSectionMenuItem :label="__('Status')">
+      <CommonTicketStateIndicator
+        class="w-fit"
+        :color-code="ticket.stateColorCode"
+        :label="employeeStateLabel(ticket.state.name)"
+        pill
+      />
+    </CommonSectionMenuItem>
+  </CommonSectionMenu>
+
   <EntityAttributes
-    v-if="!isTicketEditable && ticket"
+    v-if="(!isTicketEditable || isEmployee) && ticket"
     :object="ticket"
     :attributes="entityAttributes"
-    :skip-attributes="['title', 'number', 'customer_id', 'organization_id']"
+    :skip-attributes="
+      isEmployee
+        ? ['title', 'number', 'customer_id', 'organization_id', 'state_id']
+        : ['title', 'number', 'customer_id', 'organization_id']
+    "
   />
 
   <TicketObjectAttributes v-if="isTicketAgent && ticket" :ticket="ticket" />

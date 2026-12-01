@@ -1,5 +1,6 @@
 // Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
+import { useEventListener } from '@vueuse/core'
 import { useRouteQuery } from '@vueuse/router'
 import { computed, onMounted } from 'vue'
 
@@ -76,6 +77,15 @@ const useAppMaintenanceCheck = (maintenanceOptions: UseAppMaintenanceCheckOption
     checksumQuery.watchOnceOnResult(() => {
       startPolling()
     })
+
+    // WCL customization: an app on the home screen is mostly resumed from the background, where
+    //   polling is paused; check right away when it comes back, not up to a minute later.
+    const checkForNewVersion = () => {
+      if (document.visibilityState !== 'visible') return
+      checksumQuery?.refetch()
+    }
+    useEventListener(document, 'visibilitychange', checkForNewVersion)
+    useEventListener(window, 'online', checkForNewVersion)
 
     const notificationMessage = __(
       'A newer version of the app is available. Please reload at your earliest.',

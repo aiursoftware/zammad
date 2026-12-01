@@ -48,4 +48,13 @@ RSpec.describe Wcl::Setup, type: :model do
       expect(Translation.where(locale: 'en-us', source: '4 urgent').count).to eq(1)
     end
   end
+
+  describe '.employee_wording' do
+    it 'replaces the sign-in error with plain words' do
+      described_class.employee_wording
+
+      expect(Translation.translate('en-us', 'Login failed. Have you double-checked your credentials and completed the email verification step?'))
+        .to start_with('Wrong email or password.')
+    end
+  end
 end

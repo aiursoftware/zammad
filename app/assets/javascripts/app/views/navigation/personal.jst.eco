@@ -12,26 +12,26 @@
       <ul class="dropdown-menu dropdown-menu--light" role="menu">
         <% if item.class is 'user' and App.User.current(): %>
           <%# WCL customization: who is signed in, and with which roles %>
-          <li class="wcl-whoami">
+          <li class="wcl-whoami" role="none">
             <span class="wcl-whoami-name"><%= App.User.current().displayName() %></span>
             <span class="wcl-roles">
               <% for role in App.WclUserRoles.names(): %><span class="wcl-role"><%= role %></span><% end %>
             </span>
           </li>
-          <li class="divider"></li>
+          <li class="divider" role="separator"></li>
         <% end %>
         <% for item, id in item.child: %>
           <% if item.divider and id > 0: %>
-            <li class="divider"></li>
+            <li class="divider" role="separator"></li>
           <% end %>
           <% if item.navheader: %>
-            <li class="dropdown-header"><%- @T(item.navheader) %></li>
+            <li class="dropdown-header" role="none"><%- @T(item.navheader) %></li>
           <% end %>
-          <li class="<% if item.containerClass: %><%= item.containerClass %><% end %> <% if item.toggle: %>dropdown-menu-item dropdown-menu-item--toggle<% end %>">
+          <li class="<% if item.containerClass: %><%= item.containerClass %><% end %> <% if item.toggle: %>dropdown-menu-item dropdown-menu-item--toggle<% end %>" role="none">
             <% if item.target: %>
-            <a href="<%= item.target %>" data-key="<%- item.key %>" class="horizontal center <% if item.onclick: %>js-onclick<% end %>" <% if item.external: %>target="_blank"<% end %>>
+            <a role="menuitem" href="<%= item.target %>" data-key="<%- item.key %>" class="horizontal center <% if item.onclick: %>js-onclick<% end %>" <% if item.external: %>target="_blank"<% end %>>
             <% else: %>
-            <div class="horizontal center">
+            <div class="horizontal center" role="menuitem">
             <% end %>
               <span class="flex u-textTruncate"><% if item.translate: %><%- @T(item.name) %><% else: %><%= item.name %><% end %></span>
               <% if item['count'] isnt undefined: %><span class="badge badge--text count"><%= item['count'] %></span><% end %>

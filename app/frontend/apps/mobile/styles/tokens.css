@@ -26,6 +26,9 @@
   --color-blue-dark: #045972;
   --color-blue-highlight: #23a2cd19;
 
+  /* WCL customization: WCL blue for filled action buttons; white text on it is 5.2:1 (blue is 2.9:1). */
+  --color-blue-action: #1473a3;
+
   --color-yellow: #ffce33;
   --color-yellow-highlight: #ffce331a;
   --color-yellow-inactive: #a38629;

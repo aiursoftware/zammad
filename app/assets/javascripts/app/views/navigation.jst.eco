@@ -1,7 +1,7 @@
 <div id="navigation" class="navigation vertical">
   <div class="search">
     <form class="search-holder">
-      <input id="global-search" type="search" autocomplete="off">
+      <input id="global-search" type="search" autocomplete="off" aria-label="<%= @Ti('Search') %>">
       <%- @Icon('magnifier') %>
       <div class="search-loader"><%- @Icon('spinner-small') %></div>
       <div class="empty-search js-emptySearch">

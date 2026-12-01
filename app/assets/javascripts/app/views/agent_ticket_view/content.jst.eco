@@ -3,6 +3,9 @@
     <h2><%- @Ti(@overview.name) %></h2>
   </div>
   <div class="page-header-meta">
+    <% if @newRequest: %>
+      <a class="btn btn--primary wcl-new-request" href="#customer_ticket_new"><%- @Icon('plus-small') %> <%- @T('New request') %></a>
+    <% end %>
     <% if @edit: %>
       <div class="btn btn--action" data-type="settings"><%- @T('Options') %></div>
     <% end %>

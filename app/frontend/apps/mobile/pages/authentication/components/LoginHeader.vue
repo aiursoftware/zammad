@@ -30,7 +30,7 @@ const application = useApplicationStore()
   <template v-if="$c.maintenance_login && $c.maintenance_login_message">
     <!-- eslint-disable vue/no-v-html -->
     <div
-      class="mb-4 rounded-xl bg-green px-4 py-2 text-center text-white **:text-center!"
+      class="mb-4 rounded-xl bg-gray-500 px-4 py-2 text-center text-white **:text-center!"
       v-html="$c.maintenance_login_message"
     ></div>
   </template>

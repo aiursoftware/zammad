@@ -4,3 +4,10 @@
 .wcl-login-message * {
   text-align: center !important;
 }
+
+/* A welcome text, not a success message: neutral instead of green (white on green is 2.3:1). */
+.wcl-login-message.alert--success {
+  color: var(--text-normal);
+  background: var(--background-secondary);
+  border: 1px solid var(--border);
+}

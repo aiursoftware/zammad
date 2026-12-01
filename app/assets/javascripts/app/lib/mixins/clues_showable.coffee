@@ -8,6 +8,9 @@ App.CluesShowable =
   clueAccess: true
 
   mayBeClues: ->
+    # WCL customization: no Zammad tour. It covers the whole screen on the first sign-in, cannot be
+    #   closed with Esc and explains Zammad, not how WCL works; the staff guide covers the basics.
+    return
     return if @Config.get('after_auth')
     return if !@clueAccess
     return if !@shown

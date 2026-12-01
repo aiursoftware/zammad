@@ -57,7 +57,7 @@ describe('CommonButton.vue', () => {
   it.each([
     {
       variant: 'primary',
-      classes: ['bg-blue', 'text-white'],
+      classes: ['bg-blue-action', 'text-white'],
     },
     {
       variant: 'secondary',
@@ -65,7 +65,7 @@ describe('CommonButton.vue', () => {
     },
     {
       variant: 'submit',
-      classes: ['bg-blue', 'font-semibold', 'text-white'],
+      classes: ['bg-blue-action', 'font-semibold', 'text-white'],
     },
     {
       variant: 'danger',

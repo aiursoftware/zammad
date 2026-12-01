@@ -22,6 +22,8 @@ module Wcl::Setup # rubocop:disable Metrics/ModuleLength
     customers_cannot_reject
     rejected_in_customer_overviews
     customers_no_state_on_create
+    customers_no_state_on_edit
+    agent_overview_columns
     urgent_priority
     settings
     open_requests_overview
@@ -42,6 +44,7 @@ module Wcl::Setup # rubocop:disable Metrics/ModuleLength
     public_messages_only
     product_name
     priority_labels
+    employee_wording
     true
   end
 
@@ -279,6 +282,42 @@ module Wcl::Setup # rubocop:disable Metrics/ModuleLength
     )
   end
 
+  # Employees follow the status the team sets; on an open request the state field was easy to
+  # change by accident (desktop sidebar, mobile details).
+  def self.customers_no_state_on_edit
+    agent = Permission.find_by(name: 'ticket.agent')
+    return if !agent
+
+    CoreWorkflow.create_if_not_exists(
+      name:               'WCL: Customers do not change the state of a ticket',
+      object:             'Ticket',
+      preferences:        { 'screen' => ['edit'] },
+      condition_saved:    {},
+      condition_selected: { 'session.permission_ids' => { 'operator' => 'is not', 'value' => [agent.id.to_s] } },
+      perform:            { 'ticket.state_id' => { 'operator' => 'hide', 'hide' => 'true' } },
+      active:             true,
+      stop_after_match:   false,
+      changeable:         true,
+      priority:           512,
+      created_by_id:      1,
+      updated_by_id:      1,
+    )
+  end
+
+  # Agents see at a glance what needs doing: the WCL team columns instead of Zammad's
+  # title/customer/group/created. Only overviews still on Zammad's columns, so admin changes stay.
+  ZAMMAD_AGENT_COLUMNS = %w[title customer group created_at].freeze
+  AGENT_COLUMNS        = %w[number title customer group state priority updated_at].freeze
+
+  def self.agent_overview_columns
+    Overview.where(link: %w[my_assigned all_unassigned my_pending_reached]).find_each do |overview|
+      next if overview.view['s'] != ZAMMAD_AGENT_COLUMNS
+
+      overview.update!(view:  overview.view.merge('s' => AGENT_COLUMNS, 'd' => AGENT_COLUMNS),
+                       order: { 'by' => 'updated_at', 'direction' => 'DESC' })
+    end
+  end
+
   # "4 urgent", above high, with its own colour (see the urgent-priority styles).
   def self.urgent_priority
     priority = Ticket::Priority.find_by(name: '4 urgent') || Ticket::Priority.new(name: '4 urgent')
@@ -292,6 +331,9 @@ module Wcl::Setup # rubocop:disable Metrics/ModuleLength
     month = 30.days.to_i.to_s
     timeout = Setting.get('session_timeout')
     Setting.set('session_timeout', timeout.transform_values { month }) if timeout.is_a?(Hash)
+
+    # HR creates the staff accounts, so no "Register" link on the sign-in pages.
+    Setting.set('user_create_account', false)
   end
 
   # Every open HR-portal ticket, for agents; the HR app adds one per department.
@@ -1057,9 +1099,28 @@ module Wcl::Setup # rubocop:disable Metrics/ModuleLength
   }.freeze
 
   def self.priority_labels
-    PRIORITY_LABELS.each do |source, label|
+    override_english(PRIORITY_LABELS)
+  end
+
+  # Plain wording for employees where Zammad's own text is jargon (Admin > System > Translations).
+  EMPLOYEE_WORDING = {
+    'Login failed. Have you double-checked your credentials and completed the email verification step?' =>
+      __('Wrong email or password. Check them and try again, or use "Forgot password?".'),
+    'The way to communicate with us is this thing called "ticket".'                                     =>
+      __('Tell us what you need help with. The team replies here and by email.'),
+    'Here you can create one.'                                                                           =>
+      __('It only takes a minute.'),
+  }.freeze
+
+  def self.employee_wording
+    override_english(EMPLOYEE_WORDING)
+  end
+
+  # Sets the English text for each source string, unless an admin already changed it.
+  def self.override_english(texts)
+    texts.each do |source, text|
       translation = Translation.find_or_initialize_by(locale: 'en-us', source: source)
-      next if translation.persisted? && translation.target != source
+      next if translation.persisted? && translation.target.present? && translation.target != source
 
       if translation.new_record?
         translation.is_synchronized_from_codebase = false
@@ -1067,7 +1128,7 @@ module Wcl::Setup # rubocop:disable Metrics/ModuleLength
       end
       translation.updated_by_id = 1
       translation.target_initial ||= source
-      translation.target = label
+      translation.target = text
       translation.save!
     end
   end
