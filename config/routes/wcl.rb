@@ -1,7 +1,7 @@
 # Copyright (C) 2012-2026 Zammad Foundation, https://zammad-foundation.org/
 
 # WCL customization, see WclReportsController, WclOrganizationsController, WclBackupsController,
-#   WclServerFilesController and WclSearchIndexController.
+#   WclServerFilesController, WclSearchIndexController and WclHealthController.
 Zammad::Application.routes.draw do
   scope Rails.configuration.api_path do
     get 'wcl/attachment_rules',    to: 'wcl_reports#attachment_rules'
@@ -16,5 +16,6 @@ Zammad::Application.routes.draw do
     get 'wcl/server_files/download', to: 'wcl_server_files#download'
     get 'wcl/search_index',          to: 'wcl_search_index#show'
     post 'wcl/search_index/repair',  to: 'wcl_search_index#repair'
+    get 'wcl/health',                to: 'wcl_health#show'
   end
 end

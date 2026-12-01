@@ -1,0 +1,20 @@
+<aside class="wcl-health-alert" role="alert" aria-live="polite">
+  <div class="wcl-health-alert-head">
+    <strong><%= @title %></strong>
+    <button type="button" class="wcl-health-alert-close js-hide" aria-label="<%= @Ti('Hide until something changes') %>" title="<%= @Ti('Hide until something changes') %>"><%- @Icon('diagonal-cross') %></button>
+  </div>
+  <ul class="wcl-health-alert-list">
+    <% for issue in @issues: %>
+      <li><%= issue %></li>
+    <% end %>
+    <% if @more > 0: %>
+      <li class="wcl-health-alert-more"><%- @T('and %s more', @more) %></li>
+    <% end %>
+  </ul>
+  <div class="wcl-health-alert-foot">
+    <% if @since: %>
+      <span><%- @T('Since %s', App.i18n.translateTimestamp(@since)) %></span>
+    <% end %>
+    <button type="button" class="btn btn--small btn--primary js-open"><%- @T('Open Monitoring') %></button>
+  </div>
+</aside>

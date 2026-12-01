@@ -46,6 +46,7 @@ module Wcl::Setup # rubocop:disable Metrics/ModuleLength
     priority_labels
     employee_wording
     search_index_repair_schedule
+    health_watch
     true
   end
 
@@ -326,6 +327,29 @@ module Wcl::Setup # rubocop:disable Metrics/ModuleLength
       name:          __('Add missing records to the search index.'),
       method:        'Wcl::SearchIndexHealth.repair!',
       period:        1.hour,
+      prio:          2,
+      active:        true,
+      created_by_id: 1,
+      updated_by_id: 1,
+    )
+  end
+
+  # Health check every 10 minutes with email and an in-app warning for admins (Wcl::HealthWatch).
+  def self.health_watch
+    Setting.create_if_not_exists(
+      title:       __('Health watch state'),
+      name:        Wcl::HealthWatch::STATE_SETTING,
+      area:        'Core::WCL',
+      description: __('Last result of the WCL health watch (problems, when they started). Written by the system.'),
+      options:     {},
+      state:       {},
+      preferences: { permission: ['admin.maintenance'] },
+      frontend:    false,
+    )
+    Scheduler.create_if_not_exists(
+      name:          __('Check system health and alert the admins.'),
+      method:        'Wcl::HealthWatch.run!',
+      period:        10.minutes,
       prio:          2,
       active:        true,
       created_by_id: 1,
