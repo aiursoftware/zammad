@@ -21,6 +21,7 @@ import CommonLoader from '#mobile/components/CommonLoader/CommonLoader.vue'
 import LoginCredentialsForm from '../components/LoginCredentialsForm.vue'
 import LoginFooter from '../components/LoginFooter.vue'
 import LoginHeader from '../components/LoginHeader.vue'
+import LoginInstallApp from '../components/LoginInstallApp.vue'
 import LoginRecoveryCode from '../components/LoginRecoveryCode.vue'
 import LoginThirdParty from '../components/LoginThirdParty.vue'
 import LoginTwoFactor from '../components/LoginTwoFactor.vue'
@@ -67,7 +68,6 @@ const { isAutoRedirecting } = useThirdPartyAuthenticationAutoRedirect(enabledPro
 const showPasswordLogin = computed(
   () => application.config.user_show_password_login || !hasEnabledProviders.value,
 )
-
 
 const finishLogin = () => {
   const { redirect: redirectUrl } = route.query
@@ -182,6 +182,7 @@ const showError = (error: UserError) => {
         </CommonLink>
       </template>
     </nav>
+    <LoginInstallApp v-if="loginFlow.state === 'credentials'" />
     <LoginFooter />
   </div>
 </template>

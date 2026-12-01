@@ -92,10 +92,11 @@
       <%# WCL customization: QR code to open the support desk on a phone (hidden on small screens). %>
       <div class="wcl-login-qr">
         <div class="wcl-login-qr-head">
-          <img class="wcl-login-qr-code" src="/assets/images/wcl-support-desk-qr.png" alt="<%- @Ti('QR code for %s', @C('product_name')) %>" width="112" height="112">
+          <img class="wcl-login-qr-code" src="/assets/images/wcl-support-desk-qr.png" alt="<%- @Ti('QR code for %s', @C('product_name')) %>" width="160" height="160">
           <div class="wcl-login-qr-text">
             <strong><%- @T('Get the app on your phone') %></strong>
             <span><%- @T('No app store needed. It takes less than a minute.') %></span>
+            <a class="btn btn--small wcl-login-qr-download" href="/assets/images/wcl-support-desk-qr.png" download="WCL-Support-Desk-QR.png"><%- @Icon('download') %> <%- @T('Download QR code') %></a>
           </div>
         </div>
         <ol class="wcl-login-qr-steps">

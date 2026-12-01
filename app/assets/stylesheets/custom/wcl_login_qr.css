@@ -2,14 +2,14 @@
 .wcl-login-qr {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   box-sizing: border-box;
 
   /* Same width as the sign-in box above, which the centred column sizes itself to. */
   width: 430px;
   max-width: 100%;
   margin: 0 0 28px;
-  padding: 14px 16px;
+  padding: 20px;
   border: 1px solid var(--border);
   border-radius: var(--wcl-radius, 0);
   background: var(--background-secondary);
@@ -26,12 +26,12 @@
   margin: 0;
   padding-left: 20px;
   color: var(--text-normal);
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.55;
 }
 
 .wcl-login-qr-steps li + li {
-  margin-top: 4px;
+  margin-top: 8px;
 }
 
 .wcl-login-qr-steps dl {
@@ -54,14 +54,14 @@
   margin: 0;
   text-align: left;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13.5px;
 }
 
 .wcl-login-qr-code {
   flex: none;
-  width: 112px;
-  height: 112px;
-  padding: 6px;
+  width: 160px;
+  height: 160px;
+  padding: 8px;
   border-radius: 4px;
   background: #fff; /* scanners need a light quiet zone around the code, in both themes */
 }
@@ -72,13 +72,14 @@
   gap: 4px;
   min-width: 0;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
 .wcl-login-qr-text strong {
   color: var(--text-normal);
-  font-size: 14px;
+  font-size: 17px;
+  line-height: 1.3;
 }
 
 /* On a phone you cannot scan your own screen. */
@@ -86,4 +87,19 @@
   .wcl-login-qr {
     display: none;
   }
+}
+
+/* Save the QR code, e.g. to send it to a phone, print it or put it in a staff chat. */
+.wcl-login-qr .wcl-login-qr-download {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.wcl-login-qr-download .icon {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
 }
