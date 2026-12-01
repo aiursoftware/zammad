@@ -10,7 +10,7 @@
 # Left to the admin: the other groups (tick "Customers can create tickets here"), agents,
 # Microsoft 365 login, and later the HR app's API token.
 module Wcl::Setup # rubocop:disable Metrics/ModuleLength
-  def self.run
+  def self.run # rubocop:disable Metrics/AbcSize -- one line per setup step
     group_customer_selectable_attribute
     group_customer_selectable_label
     customer_priority
@@ -45,6 +45,7 @@ module Wcl::Setup # rubocop:disable Metrics/ModuleLength
     product_name
     priority_labels
     employee_wording
+    search_index_repair_schedule
     true
   end
 
@@ -316,6 +317,20 @@ module Wcl::Setup # rubocop:disable Metrics/ModuleLength
       overview.update!(view:  overview.view.merge('s' => AGENT_COLUMNS, 'd' => AGENT_COLUMNS),
                        order: { 'by' => 'updated_at', 'direction' => 'DESC' })
     end
+  end
+
+  # Every hour, puts records that are missing from the search index back (Wcl::SearchIndexHealth),
+  # so a down background worker or a restore does not leave people unfindable for long.
+  def self.search_index_repair_schedule
+    Scheduler.create_if_not_exists(
+      name:          __('Add missing records to the search index.'),
+      method:        'Wcl::SearchIndexHealth.repair!',
+      period:        1.hour,
+      prio:          2,
+      active:        true,
+      created_by_id: 1,
+      updated_by_id: 1,
+    )
   end
 
   # "4 urgent", above high, with its own colour (see the urgent-priority styles).

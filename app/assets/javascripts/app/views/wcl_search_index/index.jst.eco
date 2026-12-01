@@ -1,0 +1,71 @@
+<div class="page-header">
+  <div class="page-header-title">
+    <h1><%- @T('Search index') %></h1>
+  </div>
+  <div class="page-header-meta">
+    <button class="btn js-refresh" <% if @loading: %>disabled<% end %>><%- @T('Check again') %></button>
+    <button class="btn btn--primary js-repair" <% if @loading || @status?.running || !@missingTotal: %>disabled<% end %>>
+      <% if @status?.running: %><%- @T('Fixing…') %><% else: %><%- @T('Fix now') %><% end %>
+    </button>
+  </div>
+</div>
+<div class="page-content wcl-search-index">
+  <p class="text-muted"><%- @T('Search (e.g. the customer field, global search) only finds what is in the search index. Records saved while the background worker was down, or restored from a backup, can be missing there. This page compares the database with the index; missing records are also added automatically every hour.') %></p>
+
+  <% if @loading: %>
+    <p class="wcl-search-index-loading"><%- @Icon('loading') %> <%- @T('Checking the search index…') %></p>
+  <% else if @error: %>
+    <div class="alert alert--danger" role="alert"><%= @error %></div>
+  <% else if !@status?.enabled: %>
+    <div class="alert alert--warning" role="alert"><%- @T('Elasticsearch is not configured, so search reads the database directly and nothing can be missing.') %></div>
+  <% else: %>
+    <% if @status.running: %>
+      <div class="alert alert--info" role="alert"><%- @T('Adding missing records to the search index. This page updates when it is done.') %></div>
+    <% else if @missingTotal is 1: %>
+      <div class="alert alert--warning" role="alert"><%- @T('1 record cannot be found by search. Click "Fix now" to add it.') %></div>
+    <% else if @missingTotal > 1: %>
+      <div class="alert alert--warning" role="alert"><%- @T('%s records cannot be found by search. Click "Fix now" to add them.', @missingTotal) %></div>
+    <% else: %>
+      <div class="alert alert--success" role="alert"><%- @T('Everything in the database can be found by search.') %></div>
+    <% end %>
+
+    <table class="table wcl-search-index-table">
+      <thead>
+        <tr>
+          <th><%- @T('Type') %></th>
+          <th class="align-right"><%- @T('In the database') %></th>
+          <th class="align-right"><%- @T('In the search index') %></th>
+          <th class="align-right"><%- @T('Missing from search') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for model in @models: %>
+          <tr>
+            <td><%- @T(model.label) %></td>
+            <td class="align-right"><%= model.in_database %></td>
+            <td class="align-right">
+              <% if model.in_index is null: %>
+                <span class="wcl-search-index-bad"><%- @T('cannot be read') %></span>
+              <% else: %>
+                <%= model.in_index %>
+              <% end %>
+            </td>
+            <td class="align-right <% if model.missing > 0: %>wcl-search-index-bad<% end %>"><%= model.missing %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <p class="text-muted">
+      <% if @lastRepair: %>
+        <%- @T('Last automatic check: %s', App.i18n.translateTimestamp(@lastRepair.at)) %>
+      <% else: %>
+        <%- @T('No automatic check has run yet.') %>
+      <% end %>
+    </p>
+
+    <h3><%- @T('Rebuild the whole index') %></h3>
+    <p class="text-muted"><%- @T('Only needed after an Elasticsearch upgrade, or when "Fix now" does not help. Run it on the server; search is incomplete until it finishes:') %></p>
+    <pre class="wcl-search-index-command">docker compose exec zammad-railsserver bundle exec rails zammad:searchindex:rebuild</pre>
+  <% end %>
+</div>

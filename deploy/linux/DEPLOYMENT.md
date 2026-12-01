@@ -410,6 +410,7 @@ Run all of these from `~/zammad/deploy/linux`.
 | Start everything            | `docker compose up -d`                                                               |
 | Health check                | `docker compose exec -T zammad-railsserver bundle exec rails r - < verify.rb`        |
 | Rebuild search index        | `docker compose exec zammad-railsserver bundle exec rails zammad:searchindex:rebuild` |
+| Check / fix search index    | Admin › System › Search index ("Fix now"); also re-checked every hour and shown in Admin › System › Monitoring |
 | Free disk from old images   | `docker image prune -f`                                                              |
 | Disk usage                  | `df -h` and `docker system df`                                                       |
 

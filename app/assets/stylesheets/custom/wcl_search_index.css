@@ -1,0 +1,20 @@
+/* WCL customization: Admin > System > Search index */
+.wcl-search-index-table {
+  max-width: 720px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wcl-search-index-bad {
+  color: var(--danger-color, #c0392b);
+  font-weight: 600;
+}
+
+.wcl-search-index-loading .icon {
+  vertical-align: middle;
+}
+
+.wcl-search-index-command {
+  max-width: 720px;
+  overflow-x: auto;
+  user-select: all;
+}
