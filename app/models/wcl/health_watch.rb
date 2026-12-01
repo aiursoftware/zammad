@@ -3,10 +3,10 @@
 # WCL customization: runs the health check (Admin > System > Monitoring) every 10 minutes, so
 # problems reach the admins instead of waiting for someone to open that page:
 #
-# - an email to every admin with "Maintenance" permission when a problem has been there for two
+# - an email to every admin (full "admin" permission, e.g. the Admin role) when a problem has been there for two
 #   checks in a row (a one-off hiccup does not page anyone), again every 24 hours while it lasts,
 #   and once more when everything is fine again;
-# - a warning in the desktop app for those admins (see wcl_health_alert.coffee), fed by #state.
+# - a warning in the desktop app for the same admins (see wcl_health_alert.coffee), fed by #state.
 #
 # Problems are matched by their text with the numbers taken out, so "missing 1 of 12" turning into
 # "missing 2 of 13" is the same problem, not a new email.
@@ -84,7 +84,7 @@ module Wcl::HealthWatch
   end
 
   def self.recipients
-    User.with_permissions('admin.maintenance').where(active: true).where.not(email: [nil, ''])
+    User.with_permissions('admin').where(active: true).where.not(email: [nil, ''])
   end
 
   def self.notify_admins(kind, issues, new_keys)

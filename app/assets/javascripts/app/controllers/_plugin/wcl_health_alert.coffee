@@ -1,4 +1,4 @@
-# WCL customization: a warning in the corner for admins (Maintenance permission) while the health
+# WCL customization: a warning in the corner for admins (full "admin" permission, as the emails) while the health
 #   watch reports problems (see Wcl::HealthWatch / WclHealthController). It reads the stored result
 #   of the last check, every 5 minutes, and disappears when the problems are solved.
 class WclHealthAlert extends App.Controller
@@ -19,7 +19,7 @@ class WclHealthAlert extends App.Controller
     @interval(@fetch, POLL_MS, 'wcl_health_alert')
 
   canSee: ->
-    !!App.Session.get('id') && !!App.User.current()?.permission('admin.maintenance')
+    !!App.Session.get('id') && !!App.User.current()?.permission('admin')
 
   fetch: =>
     return @remove() if !@canSee()

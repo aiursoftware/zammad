@@ -5,6 +5,7 @@ require 'rails_helper'
 # WCL customization: health watch with alerts for the admins.
 RSpec.describe Wcl::HealthWatch, type: :model do
   let!(:admin) { create(:admin, email: 'it-admin@example.com') }
+  let!(:agent) { create(:agent, email: 'agent@example.com') }
   let(:issues) { [] }
 
   before do
@@ -28,9 +29,10 @@ RSpec.describe Wcl::HealthWatch, type: :model do
 
     before { 2.times { described_class.run! } }
 
-    it 'emails the admins', :aggregate_failures do
+    it 'emails the admins only', :aggregate_failures do
       expect(NotificationFactory::Mailer).to have_received(:deliver)
         .with(hash_including(recipient: admin, subject: include('1 system problem need')))
+      expect(NotificationFactory::Mailer).not_to have_received(:deliver).with(hash_including(recipient: agent))
       expect(described_class.state['issues']).to eq(issues)
     end
 
