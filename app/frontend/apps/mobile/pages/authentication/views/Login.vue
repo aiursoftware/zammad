@@ -89,100 +89,147 @@ const showError = (error: UserError) => {
 
 <template>
   <CommonLoader v-if="isAutoRedirecting" class="min-h-screen" loading />
-  <div v-else class="flex h-full min-h-screen flex-col items-center px-6 pt-6 pb-4">
-    <div v-if="statePreviousMap[loginFlow.state]" class="flex w-full">
-      <button class="cursor-pointer" :aria-label="__('Go back')" @click="goBack">
-        <CommonIcon name="chevron-left" decorative />
-      </button>
-    </div>
-    <main class="m-auto w-full max-w-md">
-      <div class="flex grow flex-col justify-center">
-        <div class="my-5 grow">
-          <LoginHeader :title="loginPageTitle" />
-          <LoginCredentialsForm
-            v-if="loginFlow.state === 'credentials' && showPasswordLogin"
-            @ask-two-factor="askTwoFactor"
-            @error="showError"
-            @finish="finishLogin"
-          />
-          <LoginTwoFactor
-            v-else-if="loginFlow.state === '2fa' && twoFactorPlugin && loginFlow.credentials"
-            :credentials="loginFlow.credentials"
-            :two-factor="twoFactorPlugin"
-            @error="showError"
-            @finish="finishLogin"
-          />
-          <LoginRecoveryCode
-            v-else-if="loginFlow.state === 'recovery-code' && loginFlow.credentials"
-            :credentials="loginFlow.credentials"
-            @error="showError"
-            @finish="finishLogin"
-          />
-          <LoginTwoFactorMethods
-            v-else-if="loginFlow.state === '2fa-select'"
-            :methods="twoFactorAllowedMethods"
-            :recovery-codes-available="loginFlow.recoveryCodesAvailable"
-            @select="updateSecondFactor"
-            @use-recovery-code="updateState('recovery-code')"
-          />
-        </div>
-      </div>
-      <section
-        v-if="
-          (loginFlow.state === '2fa' || loginFlow.state === 'recovery-code') &&
-          hasAlternativeLoginMethod
-        "
-        class="text-center"
-      >
-        {{ $t('Having problems?') }}
+  <!-- WCL customization: a navy brand header (same look as the desktop sign-in page), with the
+    form on a sheet that slides over it. -->
+  <div v-else class="flex h-full min-h-screen flex-col">
+    <header :class="$style.hero" class="relative shrink-0 overflow-hidden px-6 pb-14 text-white">
+      <div class="relative mx-auto w-full max-w-md">
         <button
-          class="cursor-pointer pb-2 leading-4 font-medium text-gray"
-          @click.prevent="updateState('2fa-select')"
+          v-if="statePreviousMap[loginFlow.state]"
+          class="-ms-2 mb-2 flex size-11 cursor-pointer items-center justify-center"
+          :aria-label="__('Go back')"
+          @click="goBack"
         >
-          {{ $t('Try another method') }}
+          <CommonIcon name="chevron-left" decorative />
         </button>
-      </section>
-    </main>
-    <LoginThirdParty
-      v-if="hasEnabledProviders && loginFlow.state === 'credentials'"
-      :providers="enabledProviders"
-    />
-    <section v-if="!showPasswordLogin" class="mb-6 w-full max-w-md text-center">
-      <p>
-        {{
-          $t(
-            'If you have problems with the third-party login you can request a one-time password login as an admin.',
-          )
-        }}
-      </p>
-      <CommonLink link="/#admin_password_auth" class="font-medium text-gray">
-        {{ $t('Request the password login here.') }}
-      </CommonLink>
-    </section>
-    <div
-      v-if="loginFlow.state !== 'credentials' && !hasAlternativeLoginMethod"
-      class="pb-2 leading-4 font-medium text-gray"
-    >
-      {{ $t('Contact the administrator if you have any problems logging in.') }}
-    </div>
-    <!-- WCL customization: no "Continue to desktop" here. Before signing in nobody knows who is
-      an agent, and an employee who taps it is kept on the desktop app; agents find it in Account. -->
-    <nav
-      v-if="links.length"
-      class="mt-4 flex w-full max-w-md flex-wrap items-center justify-center gap-1"
-    >
-      <template v-for="link in links" :key="link.id">
-        <CommonLink
-          :link="link.link"
-          :title="link.description"
-          :open-in-new-tab="link.newTab"
-          class="leading-4 font-medium tracking-wide text-gray after:ml-1 after:font-medium after:text-gray-200 after:content-['|'] last:after:content-none"
+        <p class="flex items-center gap-2.5 text-xs font-bold tracking-[0.14em] uppercase">
+          <span class="size-2.5 bg-blue shadow-[0_0_0_4px_rgba(35,162,205,0.25)]"></span>
+          {{ $c.product_name }}
+        </p>
+        <p
+          v-if="loginFlow.state === 'credentials'"
+          class="mt-4 text-[28px] leading-tight font-bold tracking-tight text-balance"
         >
-          {{ $t(link.title) }}
+          {{ $t('Get help with anything at work, in one place.') }}
+        </p>
+      </div>
+    </header>
+    <div
+      class="relative z-10 -mt-8 flex flex-1 flex-col items-center rounded-t-3xl bg-black px-6 pt-8 pb-4"
+    >
+      <main class="w-full max-w-md">
+        <div class="flex grow flex-col justify-center">
+          <div class="mb-5 grow">
+            <LoginHeader
+              :title="loginFlow.state === 'credentials' ? __('Welcome back') : loginPageTitle"
+            />
+            <LoginCredentialsForm
+              v-if="loginFlow.state === 'credentials' && showPasswordLogin"
+              @ask-two-factor="askTwoFactor"
+              @error="showError"
+              @finish="finishLogin"
+            />
+            <LoginTwoFactor
+              v-else-if="loginFlow.state === '2fa' && twoFactorPlugin && loginFlow.credentials"
+              :credentials="loginFlow.credentials"
+              :two-factor="twoFactorPlugin"
+              @error="showError"
+              @finish="finishLogin"
+            />
+            <LoginRecoveryCode
+              v-else-if="loginFlow.state === 'recovery-code' && loginFlow.credentials"
+              :credentials="loginFlow.credentials"
+              @error="showError"
+              @finish="finishLogin"
+            />
+            <LoginTwoFactorMethods
+              v-else-if="loginFlow.state === '2fa-select'"
+              :methods="twoFactorAllowedMethods"
+              :recovery-codes-available="loginFlow.recoveryCodesAvailable"
+              @select="updateSecondFactor"
+              @use-recovery-code="updateState('recovery-code')"
+            />
+          </div>
+        </div>
+        <section
+          v-if="
+            (loginFlow.state === '2fa' || loginFlow.state === 'recovery-code') &&
+            hasAlternativeLoginMethod
+          "
+          class="text-center"
+        >
+          {{ $t('Having problems?') }}
+          <button
+            class="cursor-pointer pb-2 leading-4 font-medium text-gray"
+            @click.prevent="updateState('2fa-select')"
+          >
+            {{ $t('Try another method') }}
+          </button>
+        </section>
+      </main>
+      <LoginThirdParty
+        v-if="hasEnabledProviders && loginFlow.state === 'credentials'"
+        :providers="enabledProviders"
+      />
+      <section v-if="!showPasswordLogin" class="mb-6 w-full max-w-md text-center">
+        <p>
+          {{
+            $t(
+              'If you have problems with the third-party login you can request a one-time password login as an admin.',
+            )
+          }}
+        </p>
+        <CommonLink link="/#admin_password_auth" class="font-medium text-gray">
+          {{ $t('Request the password login here.') }}
         </CommonLink>
-      </template>
-    </nav>
-    <LoginInstallApp v-if="loginFlow.state === 'credentials'" />
-    <LoginFooter />
+      </section>
+      <div
+        v-if="loginFlow.state !== 'credentials' && !hasAlternativeLoginMethod"
+        class="pb-2 leading-4 font-medium text-gray"
+      >
+        {{ $t('Contact the administrator if you have any problems logging in.') }}
+      </div>
+      <!-- WCL customization: no "Continue to desktop" here. Before signing in nobody knows who is
+      an agent, and an employee who taps it is kept on the desktop app; agents find it in Account. -->
+      <nav
+        v-if="links.length"
+        class="mt-4 flex w-full max-w-md flex-wrap items-center justify-center gap-1"
+      >
+        <template v-for="link in links" :key="link.id">
+          <CommonLink
+            :link="link.link"
+            :title="link.description"
+            :open-in-new-tab="link.newTab"
+            class="leading-4 font-medium tracking-wide text-gray after:ml-1 after:font-medium after:text-gray-200 after:content-['|'] last:after:content-none"
+          >
+            {{ $t(link.title) }}
+          </CommonLink>
+        </template>
+      </nav>
+      <LoginInstallApp v-if="loginFlow.state === 'credentials'" />
+      <LoginFooter />
+    </div>
   </div>
 </template>
+
+<style module>
+.hero {
+  padding-top: calc(env(safe-area-inset-top) + 1.75rem);
+  background:
+    radial-gradient(420px 300px at 0% 0%, rgba(30, 150, 210, 0.38), transparent 65%),
+    radial-gradient(380px 320px at 110% 120%, rgba(25, 80, 160, 0.6), transparent 60%), #0e1a29;
+}
+
+/* A faint grid, like a floor plan, fading out towards the bottom. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(to bottom, #000, transparent 90%);
+  pointer-events: none;
+}
+</style>

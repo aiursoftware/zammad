@@ -33,7 +33,7 @@ const visible = computed(() => !isStandalone())
       variant="submit"
       type="button"
       wrapper-class="mt-4 flex grow justify-center items-center"
-      input-class="py-2 px-4 w-full h-14 text-lg rounded-xl select-none"
+      input-class="py-2 px-4 w-full h-11 text-base rounded-xl select-none"
       @click="installPWA"
     >
       {{ $t('Install app') }}

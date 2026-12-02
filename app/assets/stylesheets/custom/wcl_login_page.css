@@ -1,0 +1,342 @@
+/* WCL customization: split sign-in page (see login.jst.eco).
+   Left: a navy brand panel with what the desk is for and the phone app QR code.
+   Right: a calm, light sign-in form. Below 960px the brand panel becomes a short header. */
+
+.login.wcl-login {
+  flex-direction: row;
+  align-items: stretch;
+  padding: 0;
+  background: var(--background-primary);
+}
+
+/* ---------- Brand panel ---------- */
+
+.wcl-login-brand {
+  position: relative;
+  display: flex;
+  flex: 0 0 44%;
+  max-width: 640px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 56px clamp(32px, 4.5vw, 72px);
+  overflow: hidden;
+  color: hsl(212, 30%, 84%);
+  background:
+    radial-gradient(700px 460px at 0% 0%, hsla(199, 85%, 48%, 0.34), transparent 62%),
+    radial-gradient(640px 520px at 110% 110%, hsla(212, 75%, 40%, 0.55), transparent 60%),
+    var(--wcl-navy-deep);
+}
+
+/* A faint grid, like a floor plan, fading out towards the bottom. */
+.wcl-login-brand::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(hsla(0, 0%, 100%, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, hsla(0, 0%, 100%, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  pointer-events: none;
+}
+
+.wcl-login-brand-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 480px;
+  margin: auto 0;
+  animation: wcl-enter 800ms var(--wcl-ease);
+}
+
+.wcl-login-brand-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.wcl-login-brand-name::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: var(--wcl-accent-bright);
+  box-shadow: 0 0 0 4px hsla(199, 82%, 52%, 0.2);
+}
+
+.wcl-login-brand-title {
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.login.wcl-login .wcl-login-brand-lead {
+  max-width: none;
+  margin: 0 0 26px;
+  color: hsl(212, 30%, 82%);
+  text-align: start;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.wcl-login-brand-points {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 36px;
+  padding: 0;
+  list-style: none;
+  color: hsl(212, 30%, 90%);
+  font-size: 15px;
+}
+
+.wcl-login-brand-points li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wcl-login-brand-points .icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 5px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  fill: hsl(199, 85%, 68%);
+  background: hsla(199, 82%, 52%, 0.18);
+}
+
+/* ---------- Phone app card, inside the brand panel ---------- */
+
+.wcl-login .wcl-login-qr {
+  width: auto;
+  margin: 0;
+  padding: 20px;
+  gap: 14px;
+  border: 1px solid hsla(0, 0%, 100%, 0.12);
+  background: hsla(0, 0%, 100%, 0.05);
+  backdrop-filter: blur(6px);
+  color: hsl(212, 30%, 86%);
+}
+
+.wcl-login .wcl-login-qr-code {
+  width: 128px;
+  height: 128px;
+  padding: 6px;
+}
+
+.wcl-login .wcl-login-qr-text {
+  color: hsl(212, 25%, 78%);
+}
+
+.wcl-login .wcl-login-qr-text strong {
+  color: #fff;
+}
+
+.wcl-login .wcl-login-qr-steps {
+  color: hsl(212, 30%, 86%);
+  font-size: 14px;
+}
+
+.wcl-login .wcl-login-qr-steps dt,
+.wcl-login .wcl-login-qr .wcl-login-qr-note {
+  color: hsl(212, 22%, 72%);
+}
+
+.wcl-login .wcl-login-qr .wcl-login-qr-note {
+  font-size: 13px;
+}
+
+.wcl-login .wcl-login-qr-download {
+  color: #fff;
+  border: 1px solid hsla(0, 0%, 100%, 0.28);
+  background: hsla(0, 0%, 100%, 0.08);
+}
+
+.wcl-login .wcl-login-qr-download:hover {
+  background: hsla(0, 0%, 100%, 0.16);
+}
+
+/* ---------- Sign-in side ---------- */
+
+.wcl-login-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 32px 24px 16px;
+  box-sizing: border-box;
+}
+
+.wcl-login-main .fullscreen-body {
+  width: 420px;
+  max-width: 100%;
+}
+
+.login.wcl-login .hero-unit {
+  width: auto;
+  margin: 0 0 20px;
+  padding: 36px 36px 30px;
+  border: 1px solid var(--border);
+  background: var(--background-secondary);
+  box-shadow: var(--elevation-low);
+}
+
+.login.wcl-login .company-logo {
+  max-width: 180px;
+  max-height: 56px;
+  margin: 0 0 26px;
+}
+
+.wcl-login-heading {
+  margin: 0 0 4px;
+  color: var(--header-primary);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.login.wcl-login p.wcl-login-sub {
+  max-width: none;
+  margin: 0 0 26px;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: start;
+}
+
+.login.wcl-login .hero-unit .form-control {
+  height: 44px;
+}
+
+.login.wcl-login .hero-unit .form-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.login.wcl-login .hero-unit .form-controls .btn--primary {
+  width: 100%;
+  margin: 0;
+}
+
+.login.wcl-login .hero-unit .form-controls .btn--text {
+  align-self: center;
+}
+
+/* Help text under the card. */
+.wcl-login-main .js-footer p,
+.wcl-login-main .js-footer hr {
+  max-width: none;
+}
+
+.wcl-login-main .js-footer p {
+  color: var(--text-muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.wcl-login-main .js-footer a {
+  color: var(--text-link);
+}
+
+.wcl-login-main .poweredBy {
+  margin: 24px 0 0;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* Sign-in message (Admin > System > Maintenance > Login): a calm info bar above the card. */
+.login.wcl-login .hero-unit.js-maintenanceLogin {
+  display: block;
+  margin: 0 0 16px;
+  padding: 14px 18px;
+  border: 0;
+  border-left: 4px solid var(--wcl-accent);
+  color: var(--text-normal);
+  background: var(--wcl-accent-tint);
+  backdrop-filter: none;
+  box-shadow: none;
+  font-size: 14px;
+}
+
+.login.wcl-login .hero-unit.js-maintenanceLogin * {
+  /* The message is saved with colours picked for the old dark bar; keep it readable here. */
+  color: inherit !important;
+  background: transparent !important;
+}
+
+.login.wcl-login .hero-unit.js-maintenanceLogin::before {
+  content: none;
+}
+
+.login.wcl-login .hero-unit.js-maintenanceMode {
+  margin: 0 0 16px;
+  box-shadow: none;
+}
+
+/* ---------- Smaller screens: the brand panel becomes a short header ---------- */
+
+@media (max-width: 960px) {
+  .login.wcl-login {
+    flex-direction: column;
+  }
+
+  .wcl-login-brand {
+    flex: none;
+    max-width: none;
+    min-height: 0;
+    padding: 28px 24px 26px;
+  }
+
+  .wcl-login-brand-inner {
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .wcl-login-brand-name {
+    margin-bottom: 12px;
+  }
+
+  .wcl-login-brand-title {
+    margin: 0;
+    font-size: 24px;
+  }
+
+  .wcl-login-brand-lead,
+  .wcl-login-brand-points,
+  .wcl-login .wcl-login-qr {
+    display: none;
+  }
+
+  .wcl-login-main {
+    min-height: 0;
+    flex: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .login.wcl-login .hero-unit {
+    padding: 24px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wcl-login-brand-inner {
+    animation: none;
+  }
+}

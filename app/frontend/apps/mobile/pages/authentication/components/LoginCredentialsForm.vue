@@ -27,7 +27,6 @@ const emit = defineEmits<{
   ]
 }>()
 
-
 const loginSchema = defineFormSchema([
   {
     isLayout: true,
@@ -150,7 +149,7 @@ const sendCredentials = (formData: FormSubmitData<LoginCredentials>) => {
       </div>
       <FormKit
         wrapper-class="mt-6 flex grow justify-center items-center"
-        input-class="py-2 px-4 w-full h-14 text-xl rounded-xl select-none"
+        input-class="py-2 px-4 w-full h-12 text-base rounded-xl select-none"
         variant="submit"
         type="submit"
         :disabled="isDisabled"

@@ -12,12 +12,13 @@ const application = useApplicationStore()
 </script>
 
 <template>
-  <div class="flex justify-center p-2">
-    <CommonLogo />
+  <!-- WCL customization: logo and title on one line, left-aligned, under the brand header. -->
+  <div class="mb-6 flex items-center gap-4">
+    <CommonLogo class="max-h-12! max-w-20! shrink-0" />
+    <h1 class="text-2xl font-bold">
+      {{ $t(title) }}
+    </h1>
   </div>
-  <h1 class="mb-6 flex justify-center p-2 text-2xl font-bold">
-    {{ $t(title) }}
-  </h1>
   <template v-if="application.isMaintenanceModeActive">
     <div class="mb-4 flex items-center rounded-xl bg-red px-4 py-2 text-white">
       {{
