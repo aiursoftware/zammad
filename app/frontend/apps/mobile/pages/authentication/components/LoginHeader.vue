@@ -12,9 +12,12 @@ const application = useApplicationStore()
 </script>
 
 <template>
-  <!-- WCL customization: logo and title on one line, left-aligned, under the brand header. -->
-  <div class="mb-6 flex items-center gap-4">
-    <CommonLogo class="max-h-12! max-w-20! shrink-0" />
+  <!-- WCL customization: the logo on a light tile (company logos are usually made for a white
+    background), then the title, left-aligned under the brand header. -->
+  <div class="mb-6 flex flex-col items-start gap-4">
+    <div class="rounded-xl bg-white px-4 py-3">
+      <CommonLogo class="max-h-16! max-w-56!" />
+    </div>
     <h1 class="text-2xl font-bold">
       {{ $t(title) }}
     </h1>
