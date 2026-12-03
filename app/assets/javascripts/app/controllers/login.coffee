@@ -5,6 +5,7 @@ class Login extends App.ControllerFullPage
     'click .js-try-another':              'clickedTryAnotherTwoFactor'
     'click .js-select-two-factor-method': 'clickedAnotherTwoFactor'
     'submit .auth-providers form':        'clickedAuthProvider'
+    'click .js-themeToggle':              'toggleTheme'
   className: 'login'
 
   constructor: ->
@@ -241,6 +242,17 @@ class Login extends App.ControllerFullPage
     @preventDefaultAndStopPropagation(e)
 
     App.MobileDetection.redirectToMobile()
+
+  # WCL customization: light/dark switch on the sign-in page. The choice is kept in the browser
+  #   (localStorage "theme", also read by the layout before the app starts) until the user signs in
+  #   and has a saved Appearance preference.
+  toggleTheme: (e) ->
+    @preventDefaultAndStopPropagation(e)
+
+    theme = if document.documentElement.dataset.theme is 'dark' then 'light' else 'dark'
+    try
+      window.localStorage.setItem('theme', theme)
+    App.Event.trigger('ui:theme:set', theme: theme)
 
 App.Config.set('login', Login, 'Routes')
 App.Config.set('login/admin/:password_auth_token', Login, 'Routes')

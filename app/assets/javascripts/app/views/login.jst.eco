@@ -41,6 +41,10 @@
   </aside>
 
   <main class="wcl-login-main">
+    <button type="button" class="wcl-login-theme js-themeToggle" aria-label="<%- @Ti('Switch between light and dark mode') %>" title="<%- @Ti('Switch between light and dark mode') %>">
+      <svg class="wcl-login-theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="wcl-login-theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+    </button>
     <div class="fullscreen-center">
       <div class="fullscreen-body">
       <% if @C('maintenance_mode') || @C('import_mode'): %>

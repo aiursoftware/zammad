@@ -172,6 +172,7 @@
 /* ---------- Sign-in side ---------- */
 
 .wcl-login-main {
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -287,6 +288,61 @@
 .login.wcl-login .hero-unit.js-maintenanceMode {
   margin: 0 0 16px;
   box-shadow: none;
+}
+
+/* ---------- Light / dark switch (top right of the sign-in side) ---------- */
+
+.wcl-login-theme {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  cursor: pointer;
+  transition: color 150ms, border-color 150ms;
+}
+
+.wcl-login-theme:hover,
+.wcl-login-theme:focus-visible {
+  color: var(--header-primary);
+  border-color: var(--wcl-accent);
+}
+
+.wcl-login-theme svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Shows what a click switches to: the moon in light mode, the sun in dark mode. */
+.wcl-login-theme-sun,
+[data-theme='dark'] .wcl-login-theme-moon {
+  display: none;
+}
+
+[data-theme='dark'] .wcl-login-theme-sun {
+  display: block;
+}
+
+/* Company logos are usually made for a white background: keep it readable in dark mode. */
+[data-theme='dark'] .login.wcl-login .company-logo {
+  box-sizing: content-box;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fff;
 }
 
 /* ---------- Smaller screens: the brand panel becomes a short header ---------- */

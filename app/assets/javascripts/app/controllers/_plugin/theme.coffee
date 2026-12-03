@@ -18,7 +18,9 @@ class App.Theme extends App.Controller
     if window.matchMedia('(prefers-color-scheme: dark)').matches then 'dark' else 'light'
 
   currentTheme: (theme) =>
-    theme ||= App.Session.get('preferences')?.theme
+    # WCL customization: before signing in (or without a saved preference) use the choice made with
+    #   the switch on the sign-in page, see Login#toggleTheme.
+    theme ||= App.Session.get('preferences')?.theme || @browserTheme()
 
     switch theme
       when 'dark'
@@ -27,6 +29,12 @@ class App.Theme extends App.Controller
         'light'
       else
         @auto()
+
+  browserTheme: ->
+    try
+      window.localStorage.getItem('theme')
+    catch
+      null
 
   onMediaQueryChange: (event) =>
     @set(

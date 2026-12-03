@@ -17,7 +17,8 @@
     }
 
     try {
-      if(window.matchMedia('(prefers-color-scheme: dark)').matches && localStorage.getItem('theme') != 'light' && !window.location.href.includes('/tests_') ){
+      var storedTheme = localStorage.getItem('theme');
+      if((storedTheme == 'dark' || (storedTheme != 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)) && !window.location.href.includes('/tests_') ){
         document.documentElement.dataset.theme = 'dark';
       }
     } catch (e) { };
