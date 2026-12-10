@@ -1,4 +1,10 @@
+<% helpHeaderShown = false %>
 <% for item in @items: %>
+  <% if item.external && !helpHeaderShown: %>
+    <%# WCL customization: links an admin put in the main navigation get their own section. %>
+    <% helpHeaderShown = true %>
+    <div class="wcl-menu-section"><%- @T('Help & resources') %></div>
+  <% end %>
   <% if item.child: %>
   <div class="dropdown<%- ' open' if @openTab[item.target] %>">
     <a href="<%= item.target %>" class="menu-item js-<%- item.class %>MenuItem dropdown-toggle" data-toggle="dropdown">

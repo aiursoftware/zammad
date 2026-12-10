@@ -1,4 +1,14 @@
 <div id="navigation" class="navigation vertical">
+  <% if @employee: %>
+    <%# WCL customization: brand header for employees (customer role, no agent role). %>
+    <a class="wcl-nav-brand" href="#employee_home">
+      <img src="<%= @logoUrl %>" alt="" aria-hidden="true">
+      <span class="wcl-nav-brand-text">
+        <strong><%- @T('WorldCraft Logistics') %></strong>
+        <span><%= @C('product_name') %></span>
+      </span>
+    </a>
+  <% end %>
   <div class="search">
     <form class="search-holder">
       <input id="global-search" type="search" autocomplete="off" aria-label="<%= @Ti('Search') %>">

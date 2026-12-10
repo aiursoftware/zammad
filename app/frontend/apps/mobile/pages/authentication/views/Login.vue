@@ -4,6 +4,7 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
+import CommonLogo from '#shared/components/CommonLogo/CommonLogo.vue'
 import {
   useNotifications,
   NotificationTypes,
@@ -89,39 +90,43 @@ const showError = (error: UserError) => {
 
 <template>
   <CommonLoader v-if="isAutoRedirecting" class="min-h-screen" loading />
-  <!-- WCL customization: a navy brand header (same look as the desktop sign-in page), with the
-    form on a sheet that slides over it. -->
+  <!-- WCL customization: a photo header with the brand (same look as the desktop sign-in page),
+    with the sign-in card sliding over it. -->
   <div v-else class="flex h-full min-h-screen flex-col">
-    <header :class="$style.hero" class="relative shrink-0 overflow-hidden px-6 pb-14 text-white">
-      <div class="relative mx-auto w-full max-w-md">
+    <header :class="$style.hero" class="relative shrink-0 overflow-hidden px-6 pb-24">
+      <div class="relative mx-auto flex w-full max-w-md flex-col items-center text-center">
         <button
           v-if="statePreviousMap[loginFlow.state]"
-          class="-ms-2 mb-2 flex size-11 cursor-pointer items-center justify-center"
+          class="-ms-2 mb-2 flex size-11 cursor-pointer items-center justify-center self-start"
           :aria-label="__('Go back')"
           @click="goBack"
         >
           <CommonIcon name="chevron-left" decorative />
         </button>
-        <p class="flex items-center gap-2.5 text-xs font-bold tracking-[0.14em] uppercase">
-          <span class="size-2.5 bg-blue shadow-[0_0_0_4px_rgba(35,162,205,0.25)]"></span>
-          {{ $c.product_name }}
-        </p>
-        <p
-          v-if="loginFlow.state === 'credentials'"
-          class="mt-4 text-[28px] leading-tight font-bold tracking-tight text-balance"
-        >
-          {{ $t('Get help with anything at work, in one place.') }}
+        <div :class="$style.wordmark">
+          <CommonLogo :class="$style.logo" />
+          <span>{{ $t('WorldCraft Logistics') }}</span>
+        </div>
+        <p :class="$style.product">{{ $c.product_name }}</p>
+        <p v-if="loginFlow.state === 'credentials'" :class="$style.tagline">
+          {{ $t('Manage requests, operations and support anytime, anywhere.') }}
         </p>
       </div>
     </header>
     <div
-      class="relative z-10 -mt-8 flex flex-1 flex-col items-center rounded-t-3xl bg-black px-6 pt-8 pb-4"
+      :class="$style.sheet"
+      class="relative z-10 mx-3 -mt-20 flex flex-1 flex-col items-center rounded-3xl px-5 pt-7 pb-4"
     >
       <main class="w-full max-w-md">
         <div class="flex grow flex-col justify-center">
           <div class="mb-5 grow">
             <LoginHeader
               :title="loginFlow.state === 'credentials' ? __('Welcome back') : loginPageTitle"
+              :subtitle="
+                loginFlow.state === 'credentials'
+                  ? $t('Sign in to your %s', $c.product_name)
+                  : undefined
+              "
             />
             <LoginCredentialsForm
               v-if="loginFlow.state === 'credentials' && showPasswordLogin"
@@ -214,22 +219,64 @@ const showError = (error: UserError) => {
 
 <style module>
 .hero {
-  padding-top: calc(env(safe-area-inset-top) + 1.75rem);
+  padding-top: calc(env(safe-area-inset-top) + 1.5rem);
+  color: #002b39;
   background:
-    radial-gradient(420px 300px at 0% 0%, rgba(30, 150, 210, 0.38), transparent 65%),
-    radial-gradient(380px 320px at 110% 120%, rgba(25, 80, 160, 0.6), transparent 60%), #0e1a29;
+    linear-gradient(
+      180deg,
+      rgb(234 246 252 / 0.92) 0%,
+      rgb(234 246 252 / 0.55) 45%,
+      transparent 75%
+    ),
+    url('/assets/images/wcl-hero-sm.jpg') 80% 100% / cover no-repeat,
+    #dff1fb;
+  min-height: 300px;
 }
 
-/* A faint grid, like a floor plan, fading out towards the bottom. */
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 36px 36px;
-  mask-image: linear-gradient(to bottom, #000, transparent 90%);
-  pointer-events: none;
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.logo {
+  width: 40px !important;
+  height: 40px !important;
+  max-width: 40px !important;
+  padding: 2px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #fff;
+}
+
+.product {
+  margin-top: 10px;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #008db9;
+}
+
+.tagline {
+  max-width: 300px;
+  margin-top: 6px;
+  color: #33495a;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.sheet {
+  /* fields stand out on the white card: a light blue-gray well instead of white on white */
+  --color-gray-500: #f3f7fa;
+
+  border: 1px solid #dde6ed;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(0 43 57 / 0.05),
+    0 24px 60px -28px rgb(0 43 57 / 0.35);
 }
 </style>

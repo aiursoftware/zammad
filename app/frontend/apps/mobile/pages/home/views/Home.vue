@@ -12,6 +12,8 @@ import type { MenuItem } from '#mobile/components/CommonSectionMenu/index.ts'
 import { useIsEmployee } from '#mobile/composables/useIsEmployee.ts'
 import { useTicketOverviews } from '#mobile/entities/ticket/composables/useTicketOverviews.ts'
 
+import EmployeeHome from '../components/EmployeeHome.vue'
+
 const IS_DEV = import.meta.env.DEV
 
 const session = useSessionStore()
@@ -43,8 +45,8 @@ const menu: MenuItem[] = [
     : []),
 ]
 
-// WCL customization: employees (customer role only) get a home in their own words: a greeting, one
-//   button to ask for help and their request lists, without the agent's overview management.
+// WCL customization: employees (customer role only) get their own home (EmployeeHome.vue): a
+//   welcome card, the counts of their requests, the latest requests and quick actions.
 const isEmployee = useIsEmployee()
 
 const overviews = useTicketOverviews()
@@ -64,32 +66,7 @@ const ticketOverview = computed<MenuItem[]>(() => {
 </script>
 
 <template>
-  <div v-if="isEmployee" class="p-4 pt-[calc(1.5rem+env(safe-area-inset-top))]">
-    <header class="mb-6">
-      <h1 class="text-3xl font-bold">
-        {{ $t('Hi %s', session.user?.firstname || '') }}
-      </h1>
-      <p class="mt-1 text-base text-white/70">{{ $t('How can we help today?') }}</p>
-    </header>
-    <CommonLink
-      v-if="ticketCreateEnabled"
-      link="/tickets/create"
-      class="mb-6 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-action p-4 text-lg font-semibold text-white"
-    >
-      <CommonIcon name="add" size="small" decorative />
-      {{ $t('New request') }}
-    </CommonLink>
-    <CommonSectionMenu :items="ticketOverview" :header-label="__('My requests')">
-      <template v-if="overviews.loading" #before-items>
-        <div class="flex w-full justify-center">
-          <CommonIcon name="loading" animation="spin" />
-        </div>
-      </template>
-    </CommonSectionMenu>
-    <CommonLink :aria-label="$t('Search…')" link="/search">
-      <CommonInputSearch aria-hidden="true" tabindex="-1" wrapper-class="mt-2" no-border />
-    </CommonLink>
-  </div>
+  <EmployeeHome v-if="isEmployee" />
   <div v-else class="p-4 pt-[calc(1rem+env(safe-area-inset-top))]">
     <h1 class="mb-5 flex w-full items-center justify-center text-4xl font-bold">
       {{ $t('Home') }}

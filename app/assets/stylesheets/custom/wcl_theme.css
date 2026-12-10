@@ -1,30 +1,43 @@
 /*
  * WCL customization: Worldcraft Logistics look & feel.
  *
- * Brand layer on top of Zammad's own theme variables (zammad.scss). One accent
- * (the WCL logo blue), one cool gray family (hue ~212) and a navy menu instead of
- * Zammad's charcoal. Loaded after zammad.scss, so variables here win; component
- * rules below only adjust spacing, shape, case and states - no markup changes.
+ * Brand layer on top of Zammad's own theme variables (zammad.scss), following the
+ * WCL design system: Deep Navy #002B39 (brand areas), Dark Teal #003344, Primary
+ * Teal #00617F (buttons, links, navigation), Accent Blue #008DB9 (icons, highlights),
+ * white and Light Blue Gray #F3F7FA surfaces, text #172B3A / #64748B, one typeface
+ * (Inter) and soft rounded cards. Loaded after zammad.scss, so variables here win.
  */
 
 :root {
   /* brand */
-  --wcl-accent: hsl(201, 78%, 36%);
-  --wcl-accent-strong: hsl(201, 80%, 29%);
-  --wcl-accent-bright: hsl(199, 82%, 52%);
-  --wcl-accent-tint: hsla(201, 78%, 40%, 0.1);
-  --wcl-accent-ring: hsla(201, 78%, 45%, 0.28);
-  --wcl-navy: hsl(212, 46%, 15%);
-  --wcl-navy-deep: hsl(212, 50%, 11%);
-  --wcl-radius: 0;
-  --wcl-radius-lg: 0;
+  --wcl-accent: #00617f; /* Primary Teal */
+  --wcl-accent-strong: #004d66;
+  --wcl-accent-bright: #008db9; /* Accent Blue */
+  --wcl-accent-tint: rgba(0, 141, 185, 0.1);
+  --wcl-accent-ring: rgba(0, 141, 185, 0.28);
+  --wcl-navy: #034; /* Dark Teal */
+  --wcl-navy-deep: #002b39; /* Deep Navy */
+  --wcl-surface: #f3f7fa; /* Light Blue Gray */
+  --wcl-radius: 8px;
+  --wcl-radius-lg: 14px;
+
+  /* status colours: success, warning, error, pending */
+  --wcl-success: #15803d;
+  --wcl-success-tint: #e8f6ee;
+  --wcl-warning: #b45309;
+  --wcl-warning-tint: #fdf4e3;
+  --wcl-danger: #b91c1c;
+  --wcl-danger-tint: #fdecec;
+  --wcl-pending: #6d28d9;
+  --wcl-pending-tint: #f1ebfd;
+  --wcl-info-tint: #e6f3f8;
   --wcl-ease: cubic-bezier(0.32, 0.72, 0, 1);
 
   /* text */
-  --header-primary: hsl(212, 38%, 16%);
-  --header-secondary: hsl(212, 14%, 42%); /* 5.5:1 on white (WCAG AA); 58% was 3.1:1 */
-  --text-normal: hsl(212, 16%, 27%);
-  --text-muted: hsl(212, 10%, 44%); /* 4.5:1 or more on the light surfaces (WCAG AA); 48% was 4.4:1 */
+  --header-primary: #172b3a; /* Text Primary */
+  --header-secondary: #526173;
+  --text-normal: #24394a;
+  --text-muted: #5b6b7e; /* Text Secondary (#64748B), a touch darker so it stays 4.5:1 on #F3F7FA */
   --text-muted-alt: hsl(212, 12%, 55%);
   --text-link: var(--wcl-accent);
   --text-nav: var(--text-normal);
@@ -36,20 +49,21 @@
   --button-active: var(--wcl-navy);
 
   /* surfaces */
-  --background-primary: hsl(210, 28%, 97.5%);
-  --background-primary-alt: hsl(210, 24%, 94.5%);
-  --background-secondary-hover: hsl(210, 30%, 95.5%);
+  --background-primary: var(--wcl-surface);
+  --background-primary-alt: #e9f0f5;
+  --background-secondary: #fff;
+  --background-secondary-hover: #eef4f8;
   --background-tertiary: var(--wcl-navy);
   --background-quaternary: var(--wcl-navy-deep);
   --background-active: var(--wcl-navy);
-  --background-highlight: hsl(200, 85%, 92%);
-  --background-article-customer: hsl(201, 52%, 94%);
-  --background-article-customer-meta: hsl(201, 48%, 96.5%);
-  --background-modifier-hover: hsla(212, 30%, 40%, 0.08);
+  --background-highlight: #dcf0f7;
+  --background-article-customer: #eaf4f8;
+  --background-article-customer-meta: #f3f9fb;
+  --background-modifier-hover: rgba(0, 97, 127, 0.06);
 
   /* lines & focus */
-  --border: hsl(212, 20%, 89%);
-  --border-alt: hsl(212, 20%, 85%);
+  --border: #dde6ed;
+  --border-alt: #cbd8e2;
   --border-highlight: var(--wcl-accent);
   --border-article-customer: hsl(201, 38%, 87%);
   --shadow-highlight: var(--wcl-accent-ring);
@@ -61,11 +75,11 @@
   --fullscreen-drop-shadow: 0 10px 30px hsla(212, 60%, 5%, 0.35), 0 2px 6px hsla(212, 60%, 5%, 0.2);
 
   /* main menu (left bar) */
-  --menu-text: hsl(212, 22%, 80%);
-  --menu-icon: hsl(212, 18%, 62%);
+  --menu-text: #cfe3ea;
+  --menu-icon: #8fb6c4;
   --menu-background-active: var(--wcl-accent);
-  --menu-background-primary-hover: hsla(212, 60%, 4%, 0.35);
-  --menu-switch-background: hsl(212, 50%, 6%);
+  --menu-background-primary-hover: rgba(255, 255, 255, 0.07);
+  --menu-switch-background: #001f2a;
 
   /* tags */
   --tag-text: hsl(212, 22%, 32%);
@@ -73,13 +87,23 @@
 }
 
 [data-theme='dark'] {
-  --wcl-accent: hsl(201, 72%, 42%);
-  --wcl-accent-strong: hsl(201, 74%, 35%);
-  --wcl-accent-bright: hsl(199, 80%, 60%);
+  --wcl-accent: #0a7fa3;
+  --wcl-accent-strong: #006a8a;
+  --wcl-accent-bright: #3fb6dc;
   --wcl-accent-tint: hsla(199, 80%, 60%, 0.14);
   --wcl-accent-ring: hsla(199, 80%, 60%, 0.3);
-  --wcl-navy: hsl(214, 30%, 11%);
-  --wcl-navy-deep: hsl(214, 32%, 8%);
+  --wcl-navy: #0c2530;
+  --wcl-navy-deep: #071b23;
+  --wcl-surface: #0f2029;
+  --wcl-success-tint: rgba(34, 197, 94, 0.14);
+  --wcl-warning-tint: rgba(245, 158, 11, 0.14);
+  --wcl-danger-tint: rgba(239, 68, 68, 0.14);
+  --wcl-pending-tint: rgba(139, 92, 246, 0.16);
+  --wcl-info-tint: rgba(63, 182, 220, 0.14);
+  --wcl-success: #4ade80;
+  --wcl-warning: #fbbf24;
+  --wcl-danger: #f87171;
+  --wcl-pending: #a78bfa;
   --header-primary: hsl(210, 30%, 96%);
   --header-secondary: hsl(212, 12%, 66%);
   --text-normal: hsl(212, 16%, 85%);
@@ -119,7 +143,7 @@
   --wcl-highlight: hsla(0, 0%, 100%, 0.75);
   --wcl-ambient: 0 1px 1px hsla(212, 50%, 20%, 0.04), 0 18px 40px -16px hsla(212, 50%, 20%, 0.18);
   --wcl-bezel: var(--wcl-ambient);
-  --wcl-grain-opacity: 0.025;
+  --wcl-grain-opacity: 0; /* clean surfaces; the grain layer is kept for dark mode only */
 }
 
 [data-theme='dark'] {
@@ -129,38 +153,48 @@
   --wcl-grain-opacity: 0.04;
 }
 
-/* ---------- Typeface: Plus Jakarta Sans (self-hosted, SIL OFL, see PlusJakartaSans-OFL.txt) ---------- */
+/* ---------- Typeface: Inter (self-hosted variable font, SIL OFL, see Inter-OFL.txt) ---------- */
 
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family: Inter;
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/assets/fonts/PlusJakartaSans-vietnamese.woff2') format('woff2');
+  src: url('/assets/fonts/Inter-vietnamese.woff2') format('woff2');
   unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
 }
 
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family: Inter;
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/assets/fonts/PlusJakartaSans-latin-ext.woff2') format('woff2');
+  src: url('/assets/fonts/Inter-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family: Inter;
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/assets/fonts/PlusJakartaSans-latin.woff2') format('woff2');
+  src: url('/assets/fonts/Inter-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Type scale: page title 26/600, section 18/600, body 15/400, label 14/550, helper 13/400. */
+:root {
+  --wcl-font: 'Inter', 'Fira Sans', system-ui, sans-serif;
+  --wcl-fs-title: 26px;
+  --wcl-fs-section: 18px;
+  --wcl-fs-body: 15px;
+  --wcl-fs-label: 14px;
+  --wcl-fs-helper: 13px;
+}
+
 body {
-  font-family: 'Plus Jakarta Sans', 'Fira Sans', sans-serif;
-  word-spacing: 0.08em; /* the face ships very narrow spaces; words ran together */
+  font-family: var(--wcl-font);
+  font-feature-settings: 'cv11', 'ss01'; /* Inter: single-storey a, open digits */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -216,11 +250,10 @@ body::after {
 
 :root {
   --wcl-ambient-bg:
-    radial-gradient(1100px 640px at 18% -12%, hsla(199, 88%, 62%, 0.2), transparent 62%),
-    radial-gradient(900px 640px at 108% 110%, hsla(212, 80%, 58%, 0.16), transparent 60%),
-    radial-gradient(600px 420px at 88% 6%, hsla(190, 75%, 60%, 0.1), transparent 70%),
-    hsl(210, 30%, 96.5%);
-  --wcl-pane: hsla(0, 0%, 100%, 0.62);
+    radial-gradient(1100px 640px at 18% -12%, rgba(0, 141, 185, 0.09), transparent 62%),
+    radial-gradient(900px 640px at 108% 110%, rgba(0, 97, 127, 0.07), transparent 60%),
+    var(--wcl-surface);
+  --wcl-pane: hsla(0, 0%, 100%, 0.78);
   --wcl-pane-line: hsla(212, 40%, 20%, 0.07);
 }
 
@@ -257,7 +290,7 @@ body {
 /* ---------- Main menu (left bar) ---------- */
 
 .navigation {
-  background: linear-gradient(180deg, hsl(212, 46%, 15%) 0%, hsl(212, 52%, 9%) 100%);
+  background: linear-gradient(180deg, #003a4d 0%, var(--wcl-navy-deep) 100%);
 }
 
 [data-theme='dark'] .navigation {
@@ -274,7 +307,7 @@ body {
 
 .navigation .menu-item.is-active,
 .navigation .menu-item.is-hovered {
-  background: linear-gradient(90deg, hsl(201, 80%, 36%), hsl(200, 74%, 42%));
+  background: linear-gradient(90deg, var(--wcl-accent), #0077a0);
 }
 
 /* ---------- Secondary sidebar (overviews, admin, profile) ---------- */
@@ -306,10 +339,10 @@ body {
   color: var(--wcl-accent-bright);
 }
 
-/* ---------- Buttons: straight edges, physical press ---------- */
+/* ---------- Buttons: rounded, physical press ---------- */
 
 .btn {
-  border-radius: 0;
+  border-radius: var(--wcl-radius);
   transition:
     background-color 300ms var(--wcl-ease),
     border-color 300ms var(--wcl-ease),
@@ -435,19 +468,19 @@ body {
 }
 
 .tag:not(.form-group) {
-  border-radius: 0;
+  border-radius: 6px;
 }
 
 .popover,
 .dropdown-menu {
   border: none;
-  border-radius: 0;
+  border-radius: var(--wcl-radius);
   box-shadow:
     0 12px 32px -8px hsla(212, 60%, 10%, 0.25),
     0 2px 6px hsla(212, 60%, 10%, 0.08);
 }
 
-/* Zammad's own rounded corners: straight everywhere. Avatars and status dots stay round. */
+/* One corner radius family everywhere. Avatars and status dots stay round. */
 .hero-unit,
 .alert,
 .box,
@@ -462,9 +495,12 @@ body {
 .ticket-article-item .textBubble,
 .textBubble,
 .attachment,
-.label-badge,
+.label-badge {
+  border-radius: var(--wcl-radius);
+}
+
 .badge {
-  border-radius: 0;
+  border-radius: 999px;
 }
 
 /* ---------- Ticket header: one left-aligned row instead of a centered stack ---------- */
@@ -552,9 +588,19 @@ body {
 .signup,
 .getstarted {
   background:
-    radial-gradient(900px 520px at 12% -8%, hsla(199, 85%, 48%, 0.32), transparent 62%),
-    radial-gradient(800px 600px at 105% 108%, hsla(212, 75%, 38%, 0.5), transparent 60%),
-    radial-gradient(500px 400px at 85% 10%, hsla(190, 70%, 45%, 0.12), transparent 70%),
+    radial-gradient(900px 520px at 12% -8%, rgba(0, 141, 185, 0.14), transparent 62%),
+    radial-gradient(800px 600px at 105% 108%, rgba(0, 97, 127, 0.12), transparent 60%),
+    var(--wcl-surface);
+}
+
+[data-theme='dark'] .login,
+[data-theme='dark'] .reset_password,
+[data-theme='dark'] .request_admin_password_auth,
+[data-theme='dark'] .signup,
+[data-theme='dark'] .getstarted {
+  background:
+    radial-gradient(900px 520px at 12% -8%, rgba(0, 141, 185, 0.28), transparent 62%),
+    radial-gradient(800px 600px at 105% 108%, rgba(0, 77, 102, 0.45), transparent 60%),
     var(--wcl-navy-deep);
 }
 
@@ -562,9 +608,9 @@ body {
 .reset_password .hero-unit,
 .signup .hero-unit {
   border: none;
-  border-radius: 0;
+  border-radius: var(--wcl-radius-lg);
   padding: 36px 36px 28px;
-  box-shadow: 0 40px 80px -24px hsla(212, 80%, 3%, 0.7);
+  box-shadow: 0 1px 2px rgba(0, 43, 57, 0.06), 0 24px 60px -24px rgba(0, 43, 57, 0.28);
 }
 
 .login .hero-unit .btn--primary {
@@ -581,7 +627,7 @@ body {
   gap: 12px;
   padding: 14px 26px;
   border: none;
-  border-radius: 0;
+  border-radius: var(--wcl-radius);
   color: hsl(199, 70%, 90%);
   font-size: 14px;
   font-weight: 500;
