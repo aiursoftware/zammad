@@ -113,12 +113,18 @@ class Navigation extends App.Controller
       openTab[href] = true
     )
 
+    # keep the highlighted entry of pages without a task worker (WCL)
+    activeHref = @$('.js-menu .menu-item.is-active').attr('href')
+
     # render menu
     @$('.js-menu').html App.view('navigation/menu')(
       items:     items
       openTab:   openTab
       activeTab: activeTab
     )
+
+    if activeHref && _.isEmpty(activeTab)
+      @$(".js-menu .menu-item[href=\"#{activeHref}\"]").addClass('is-active')
 
   # Public links with the "Main Navigation" context, after the built-in entries (WCL).
   publicLinkItems: ->
@@ -255,8 +261,14 @@ class Navigation extends App.Controller
       @appEl.find('#navigation').remove()
       return
 
+    # WCL customization: employees (customer role, no agent role) get a labelled, branded menu.
+    employee = App.WclEmployeeHome?.isEmployee() || false
+    $('body').toggleClass('wcl-employee', employee)
+
     navigation = $(App.view('navigation')(
-      user: user
+      user:     user
+      employee: employee
+      logoUrl:  @logoUrl()
     ))
 
     @taskbar?.releaseController()

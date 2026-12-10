@@ -23,8 +23,9 @@ class MobileController < ApplicationController
         # dir: "ltr",
         # lang: "en-US",
         orientation:      'portrait',
-        background_color: '#191919',
-        theme_color:      '#191919',
+        # WCL customization: light app with a brand navy status bar.
+        background_color: '#f3f7fa',
+        theme_color:      '#002b39',
         display:          'standalone',
         start_url:        '/mobile/',
         icons:            [

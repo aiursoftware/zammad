@@ -90,9 +90,9 @@ class App.Dashboard extends App.Controller
     else if @permissionCheck('ticket.agent')
       @title __('Dashboard')
       @navupdate '#dashboard'
-    # in case of being only customer, redirect to default router
+    # in case of being only customer, redirect to the employee Overview page (WCL customization)
     else if @permissionCheck('ticket.customer')
-      @navigate '#ticket/view', { hideCurrentLocationFromHistory: true }
+      @navigate '#employee_home', { hideCurrentLocationFromHistory: true }
     # in case of being only admin, redirect to admin interface (show no empty white content page)
     else if @permissionCheck('admin')
       @navigate '#manage', { hideCurrentLocationFromHistory: true }

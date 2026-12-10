@@ -53,8 +53,9 @@ class CustomerTicketCreate extends App.ControllerAppContent
     handlers = @Config.get('TicketCreateFormHandler')
 
     @html App.view('customer_ticket_create')(
-      head: __('New request')
+      head: __('Create New Request')
       form_id: @form_id
+      svg: App.WclEmployeeHome.svg
     )
 
     pre_top     = { ticket_duplicate_detection: { name: 'ticket_duplicate_detection', display: 'ticket_duplicate_detection', tag: 'ticket_duplicate_detection', label_class: 'hidden', renderTarget: '.ticket-form-top', null: true } }
@@ -67,7 +68,7 @@ class CustomerTicketCreate extends App.ControllerAppContent
     relabel = (attrs, name, display, extra = {}) ->
       attrs[name] = Object.assign({}, attrs[name], { display: display }, extra) if attrs[name]
     relabel(top, 'title', __('Short summary'), { placeholder: __('e.g. Printer on the 2nd floor is out of toner') })
-    relabel(article_top, 'body', __('Describe the problem'))
+    relabel(article_top, 'body', __('Describe the problem'), { placeholder: __('What happened, what you already tried, and anything else that helps (e.g. error message, room, device).') })
     relabel(middle, 'group_id', __('Team'))
 
     @controllerFormCreateMiddle = new App.ControllerForm(
@@ -88,6 +89,8 @@ class CustomerTicketCreate extends App.ControllerAppContent
       articleParamsCallback: @articleParams
     )
 
+    @wclGroupFields()
+
     @$('[name="group_id"], [name="organization_id"]').bind('change', =>
       @sidebarWidget.render(@params())
     )
@@ -97,6 +100,18 @@ class CustomerTicketCreate extends App.ControllerAppContent
       params:       defaults
       sidebarState: @sidebarState
     )
+
+  # WCL customization: where and when go to "Request Details", the rest stays under
+  #   "Request Classification". Moves the rendered fields only; names, values, form rules and
+  #   validation are unchanged because they stay in the same form.
+  DETAIL_FIELDS = ['location', 'target_date']
+
+  wclGroupFields: =>
+    details = @$('.wcl-form-details')
+    for name in DETAIL_FIELDS
+      details.append(@$(".ticket-form-middle [data-attribute-name='#{name}']"))
+    @$('.wcl-form-section--details').toggleClass('hide', details.children().length is 0)
+    @$('.attachmentPlaceholder-label').text(App.i18n.translateInline('Drag and drop files here, or click to select'))
 
   cancel: ->
     @navigate '#'

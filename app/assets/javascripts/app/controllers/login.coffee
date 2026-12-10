@@ -6,6 +6,8 @@ class Login extends App.ControllerFullPage
     'click .js-select-two-factor-method': 'clickedAnotherTwoFactor'
     'submit .auth-providers form':        'clickedAuthProvider'
     'click .js-themeToggle':              'toggleTheme'
+    'click .js-revealPassword':           'revealPassword'
+    'click .js-installApp':               'toggleInstallApp'
   className: 'login'
 
   constructor: ->
@@ -253,6 +255,30 @@ class Login extends App.ControllerFullPage
     try
       window.localStorage.setItem('theme', theme)
     App.Event.trigger('ui:theme:set', theme: theme)
+
+  # WCL customization: eye button in the password field.
+  revealPassword: (e) ->
+    @preventDefaultAndStopPropagation(e)
+    button = $(e.currentTarget)
+    input  = button.siblings('input')
+    shown  = input.attr('type') is 'password'
+    input.attr('type', if shown then 'text' else 'password')
+    label = if shown then __('Hide password') else __('Show password')
+    button
+      .attr('aria-pressed', String(shown))
+      .attr('aria-label', App.i18n.translateInline(label))
+      .attr('title', App.i18n.translateInline(label))
+      .toggleClass('is-shown', shown)
+    input.trigger('focus')
+
+  # WCL customization: "Install app" shows the steps under the QR code.
+  toggleInstallApp: (e) ->
+    @preventDefaultAndStopPropagation(e)
+    button = $(e.currentTarget)
+    steps  = @$('.wcl-login-app-steps')
+    open   = steps.prop('hidden')
+    steps.prop('hidden', !open)
+    button.attr('aria-expanded', String(open))
 
 App.Config.set('login', Login, 'Routes')
 App.Config.set('login/admin/:password_auth_token', Login, 'Routes')

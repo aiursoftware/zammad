@@ -1,42 +1,29 @@
 <div class="login fullscreen wcl-login">
-  <%# WCL customization: split sign-in page. Left: who we are and the phone app. Right: the sign-in form. %>
+  <%# WCL customization: split sign-in page. Left: who we are, over the logistics photo. Right: the sign-in card. %>
   <aside class="wcl-login-brand">
+    <img class="wcl-login-brand-photo" src="/assets/images/wcl-hero.jpg" srcset="/assets/images/wcl-hero-sm.jpg 960w, /assets/images/wcl-hero.jpg 1672w" sizes="(max-width: 960px) 100vw, 50vw" alt="" aria-hidden="true">
     <div class="wcl-login-brand-inner">
-      <div class="wcl-login-brand-name"><%= @C('product_name') %></div>
-      <h1 class="wcl-login-brand-title"><%- @T('Get help with anything at work, in one place.') %></h1>
-      <p class="wcl-login-brand-lead"><%- @T('Report a problem, ask for equipment or access, and follow every request until it is solved.') %></p>
-      <ul class="wcl-login-brand-points">
-        <li><%- @Icon('checkmark') %><span><%- @T('Send a request in under a minute') %></span></li>
-        <li><%- @Icon('checkmark') %><span><%- @T('See the status and replies at any time') %></span></li>
-        <li><%- @Icon('checkmark') %><span><%- @T('Works on your computer and your phone') %></span></li>
-      </ul>
-
-      <%# WCL customization: QR code to open the support desk on a phone (hidden on small screens). %>
-      <div class="wcl-login-qr">
-        <div class="wcl-login-qr-head">
-          <img class="wcl-login-qr-code" src="/assets/images/wcl-support-desk-qr.png" alt="<%- @Ti('QR code for %s', @C('product_name')) %>" width="160" height="160">
-          <div class="wcl-login-qr-text">
-            <strong><%- @T('Get the app on your phone') %></strong>
-            <span><%- @T('No app store needed. It takes less than a minute.') %></span>
-            <a class="btn btn--small wcl-login-qr-download" href="/assets/images/wcl-support-desk-qr.png" download="WCL-Support-Desk-QR.png"><%- @Icon('download') %> <%- @T('Download QR code') %></a>
-          </div>
-        </div>
-        <ol class="wcl-login-qr-steps">
-          <li><%- @T('Scan this code with your phone camera and open the link.') %></li>
-          <li><%- @T('Sign in with your work account.') %></li>
-          <li>
-            <%- @T('Add it to your home screen:') %>
-            <dl>
-              <dt><%- @T('iPhone') %></dt>
-              <dd><%- @T('In Safari, tap |Share| (the square with an arrow), then |Add to Home Screen|.') %></dd>
-              <dt><%- @T('Android') %></dt>
-              <dd><%- @T('In Chrome, tap the menu |⋮|, then |Install app| or |Add to Home screen|.') %></dd>
-            </dl>
-          </li>
-        </ol>
-        <p class="wcl-login-qr-note"><%- @T('The %s icon then opens the app full screen, like any other app.', @C('product_name')) %></p>
+      <div class="wcl-login-wordmark">
+        <img src="<%= @logoUrl %>" alt="" aria-hidden="true">
+        <span><%- @T('WorldCraft Logistics') %></span>
       </div>
-
+      <div class="wcl-login-eyebrow"><%= @C('product_name') %></div>
+      <h1 class="wcl-login-brand-title"><%- @T('Get help with anything at work,') %> <span><%- @T('in one place.') %></span></h1>
+      <p class="wcl-login-brand-lead"><%- @T('One place for requests, operations and support across WorldCraft Logistics.') %></p>
+      <ul class="wcl-login-brand-points">
+        <li>
+          <span class="wcl-login-point-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+          <span><strong><%- @T('Fast & simple') %></strong><%- @T('Send a request in under a minute.') %></span>
+        </li>
+        <li>
+          <span class="wcl-login-point-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span>
+          <span><strong><%- @T('All in one') %></strong><%- @T('IT, facilities, maintenance and more, in one place.') %></span>
+        </li>
+        <li>
+          <span class="wcl-login-point-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span><strong><%- @T('Secure & reliable') %></strong><%- @T('Sign in with your work account.') %></span>
+        </li>
+      </ul>
     </div>
   </aside>
 
@@ -57,9 +44,12 @@
       <% user_show_password_login = @C('user_show_password_login') || _.isEmpty(@auth_providers) %>
 
       <div class="hero-unit">
-        <img class="company-logo" src="<%= @logoUrl %>" alt="<%= @C('product_name') %>">
-        <h2 class="wcl-login-heading"><%- @T('Sign in') %></h2>
-        <p class="wcl-login-sub"><%- @T('Log in to %s', @C('fqdn')) %></p>
+        <div class="wcl-login-card-brand">
+          <img class="company-logo" src="<%= @logoUrl %>" alt="<%= @C('product_name') %>">
+          <span><%- @T('WorldCraft Logistics') %></span>
+        </div>
+        <h2 class="wcl-login-heading"><%- @T('Welcome back') %></h2>
+        <p class="wcl-login-sub"><%- @T('Sign in to your %s', @C('product_name')) %></p>
 
         <% if @item.showAdminPasswordLogin || user_show_password_login: %>
           <form id="login" class="js-form">
@@ -71,33 +61,45 @@
 
             <div class="form-group">
               <div class="formGroup-label">
-                <label for="username"><%- @Ti('Username / email') %></label>
+                <label for="username"><%- @Ti('Username / email') %> <span class="wcl-required" aria-hidden="true">*</span></label>
               </div>
-              <input id="username" name="username" type="text" class="form-control" value="<%= @item.formPayload?.username %>" autocapitalize="off" />
+              <div class="wcl-login-field">
+                <svg class="wcl-login-field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <input id="username" name="username" type="text" class="form-control" value="<%= @item.formPayload?.username %>" autocapitalize="off" autocomplete="username" placeholder="<%- @Ti('name@worldcraftlogistics.com') %>" required />
+              </div>
             </div>
 
             <div class="form-group">
               <div class="formGroup-label">
-                <label for="password"><%- @Ti('Password') %></label>
+                <label for="password"><%- @Ti('Password') %> <span class="wcl-required" aria-hidden="true">*</span></label>
               </div>
-              <input id="password" name="password" type="password" class="form-control" autocomplete="off"/>
+              <div class="wcl-login-field">
+                <svg class="wcl-login-field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <input id="password" name="password" type="password" class="form-control" autocomplete="current-password" required/>
+                <button type="button" class="wcl-login-reveal js-revealPassword" aria-label="<%- @Ti('Show password') %>" aria-pressed="false" title="<%- @Ti('Show password') %>">
+                  <svg class="wcl-login-reveal-show" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="wcl-login-reveal-hide" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/></svg>
+                </button>
+              </div>
             </div>
 
-            <div class="form-group">
+            <div class="wcl-login-row">
               <label class="inline-label checkbox-replacement">
                 <input name="remember_me" value="1" type="checkbox">
                 <%- @Icon('checkbox', 'icon-unchecked') %>
                 <%- @Icon('checkbox-checked', 'icon-checked') %>
                 <span class="label-text"><%- @T('Remember me') %></span>
               </label>
+              <% if @C('user_lost_password'): %>
+                <a href="#password_reset" class="wcl-login-forgot"><%- @T('Forgot password?') %></a>
+              <% end %>
             </div>
 
             <div class="form-controls">
-              <button class="btn btn--primary" type="submit"><%- @T('Sign in') %></button>
-
-              <% if @C('user_lost_password'): %>
-                <a href="#password_reset" class="btn btn--text btn--secondary align-center"><%- @T('Forgot password?') %></a>
-              <% end %>
+              <button class="btn btn--primary wcl-login-submit" type="submit">
+                <%- @T('Sign in') %>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
             </div>
 
           </form>
@@ -112,7 +114,7 @@
           <div class="separator">
             <span class="separator-text">
               <% if @C('user_show_password_login'): %>
-                <%- @T('or sign in using') %>
+                <%- @T('Or sign in using') %>
               <% else: %>
                 <%- @T('Sign in using') %>
               <% end %>
@@ -133,6 +135,31 @@
             <% end %>
           </div>
         <% end %>
+
+        <%# WCL customization: open the support desk on a phone (no app store needed). %>
+        <div class="wcl-login-app">
+          <div class="wcl-login-app-text">
+            <strong>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+              <%- @T('Get the app on your phone') %>
+            </strong>
+            <span><%- @T('No app store needed. It takes less than a minute.') %></span>
+            <button type="button" class="btn btn--small wcl-login-app-install js-installApp" aria-expanded="false" aria-controls="wcl-login-app-steps">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+              <%- @T('Install app') %>
+            </button>
+          </div>
+          <img class="wcl-login-app-qr" src="/assets/images/wcl-support-desk-qr.png" alt="<%- @Ti('QR code for %s', @C('product_name')) %>" width="96" height="96">
+          <div class="wcl-login-app-steps" id="wcl-login-app-steps" hidden>
+            <ol>
+              <li><%- @T('Scan this code with your phone camera and open the link.') %></li>
+              <li><%- @T('Sign in with your work account.') %></li>
+              <li><%- @T('iPhone: in Safari, tap |Share|, then |Add to Home Screen|.') %></li>
+              <li><%- @T('Android: in Chrome, tap the menu |⋮|, then |Install app|.') %></li>
+            </ol>
+            <a class="wcl-login-app-download" href="/assets/images/wcl-support-desk-qr.png" download="WCL-Support-Desk-QR.png"><%- @T('Download QR code') %></a>
+          </div>
+        </div>
       </div>
 
       <div class="js-footer">

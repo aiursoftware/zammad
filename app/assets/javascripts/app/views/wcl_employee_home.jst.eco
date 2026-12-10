@@ -1,0 +1,108 @@
+<%# WCL customization: the employee Overview page (see wcl_employee_home.coffee). %>
+<div class="main wcl-home">
+  <div class="wcl-home-inner">
+
+    <header class="wcl-home-header">
+      <h1 class="wcl-home-title"><%- @T('Overview') %></h1>
+    </header>
+
+    <section class="wcl-home-hero">
+      <div class="wcl-home-hero-text">
+        <h2>
+          <% if @firstname: %><%- @T('Welcome back, %s!', @firstname) %><% else: %><%- @T('Welcome back!') %><% end %>
+          <span class="wcl-home-wave" aria-hidden="true">👋</span>
+        </h2>
+        <p><%- @T('This is your %s. Create requests, track progress, and get help from the right team.', @C('product_name')) %></p>
+        <% if @canCreate: %>
+          <a class="btn btn--primary wcl-home-cta" href="#customer_ticket_new"><%- @svg('plus') %><%- @T('Create New Request') %></a>
+        <% end %>
+      </div>
+      <div class="wcl-home-hero-photo" aria-hidden="true"></div>
+    </section>
+
+    <section class="wcl-home-stats" aria-label="<%- @Ti('Your requests') %>">
+      <% for card in @cards: %>
+        <a class="wcl-stat wcl-stat--<%= card.key %>" href="#ticket/view">
+          <span class="wcl-stat-icon"><%- @svg(card.icon) %></span>
+          <span class="wcl-stat-text">
+            <span class="wcl-stat-label"><%- @T(card.label) %></span>
+            <span class="wcl-stat-count"><% if @loading: %><span class="wcl-skeleton"></span><% else if @data.failed: %>–<% else: %><%= card.count || 0 %><% end %></span>
+          </span>
+        </a>
+      <% end %>
+    </section>
+
+    <div class="wcl-home-grid">
+      <section class="wcl-card wcl-home-recent">
+        <div class="wcl-card-head">
+          <h3><%- @T('Recent requests') %></h3>
+          <% if @recent.length: %>
+            <a class="wcl-card-link" href="#ticket/view"><%- @T('View all') %><%- @svg('arrow') %></a>
+          <% end %>
+        </div>
+
+        <% if @loading: %>
+          <div class="wcl-home-loading"><%- @Icon('loading') %></div>
+        <% else if @data.failed: %>
+          <div class="wcl-empty">
+            <p class="wcl-empty-text"><%- @T('Your requests could not be loaded. Please reload the page.') %></p>
+          </div>
+        <% else if !@recent.length: %>
+          <div class="wcl-empty">
+            <div class="wcl-empty-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><rect x="8" y="12" width="40" height="32" rx="5" class="wcl-empty-art-card"/><path d="M16 22h16M16 29h24M16 36h12" class="wcl-empty-art-line"/><circle cx="46" cy="42" r="11" class="wcl-empty-art-dot"/><path d="M46 37v10M41 42h10" class="wcl-empty-art-plus"/><path d="M50 10l3-4M55 15l5-2M53 6v0" class="wcl-empty-art-spark"/></svg>
+            </div>
+            <h4><%- @T('No requests yet') %></h4>
+            <p class="wcl-empty-text"><%- @T("You haven't created any request. Click the button below to submit your first request.") %></p>
+            <% if @canCreate: %>
+              <a class="btn btn--primary wcl-home-cta" href="#customer_ticket_new"><%- @svg('plus') %><%- @T('Create Your First Request') %></a>
+            <% end %>
+          </div>
+        <% else: %>
+          <div class="wcl-table-wrap">
+            <table class="wcl-table">
+              <thead>
+                <tr>
+                  <th scope="col"><%- @T('Request ID') %></th>
+                  <th scope="col"><%- @T('Short summary') %></th>
+                  <th scope="col" class="wcl-col-team"><%- @T('Team') %></th>
+                  <th scope="col" class="wcl-col-priority"><%- @T('Priority') %></th>
+                  <th scope="col"><%- @T('Status') %></th>
+                  <th scope="col" class="wcl-col-date"><%- @T('Updated') %></th>
+                </tr>
+              </thead>
+              <tbody>
+                <% for row in @recent: %>
+                  <tr>
+                    <td class="wcl-col-id"><a href="#ticket/zoom/<%= row.id %>">#<%= row.number %></a></td>
+                    <td class="wcl-col-title"><a href="#ticket/zoom/<%= row.id %>" title="<%= row.title %>"><%= row.title %></a></td>
+                    <td class="wcl-col-team"><%= row.group %></td>
+                    <td class="wcl-col-priority"><span class="wcl-priority wcl-priority--<%= row.priorityKey %>"><%- @T(row.priority) %></span></td>
+                    <td><span class="wcl-status wcl-status--<%= row.group_key %>"><%- @T(row.state) %></span></td>
+                    <td class="wcl-col-date"><%- @humanTime(row.updated_at) %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        <% end %>
+      </section>
+
+      <aside class="wcl-card wcl-home-actions">
+        <div class="wcl-card-head">
+          <h3><%- @T('Quick Actions') %></h3>
+        </div>
+        <nav class="wcl-actions" aria-label="<%- @Ti('Quick Actions') %>">
+          <% if @canCreate: %>
+            <a class="wcl-action" href="#customer_ticket_new"><%- @svg('plus') %><span><%- @T('Create New Request') %></span><%- @svg('chevron', 'wcl-action-chevron') %></a>
+          <% end %>
+          <a class="wcl-action" href="#ticket/view"><%- @svg('ticket') %><span><%- @T('View My Tickets') %></span><%- @svg('chevron', 'wcl-action-chevron') %></a>
+          <% for link in @links: %>
+            <a class="wcl-action" href="<%= link.link %>"<% if link.new_tab: %> target="_blank" rel="noopener noreferrer"<% end %><% if link.description: %> title="<%= link.description %>"<% end %>><%- @svg('book') %><span><%= link.title %></span><%- @svg('chevron', 'wcl-action-chevron') %></a>
+          <% end %>
+        </nav>
+      </aside>
+    </div>
+
+  </div>
+</div>

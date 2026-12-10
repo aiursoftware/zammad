@@ -1,12 +1,13 @@
 /* WCL customization: split sign-in page (see login.jst.eco).
-   Left: a navy brand panel with what the desk is for and the phone app QR code.
-   Right: a calm, light sign-in form. Below 960px the brand panel becomes a short header. */
+   Left: the brand panel over the logistics photo - who we are and what the desk is for.
+   Right: a bright sign-in card with the phone app.
+   Below 960px the panel becomes a photo header and the card slides over it (mobile first). */
 
 .login.wcl-login {
   flex-direction: row;
   align-items: stretch;
   padding: 0;
-  background: var(--background-primary);
+  background: var(--wcl-surface);
 }
 
 /* ---------- Brand panel ---------- */
@@ -14,77 +15,99 @@
 .wcl-login-brand {
   position: relative;
   display: flex;
-  flex: 0 0 44%;
-  max-width: 640px;
+  flex: 0 0 52%;
   min-height: 100vh;
   box-sizing: border-box;
-  padding: 56px clamp(32px, 4.5vw, 72px);
+  padding: 48px clamp(32px, 4.5vw, 72px);
   overflow: hidden;
-  color: hsl(212, 30%, 84%);
-  background:
-    radial-gradient(700px 460px at 0% 0%, hsla(199, 85%, 48%, 0.34), transparent 62%),
-    radial-gradient(640px 520px at 110% 110%, hsla(212, 75%, 40%, 0.55), transparent 60%),
-    var(--wcl-navy-deep);
+  color: var(--header-primary);
+  background: #dff1fb;
 }
 
-/* A faint grid, like a floor plan, fading out towards the bottom. */
-.wcl-login-brand::before {
+/* The photo is light blue on the left and busy on the right: the text sits on the calm part. */
+.wcl-login-brand-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 78% 100%;
+}
+
+/* Lifts the text off the photo without hiding it. */
+.wcl-login-brand::after {
   content: '';
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(hsla(0, 0%, 100%, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, hsla(0, 0%, 100%, 0.045) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  background: linear-gradient(180deg, rgba(234, 246, 252, 0.94) 0%, rgba(234, 246, 252, 0.72) 42%, rgba(234, 246, 252, 0) 68%);
   pointer-events: none;
 }
 
 .wcl-login-brand-inner {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   width: 100%;
-  max-width: 480px;
-  margin: auto 0;
+  max-width: 540px;
   animation: wcl-enter 800ms var(--wcl-ease);
 }
 
-.wcl-login-brand-name {
+.wcl-login-wordmark {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 28px;
-  color: #fff;
+  gap: 12px;
+  margin-bottom: clamp(32px, 7vh, 72px);
+  color: var(--wcl-navy-deep);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.wcl-login-wordmark img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.wcl-login-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: var(--wcl-accent);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.wcl-login-brand-name::before {
+.wcl-login-eyebrow::before {
   content: '';
-  width: 10px;
-  height: 10px;
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
   background: var(--wcl-accent-bright);
-  box-shadow: 0 0 0 4px hsla(199, 82%, 52%, 0.2);
 }
 
 .wcl-login-brand-title {
   margin: 0 0 14px;
-  color: #fff;
-  font-size: clamp(28px, 2.6vw, 38px);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  color: var(--wcl-navy-deep);
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
+.wcl-login-brand-title span {
+  color: var(--wcl-accent-bright);
+}
+
 .login.wcl-login .wcl-login-brand-lead {
-  max-width: none;
-  margin: 0 0 26px;
-  color: hsl(212, 30%, 82%);
+  max-width: 440px;
+  margin: 0 0 28px;
+  color: #33495a;
   text-align: start;
   font-size: 16px;
   line-height: 1.55;
@@ -93,80 +116,56 @@
 .wcl-login-brand-points {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin: 0 0 36px;
+  gap: 14px;
+  margin: 0;
   padding: 0;
   list-style: none;
-  color: hsl(212, 30%, 90%);
-  font-size: 15px;
 }
 
 .wcl-login-brand-points li {
   display: flex;
   align-items: center;
-  gap: 12px;
-}
-
-.wcl-login-brand-points .icon {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  padding: 5px;
-  box-sizing: border-box;
-  border-radius: 50%;
-  fill: hsl(199, 85%, 68%);
-  background: hsla(199, 82%, 52%, 0.18);
-}
-
-/* ---------- Phone app card, inside the brand panel ---------- */
-
-.wcl-login .wcl-login-qr {
-  width: auto;
-  margin: 0;
-  padding: 20px;
   gap: 14px;
-  border: 1px solid hsla(0, 0%, 100%, 0.12);
-  background: hsla(0, 0%, 100%, 0.05);
-  backdrop-filter: blur(6px);
-  color: hsl(212, 30%, 86%);
-}
-
-.wcl-login .wcl-login-qr-code {
-  width: 128px;
-  height: 128px;
-  padding: 6px;
-}
-
-.wcl-login .wcl-login-qr-text {
-  color: hsl(212, 25%, 78%);
-}
-
-.wcl-login .wcl-login-qr-text strong {
-  color: #fff;
-}
-
-.wcl-login .wcl-login-qr-steps {
-  color: hsl(212, 30%, 86%);
+  color: #33495a;
   font-size: 14px;
+  line-height: 1.4;
 }
 
-.wcl-login .wcl-login-qr-steps dt,
-.wcl-login .wcl-login-qr .wcl-login-qr-note {
-  color: hsl(212, 22%, 72%);
+.wcl-login-brand-points strong {
+  display: block;
+  color: var(--wcl-navy-deep);
+  font-size: 15px;
+  font-weight: 650;
 }
 
-.wcl-login .wcl-login-qr .wcl-login-qr-note {
-  font-size: 13px;
-}
-
-.wcl-login .wcl-login-qr-download {
+.wcl-login-point-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   color: #fff;
-  border: 1px solid hsla(0, 0%, 100%, 0.28);
-  background: hsla(0, 0%, 100%, 0.08);
+  background: linear-gradient(135deg, var(--wcl-accent-bright), var(--wcl-accent));
+  box-shadow: 0 6px 14px -6px rgba(0, 97, 127, 0.6);
 }
 
-.wcl-login .wcl-login-qr-download:hover {
-  background: hsla(0, 0%, 100%, 0.16);
+.wcl-login-point-icon svg,
+.wcl-login-field-icon,
+.wcl-login-reveal svg,
+.wcl-login-submit svg,
+.wcl-login-app svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wcl-login-point-icon svg {
+  width: 20px;
+  height: 20px;
 }
 
 /* ---------- Sign-in side ---------- */
@@ -182,61 +181,328 @@
   box-sizing: border-box;
 }
 
+.wcl-login-main .fullscreen-center {
+  width: 100%;
+}
+
 .wcl-login-main .fullscreen-body {
-  width: 420px;
-  max-width: 100%;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
 }
 
 .login.wcl-login .hero-unit {
   width: auto;
   margin: 0 0 20px;
-  padding: 36px 36px 30px;
+  padding: 36px 36px 28px;
   border: 1px solid var(--border);
+  border-radius: var(--wcl-radius-lg);
   background: var(--background-secondary);
-  box-shadow: var(--elevation-low);
+  box-shadow: 0 1px 2px rgba(0, 43, 57, 0.05), 0 24px 60px -28px rgba(0, 43, 57, 0.3);
 }
 
-.login.wcl-login .company-logo {
-  max-width: 180px;
-  max-height: 56px;
-  margin: 0 0 26px;
+.wcl-login-card-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  color: var(--wcl-navy-deep);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.login.wcl-login .wcl-login-card-brand .company-logo {
+  width: 40px;
+  max-width: 40px;
+  height: 40px;
+  max-height: 40px;
+  margin: 0;
+  object-fit: contain;
 }
 
 .wcl-login-heading {
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   color: var(--header-primary);
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .login.wcl-login p.wcl-login-sub {
   max-width: none;
-  margin: 0 0 26px;
+  margin: 0 0 24px;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 15px;
   text-align: start;
 }
 
-.login.wcl-login .hero-unit .form-control {
-  height: 44px;
+.login.wcl-login .hero-unit .formGroup-label label {
+  color: var(--header-primary);
+  font-size: var(--wcl-fs-label);
+  font-weight: 550;
+}
+
+.wcl-required {
+  color: var(--wcl-danger);
+}
+
+/* Inputs with an icon in front (and the eye button in the password field). */
+.wcl-login-field {
+  position: relative;
+}
+
+.wcl-login-field-icon {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.login.wcl-login .wcl-login-field .form-control {
+  height: 48px;
+  padding-left: 44px;
+  border-color: var(--border-alt);
+  border-radius: var(--wcl-radius);
+  background: var(--background-secondary);
+  font-size: 15px;
+}
+
+.login.wcl-login .wcl-login-field .form-control::placeholder {
+  color: #8a99a8;
+}
+
+.login.wcl-login .wcl-login-field input[type='password'],
+.login.wcl-login .wcl-login-field input[name='password'] {
+  padding-right: 48px;
+}
+
+.wcl-login-reveal {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: var(--text-muted);
+  background: transparent;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.wcl-login-reveal:hover,
+.wcl-login-reveal:focus-visible {
+  color: var(--wcl-accent);
+  background: var(--wcl-accent-tint);
+}
+
+.wcl-login-reveal svg {
+  width: 20px;
+  height: 20px;
+}
+
+.wcl-login-reveal-hide,
+.wcl-login-reveal.is-shown .wcl-login-reveal-show {
+  display: none;
+}
+
+.wcl-login-reveal.is-shown .wcl-login-reveal-hide {
+  display: block;
+}
+
+.wcl-login-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0 20px;
+}
+
+.wcl-login-row .label-text {
+  color: var(--text-normal);
+  font-size: 14px;
+}
+
+.login.wcl-login .hero-unit .wcl-login-forgot {
+  color: var(--wcl-accent);
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .login.wcl-login .hero-unit .form-controls {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 10px;
-}
-
-.login.wcl-login .hero-unit .form-controls .btn--primary {
-  width: 100%;
+  display: block;
   margin: 0;
 }
 
-.login.wcl-login .hero-unit .form-controls .btn--text {
-  align-self: center;
+.login.wcl-login .hero-unit .wcl-login-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 50px;
+  margin: 0;
+  border-radius: var(--wcl-radius);
+  background: linear-gradient(90deg, var(--wcl-accent-bright), var(--wcl-accent));
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.login.wcl-login .hero-unit .wcl-login-submit:not([disabled]):hover {
+  background: linear-gradient(90deg, #0080a8, var(--wcl-accent-strong));
+}
+
+.wcl-login-submit svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 300ms var(--wcl-ease);
+}
+
+.wcl-login-submit:hover svg {
+  transform: translateX(3px);
+}
+
+/* "Or sign in using": providers side by side. */
+.login.wcl-login .separator {
+  margin: 22px 0 16px;
+}
+
+.login.wcl-login .separator-text {
+  color: var(--text-muted);
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.login.wcl-login .auth-providers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.login.wcl-login .auth-providers form {
+  margin: 0;
+}
+
+.login.wcl-login .auth-provider {
+  justify-content: center;
+  width: 100%;
+  height: 46px;
+  margin: 0;
+  border: 1px solid var(--border-alt);
+  border-radius: var(--wcl-radius);
+  color: var(--header-primary);
+  background: var(--background-secondary);
+  font-weight: 600;
+}
+
+.login.wcl-login .auth-provider:hover {
+  border-color: var(--wcl-accent);
+  background: var(--background-secondary-hover);
+}
+
+/* ---------- Phone app card, at the bottom of the sign-in card ---------- */
+
+.wcl-login-app {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 22px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--wcl-info-tint);
+}
+
+.wcl-login-app-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.wcl-login-app-text strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--header-primary);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.wcl-login-app-text strong svg {
+  width: 18px;
+  height: 18px;
+  color: var(--wcl-accent);
+}
+
+.wcl-login-app-text > span {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.login.wcl-login .wcl-login-app-install {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  border: 1px solid var(--wcl-accent);
+  border-radius: var(--wcl-radius);
+  color: var(--wcl-accent);
+  background: var(--background-secondary);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.login.wcl-login .wcl-login-app-install:hover {
+  color: #fff;
+  background: var(--wcl-accent);
+}
+
+.wcl-login-app-install svg {
+  width: 16px;
+  height: 16px;
+}
+
+.wcl-login-app-qr {
+  width: 96px;
+  height: 96px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #fff;
+  image-rendering: pixelated;
+}
+
+.wcl-login-app-steps {
+  grid-column: 1 / -1;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 97, 127, 0.15);
+  color: var(--text-normal);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.wcl-login-app-steps ol {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+
+.login.wcl-login .hero-unit .wcl-login-app-download {
+  color: var(--wcl-accent);
+  font-weight: 600;
 }
 
 /* Help text under the card. */
@@ -258,21 +524,23 @@
 .wcl-login-main .poweredBy {
   margin: 24px 0 0;
   color: var(--text-muted);
-  opacity: 0.7;
+  opacity: 0.8;
 }
 
 /* Sign-in message (Admin > System > Maintenance > Login): a calm info bar above the card. */
 .login.wcl-login .hero-unit.js-maintenanceLogin {
   display: block;
   margin: 0 0 16px;
-  padding: 14px 18px;
+  padding: 12px 16px;
   border: 0;
-  border-left: 4px solid var(--wcl-accent);
+  border-left: 4px solid var(--wcl-accent-bright);
+  border-radius: var(--wcl-radius);
   color: var(--text-normal);
-  background: var(--wcl-accent-tint);
+  background: var(--wcl-info-tint);
   backdrop-filter: none;
   box-shadow: none;
   font-size: 14px;
+  text-align: start;
 }
 
 .login.wcl-login .hero-unit.js-maintenanceLogin * {
@@ -296,7 +564,7 @@
   position: absolute;
   top: 16px;
   right: 16px;
-  z-index: 1;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -337,15 +605,44 @@
   display: block;
 }
 
-/* Company logos are usually made for a white background: keep it readable in dark mode. */
-[data-theme='dark'] .login.wcl-login .company-logo {
-  box-sizing: content-box;
-  padding: 8px 12px;
-  border-radius: 8px;
+/* ---------- Dark mode ---------- */
+
+[data-theme='dark'] .login.wcl-login {
+  background: var(--wcl-navy-deep);
+}
+
+[data-theme='dark'] .wcl-login-brand::after {
+  background: linear-gradient(180deg, rgba(4, 22, 30, 0.92) 0%, rgba(4, 22, 30, 0.7) 45%, rgba(4, 22, 30, 0.15) 75%);
+}
+
+[data-theme='dark'] .wcl-login-wordmark,
+[data-theme='dark'] .wcl-login-brand-title,
+[data-theme='dark'] .wcl-login-brand-points strong,
+[data-theme='dark'] .wcl-login-card-brand {
+  color: #fff;
+}
+
+[data-theme='dark'] .login.wcl-login .wcl-login-brand-lead,
+[data-theme='dark'] .wcl-login-brand-points li {
+  color: #c4dbe4;
+}
+
+[data-theme='dark'] .wcl-login-eyebrow,
+[data-theme='dark'] .login.wcl-login .hero-unit .wcl-login-forgot,
+[data-theme='dark'] .login.wcl-login .hero-unit .wcl-login-app-download {
+  color: var(--wcl-accent-bright);
+}
+
+/* Company logos are usually made for a white background: keep them readable in dark mode. */
+[data-theme='dark'] .wcl-login-wordmark img,
+[data-theme='dark'] .login.wcl-login .wcl-login-card-brand .company-logo {
+  box-sizing: border-box;
+  padding: 4px;
+  border-radius: 10px;
   background: #fff;
 }
 
-/* ---------- Smaller screens: the brand panel becomes a short header ---------- */
+/* ---------- Tablet and phone: photo header, card slides over it ---------- */
 
 @media (max-width: 960px) {
   .login.wcl-login {
@@ -354,18 +651,38 @@
 
   .wcl-login-brand {
     flex: none;
-    max-width: none;
     min-height: 0;
-    padding: 28px 24px 26px;
+    height: 300px;
+    padding: 24px 20px;
+  }
+
+  .wcl-login-brand-photo {
+    object-position: 80% 100%;
+  }
+
+  .wcl-login-brand::after {
+    background: linear-gradient(180deg, rgba(234, 246, 252, 0.9) 0%, rgba(234, 246, 252, 0.5) 45%, rgba(234, 246, 252, 0) 70%);
   }
 
   .wcl-login-brand-inner {
-    max-width: 440px;
+    align-items: center;
+    max-width: 480px;
     margin: 0 auto;
+    text-align: center;
   }
 
-  .wcl-login-brand-name {
-    margin-bottom: 12px;
+  .wcl-login-wordmark {
+    margin-bottom: 10px;
+    font-size: 17px;
+  }
+
+  .wcl-login-wordmark img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .wcl-login-eyebrow {
+    display: none;
   }
 
   .wcl-login-brand-title {
@@ -373,15 +690,31 @@
     font-size: 24px;
   }
 
-  .wcl-login-brand-lead,
-  .wcl-login-brand-points,
-  .wcl-login .wcl-login-qr {
+  .login.wcl-login .wcl-login-brand-lead,
+  .wcl-login-brand-points {
     display: none;
   }
 
   .wcl-login-main {
-    min-height: 0;
+    z-index: 1;
     flex: 1;
+    min-height: 0;
+    margin-top: -64px;
+    padding: 0 16px 16px;
+  }
+
+  .wcl-login-main .fullscreen-center {
+    align-items: flex-start;
+  }
+
+  .wcl-login-card-brand {
+    display: none;
+  }
+
+  .wcl-login-theme {
+    position: fixed;
+    top: 12px;
+    right: 12px;
   }
 }
 
@@ -389,10 +722,32 @@
   .login.wcl-login .hero-unit {
     padding: 24px 20px;
   }
+
+  .wcl-login-heading {
+    font-size: 24px;
+    text-align: center;
+  }
+
+  .login.wcl-login p.wcl-login-sub {
+    text-align: center;
+  }
+
+  .wcl-login-app {
+    grid-template-columns: 1fr;
+  }
+
+  /* On the phone itself the QR code is no use. */
+  .wcl-login-app-qr {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .wcl-login-brand-inner {
     animation: none;
+  }
+
+  .wcl-login-submit svg {
+    transition: none;
   }
 }

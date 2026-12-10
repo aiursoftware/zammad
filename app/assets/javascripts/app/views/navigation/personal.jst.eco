@@ -5,6 +5,14 @@
         <span class="dropdown-nose"></span>
         <% if item.class is 'user': %>
           <span class="js-avatar"></span>
+          <% if item.class is 'user' and App.User.current() and App.WclEmployeeHome?.isEmployee(): %>
+            <%# WCL customization: employees see who is signed in next to the avatar. %>
+            <span class="wcl-user-card-text">
+              <strong><%= App.User.current().displayName() %></strong>
+              <span><%= App.WclEmployeeHome.userSubtitle() %></span>
+            </span>
+            <svg class="wcl-user-card-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+          <% end %>
         <% else: %>
           <%- @Icon(item.icon, 'user-menu-icon') %>
         <% end %>
