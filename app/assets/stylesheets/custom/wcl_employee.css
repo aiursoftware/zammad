@@ -1132,3 +1132,197 @@
     transform: none;
   }
 }
+
+/* Agent dashboard: the welcome banner spans the column above the stats. */
+.dashboard .wcl-dashboard-hero {
+  flex: none;
+  align-self: stretch;
+  margin: 0 0 20px;
+}
+
+/* Agent dashboard: team-wide counts between the banner and "My Stats". */
+.dashboard .wcl-dashboard-team {
+  flex: none;
+  align-self: stretch;
+  margin: 0 0 24px;
+}
+
+.dashboard .wcl-dashboard-team-title {
+  margin: 0 0 12px;
+  color: var(--header-primary);
+  font-size: var(--wcl-fs-section);
+  font-weight: 700;
+}
+
+/* Same card as Zammad's "My Stats" widgets (stat-widget), four in a row, each with its
+   number in a coloured circle. */
+.dashboard .wcl-team-widgets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dashboard .wcl-team-widgets .stat-widget {
+  height: auto;
+  margin: 0;
+  padding: 12px 10px;
+  color: var(--text-normal);
+  text-decoration: none;
+  transition:
+    transform 200ms var(--wcl-ease),
+    box-shadow 200ms var(--wcl-ease);
+}
+
+.dashboard .wcl-team-widgets .stat-widget:hover,
+.dashboard .wcl-team-widgets .stat-widget:focus-visible {
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.wcl-team-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  height: 52px;
+  margin: 2px 0 8px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border: 4px solid var(--wcl-team-ring);
+  border-radius: 26px;
+  color: #fff;
+  background: var(--wcl-team-color);
+  font-size: 21px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.wcl-team-count .wcl-skeleton {
+  width: 20px;
+  opacity: 0.6;
+}
+
+.wcl-team-widget--total {
+  --wcl-team-color: #00617f;
+  --wcl-team-ring: #cfe4ec;
+}
+
+.wcl-team-widget--open {
+  --wcl-team-color: #c27803;
+  --wcl-team-ring: #f6e7c8;
+}
+
+.wcl-team-widget--in_progress {
+  --wcl-team-color: #2563eb;
+  --wcl-team-ring: #d6e2fb;
+}
+
+.wcl-team-widget--resolved {
+  --wcl-team-color: #16a34a;
+  --wcl-team-ring: #d3efdc;
+}
+
+[data-theme='dark'] .wcl-team-widget--total {
+  --wcl-team-ring: #123744;
+}
+
+[data-theme='dark'] .wcl-team-widget--open {
+  --wcl-team-ring: #3d2f12;
+}
+
+[data-theme='dark'] .wcl-team-widget--in_progress {
+  --wcl-team-ring: #1b2c52;
+}
+
+[data-theme='dark'] .wcl-team-widget--resolved {
+  --wcl-team-ring: #143823;
+}
+
+@media (max-width: 1100px) {
+  .dashboard .wcl-team-widgets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard .wcl-team-widgets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dashboard .wcl-team-widgets .stat-title {
+  margin: 0 0 8px;
+}
+
+.dashboard .wcl-team-widgets .stat-label,
+.dashboard .wcl-team-widgets .stat-detail {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* ---------- Agent dashboard: everything on one screen ---------- */
+
+.dashboard .wcl-dashboard-hero {
+  min-height: 0;
+  margin-bottom: 16px;
+}
+
+.dashboard .wcl-dashboard-hero .wcl-home-hero-text {
+  padding: 18px 26px;
+}
+
+.dashboard .wcl-dashboard-hero h2 {
+  margin-bottom: 4px;
+  font-size: 22px;
+}
+
+.dashboard .wcl-dashboard-hero p {
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.dashboard .wcl-dashboard-hero .wcl-home-cta.btn {
+  height: 38px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+.dashboard .wcl-dashboard-team {
+  margin-bottom: 16px;
+}
+
+.dashboard .wcl-dashboard-team-title {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.dashboard .wcl-dashboard-mystats-title {
+  flex: none;
+  align-self: stretch;
+}
+
+/* Zammad's "My Stats" widgets: shorter cards, graphics scaled down to fit. */
+.dashboard .stat-widgets {
+  margin: -6px -6px 16px;
+}
+
+.dashboard .stat-widgets .stat-widget {
+  height: 150px;
+  margin: 6px;
+  padding: 10px 10px 8px;
+}
+
+.dashboard .stat-widgets .stat-title {
+  margin-bottom: 2px;
+}
+
+.dashboard .stat-widgets .stat-graphic {
+  zoom: 0.68;
+}
+
+.dashboard .stat-widgets .stat-label,
+.dashboard .stat-widgets .stat-detail {
+  font-size: 13px;
+  line-height: 18px;
+}
+

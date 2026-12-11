@@ -46,7 +46,8 @@ class App.Dashboard extends App.Controller
 
     stats          = App.DashboardStats.anyVisibleToCurrentUser()
     activityStream = @Config.get('dashboard_activity_stream')
-    firstSteps     = @Config.get('dashboard_first_steps')
+    # WCL customization: no "First Steps" tab (setup checklist); the dashboard is one screen.
+    firstSteps     = false
 
     localEl = $( App.view('dashboard')(
       head:           __('Dashboard')
@@ -54,6 +55,7 @@ class App.Dashboard extends App.Controller
       stats:          stats
       activityStream: activityStream
       firstSteps:     firstSteps
+      teamStats:      @teamStatsCards()
     ) )
 
     if stats
@@ -74,6 +76,40 @@ class App.Dashboard extends App.Controller
       )
 
     @html localEl
+    @loadTeamStats()
+
+  # WCL customization: team-wide counts above "My Stats" (WclTeamStatsController). Zammad's own
+  #   widgets only count the tickets the agent owns.
+  teamStatsCards: =>
+    return if !@permissionCheck('ticket.agent')
+    [
+      { key: 'total',       label: __('Total tickets'), caption: __('Across your teams') }
+      { key: 'open',        label: __('Open'),          caption: __('New, not started yet') }
+      { key: 'in_progress', label: __('In progress'),   caption: __('Being worked on or pending') }
+      { key: 'resolved',    label: __('Resolved'),      caption: __('Closed') }
+    ]
+
+  loadTeamStats: =>
+    return if !@el.find('.js-wclTeamCount').length
+    @ajax(
+      id:   'wcl_team_stats'
+      type: 'GET'
+      url:  "#{@apiPath}/wcl/team_stats"
+      success: (data) =>
+        counts = data?.counts || {}
+        total  = counts.total || 0
+        @el.find('.js-wclTeamCount').each (_, el) ->
+          $(el).text(counts[$(el).data('key')] || 0)
+        @el.find('.js-wclTeamShare').each (_, el) ->
+          key = $(el).data('key')
+          if key is 'total'
+            $(el).text(App.i18n.translateInline('All open and closed tickets'))
+          else
+            percent = if total then Math.round((counts[key] || 0) * 100 / total) else 0
+            $(el).text(App.i18n.translateInline('%s% of all tickets', percent))
+      error: =>
+        @el.find('.js-wclTeamCount').text('–')
+    )
 
   active: (state) =>
     return @shown if state is undefined

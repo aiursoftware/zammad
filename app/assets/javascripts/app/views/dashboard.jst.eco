@@ -11,8 +11,42 @@
       <a class="btn btn--small wcl-phone-view-link" href="#system/phone_view"><%- @T('Phone View') %></a>
     <% end %>
   </div>
+  <%# WCL customization: the same welcome banner as the employee Overview (wcl_employee.css). %>
+  <section class="wcl-home-hero wcl-dashboard-hero">
+    <div class="wcl-home-hero-text">
+      <h2>
+        <% if App.User.current().firstname: %><%- @T('Welcome back, %s!', App.User.current().firstname) %><% else: %><%- @T('Welcome back!') %><% end %>
+        <span class="wcl-home-wave" aria-hidden="true">👋</span>
+      </h2>
+      <p><%- @T('This is your %s. Create requests, track progress, and get help from the right team.', @C('product_name')) %></p>
+      <% if App.User.current().permission('ticket.agent'): %>
+        <a class="btn btn--primary wcl-home-cta" href="#ticket/create"><%- App.WclEmployeeHome.svg('plus') %><%- @T('Create New Request') %></a>
+      <% end %>
+    </div>
+    <div class="wcl-home-hero-photo" aria-hidden="true"></div>
+  </section>
+  <% if @teamStats: %>
+  <%# WCL customization: team-wide counts (every ticket in the agent's groups), filled by dashboard.coffee. %>
+  <section class="wcl-dashboard-team">
+    <h2 class="wcl-dashboard-team-title"><%- @T('Your teams') %></h2>
+    <div class="wcl-team-widgets">
+      <% for card in @teamStats: %>
+        <a class="stat-widget vertical wcl-team-widget wcl-team-widget--<%= card.key %>" href="#ticket/view">
+          <div class="stat-title"><%- @T(card.label) %></div>
+          <div class="stat-graphic">
+            <span class="wcl-team-count js-wclTeamCount" data-key="<%= card.key %>"><span class="wcl-skeleton"></span></span>
+          </div>
+          <div class="stat-label"><%- @T(card.caption) %></div>
+          <div class="stat-detail js-wclTeamShare" data-key="<%= card.key %>">&nbsp;</div>
+        </a>
+      <% end %>
+    </div>
+  </section>
   <% end %>
-  <% if @stats or @firstSteps: %>
+  <% end %>
+  <% if @stats and !@firstSteps: %>
+  <h2 class="wcl-dashboard-team-title wcl-dashboard-mystats-title"><%- @T('My Stats') %></h2>
+  <% else if @stats or @firstSteps: %>
   <div class="tabs tabs--big">
     <% if @stats: %>
     <div class="tab active" data-area="stat-widgets"><%- @T('My Stats') %></div>
