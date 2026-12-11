@@ -119,7 +119,8 @@ chmod +x build.sh
 ```
 
 `build.sh` also creates the `backup` folder and gives it to the Zammad user (uid 1000), so it may
-ask for your `sudo` password once.
+ask for your `sudo` password once. After each build it removes the previous image and build cache
+older than a day; without that, every build leaves several GB behind until the disk fills up.
 
 ### Step 7 — Start
 
@@ -429,5 +430,6 @@ Run all of these from `~/zammad/deploy/linux`.
 | Microsoft sign-in: "redirect URI mismatch" | The redirect URI in Azure must match exactly: `https://support.worldcraftlogistics.net/auth/microsoft_office365/callback` |
 | `./build.sh: Permission denied` | Run `chmod +x build.sh` |
 | Build fails with "no space left on device" | Run `docker builder prune -f && docker image prune -f`, then try again |
+| Monitoring: many failing `SearchIndexJob` / `SearchIndexAssociationsJob`; Elasticsearch log says "flood stage disk watermark" | The disk passed 95%, so Elasticsearch locked its indexes. Check `df -h /` and `docker system df`, free space (`docker builder prune -af && docker image prune -af` while the stack is running), then unlock with `docker compose exec zammad-elasticsearch curl -s -XPUT "localhost:9200/_all/_settings" -H 'Content-Type: application/json' -d '{"index.blocks.read_only_allow_delete": null}'`, rebuild the search index, and clear the failed jobs: `docker compose exec zammad-railsserver rails r "Delayed::Job.where('attempts > 0').destroy_all"` |
 
 If a step fails, copy the full error output (or a screenshot) and send it to the developer.
