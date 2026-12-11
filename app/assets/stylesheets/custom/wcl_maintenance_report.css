@@ -156,30 +156,35 @@
   border-color: var(--wcl-accent-bright, var(--highlight));
 }
 
-.wcl-rpt-range label {
+/* The date pickers and the group dropdown are Zammad's own (App.UiElement.date and
+   searchable_select); only their fields are restyled to sit inside the pill. */
+.wcl-rpt-date {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  margin: 0;
-  font-weight: normal;
-  letter-spacing: 0;
-  text-transform: none;
 }
 
-.wcl-rpt-range input,
-.wcl-rpt-group select {
+.wcl-rpt-date .controls--date,
+.wcl-rpt-group .searchableSelect {
+  position: relative;
+  margin: 0;
+}
+
+.wcl-rpt-filters .wcl-rpt-control .form-control {
   height: 30px;
+  min-height: 0;
   padding: 0;
   border: 0;
+  border-radius: 0;
   color: var(--header-primary);
   background: transparent;
+  box-shadow: none;
   font: inherit;
   font-weight: 600;
-  outline: none;
 }
 
-.wcl-rpt-range input {
-  width: 118px;
+.wcl-rpt-date .form-control {
+  width: 96px;
 }
 
 .wcl-rpt-range-arrow.wcl-ico {
@@ -187,22 +192,19 @@
   height: 14px;
 }
 
-.wcl-rpt-group {
-  position: relative;
+.wcl-rpt-group .searchableSelect .form-control.js-input {
+  width: 170px;
+  padding-right: 22px;
+  text-overflow: ellipsis;
   cursor: pointer;
 }
 
-.wcl-rpt-group select {
-  max-width: 180px;
-  padding-right: 18px;
-  appearance: none;
-  cursor: pointer;
+.wcl-rpt-group .searchableSelect .dropdown-arrow {
+  right: 0;
 }
 
-.wcl-rpt-group-chevron.wcl-ico {
-  position: absolute;
-  right: 10px;
-  pointer-events: none;
+.wcl-rpt-group .dropdown-menu {
+  margin-top: 8px;
 }
 
 .wcl-rpt-filters .btn {

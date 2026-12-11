@@ -13,6 +13,7 @@ class MaintenanceReport extends App.ControllerAppContent
     @render()
     @show()
 
+  # Zammad's own date picker and searchable dropdown, so the filters match the rest of the app.
   render: ->
     today = new Date()
     pad = (number) -> String(number).padStart(2, '0')
@@ -20,11 +21,22 @@ class MaintenanceReport extends App.ControllerAppContent
     groups = _.sortBy(App.Group.search(filter: { active: true }), (group) -> group.name.toLowerCase())
     maintenance = _.find(groups, (group) -> group.name is 'Maintenance')
     @html App.view('maintenance_report/index')(
-      from:            iso(new Date(today.getFullYear(), today.getMonth(), 1))
-      to:              iso(today)
-      groups:          groups
-      selectedGroupId: maintenance?.id
-      svg:             App.WclEmployeeHome.svg
+      svg: App.WclEmployeeHome.svg
+    )
+
+    @$('.js-from').replaceWith App.UiElement.date.render(name: 'from', value: iso(new Date(today.getFullYear(), today.getMonth(), 1)))
+    @$('.js-to').replaceWith App.UiElement.date.render(name: 'to', value: iso(today))
+
+    options = [{ value: '', name: @t(__('All my groups')) }].concat(
+      _.map(groups, (group) -> { value: String(group.id), name: group.name })
+    )
+    @$('.js-group').replaceWith App.UiElement.searchable_select.render(
+      name:     'group_id'
+      multiple: false
+      null:     false
+      options:  options
+      value:    String(maintenance?.id or '')
+      class:    'form-control--small'
     )
 
   query: ->
@@ -35,8 +47,8 @@ class MaintenanceReport extends App.ControllerAppContent
       catch
         timezone = ''
     query = $.param(
-      from:     @$('[name=from]').val()
-      to:       @$('[name=to]').val()
+      from:     @$('[name="{date}from"]').val()
+      to:       @$('[name="{date}to"]').val()
       timezone: timezone
     )
     groupId = @$('[name=group_id]').val()

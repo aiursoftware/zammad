@@ -17,28 +17,22 @@
     <form class="wcl-rpt-filters js-form">
       <div class="wcl-rpt-control wcl-rpt-range">
         <%- @svg('calendar') %>
-        <label>
+        <div class="wcl-rpt-date">
           <span><%- @T('From') %>:</span>
-          <input type="date" name="from" value="<%= @from %>" required aria-label="<%- @Ti('From') %>">
-        </label>
+          <div class="js-from"></div>
+        </div>
         <%- @svg('arrow', 'wcl-rpt-range-arrow') %>
-        <label>
+        <div class="wcl-rpt-date">
           <span><%- @T('To') %>:</span>
-          <input type="date" name="to" value="<%= @to %>" required aria-label="<%- @Ti('To') %>">
-        </label>
+          <div class="js-to"></div>
+        </div>
       </div>
 
-      <label class="wcl-rpt-control wcl-rpt-group">
+      <div class="wcl-rpt-control wcl-rpt-group">
         <%- @svg('folder') %>
         <span><%- @T('Group') %>:</span>
-        <select name="group_id" aria-label="<%- @Ti('Group') %>">
-          <option value=""><%- @T('All my groups') %></option>
-          <% for group in @groups: %>
-            <option value="<%= group.id %>" <%= 'selected' if group.id is @selectedGroupId %>><%= group.name %></option>
-          <% end %>
-        </select>
-        <%- @svg('chevronDown', 'wcl-rpt-group-chevron') %>
-      </label>
+        <div class="js-group"></div>
+      </div>
 
       <button type="submit" class="btn btn--primary wcl-rpt-show"><%- @svg('search') %><%- @T('Show Report') %></button>
       <button type="button" class="btn wcl-rpt-btn js-download"><%- @svg('file') %><%- @T('Download Excel') %></button>
