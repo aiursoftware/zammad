@@ -1,0 +1,21 @@
+<%# WCL customization: shown while a ticket create form loads its fields (wcl_form_skeleton.css). %>
+<div class="main flex wcl-form-skeleton" role="status">
+  <span class="sr-only"><%- @T('Loading…') %></span>
+  <div class="wcl-form-skeleton-card" aria-hidden="true">
+    <div class="wcl-form-skeleton-bar wcl-form-skeleton-title"></div>
+    <div class="wcl-form-skeleton-bar wcl-form-skeleton-tabs"></div>
+    <div class="wcl-form-skeleton-label"></div>
+    <div class="wcl-form-skeleton-bar wcl-form-skeleton-field"></div>
+    <div class="wcl-form-skeleton-label"></div>
+    <div class="wcl-form-skeleton-bar wcl-form-skeleton-editor"></div>
+    <div class="wcl-form-skeleton-row">
+      <div><div class="wcl-form-skeleton-label"></div><div class="wcl-form-skeleton-bar wcl-form-skeleton-field"></div></div>
+      <div><div class="wcl-form-skeleton-label"></div><div class="wcl-form-skeleton-bar wcl-form-skeleton-field"></div></div>
+      <div><div class="wcl-form-skeleton-label"></div><div class="wcl-form-skeleton-bar wcl-form-skeleton-field"></div></div>
+    </div>
+    <div class="wcl-form-skeleton-actions">
+      <div class="wcl-form-skeleton-bar wcl-form-skeleton-button"></div>
+      <div class="wcl-form-skeleton-bar wcl-form-skeleton-button is-primary"></div>
+    </div>
+  </div>
+</div>

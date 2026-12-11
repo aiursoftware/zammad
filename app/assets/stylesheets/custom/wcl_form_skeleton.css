@@ -1,0 +1,100 @@
+/*
+ * WCL customization: loading state of the ticket create forms (agent and employee).
+ * The form waits for /api/v1/ticket_create before it can draw its fields; instead of a blank
+ * page, a form-shaped placeholder shimmers, then the real form fades in (.wcl-form-enter).
+ * The placeholder only appears after a short delay so a fast load does not flash it.
+ */
+
+.wcl-form-skeleton {
+  padding: 24px;
+  opacity: 0;
+  animation: wcl-form-skeleton-appear 0.2s ease-out 0.15s forwards;
+}
+
+.wcl-form-skeleton-card {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--background);
+}
+
+.wcl-form-skeleton-bar,
+.wcl-form-skeleton-label {
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--wcl-form-skeleton-base) 0%, var(--wcl-form-skeleton-shine) 50%, var(--wcl-form-skeleton-base) 100%) 0 0 / 200% 100%;
+  animation: wcl-form-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.wcl-form-skeleton {
+  --wcl-form-skeleton-base: hsl(200, 20%, 92%);
+  --wcl-form-skeleton-shine: hsl(200, 25%, 97%);
+}
+
+.wcl-form-skeleton-title { width: 220px; height: 26px; margin-bottom: 22px; }
+.wcl-form-skeleton-tabs { width: 100%; max-width: 420px; height: 36px; margin-bottom: 26px; }
+.wcl-form-skeleton-label { width: 90px; height: 11px; margin-bottom: 8px; }
+.wcl-form-skeleton-field { height: 38px; margin-bottom: 20px; }
+.wcl-form-skeleton-editor { height: 150px; margin-bottom: 20px; }
+
+.wcl-form-skeleton-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.wcl-form-skeleton-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.wcl-form-skeleton-button { width: 96px; height: 38px; }
+.wcl-form-skeleton-button.is-primary { width: 130px; }
+
+@media (max-width: 767px) {
+  .wcl-form-skeleton { padding: 12px; }
+  .wcl-form-skeleton-card { padding: 18px; }
+  .wcl-form-skeleton-row { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* the real form arriving */
+.wcl-form-enter {
+  animation: wcl-form-enter 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@keyframes wcl-form-skeleton-appear {
+  to { opacity: 1; }
+}
+
+@keyframes wcl-form-skeleton-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+@keyframes wcl-form-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .wcl-form-skeleton {
+    --wcl-form-skeleton-base: hsl(205, 22%, 18%);
+    --wcl-form-skeleton-shine: hsl(205, 22%, 25%);
+  }
+}
+
+:root[data-theme="dark"] .wcl-form-skeleton {
+  --wcl-form-skeleton-base: hsl(205, 22%, 18%);
+  --wcl-form-skeleton-shine: hsl(205, 22%, 25%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wcl-form-skeleton { opacity: 1; animation: none; }
+
+  .wcl-form-skeleton-bar,
+  .wcl-form-skeleton-label,
+  .wcl-form-enter { animation: none; }
+}

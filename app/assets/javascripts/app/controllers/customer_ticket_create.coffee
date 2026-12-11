@@ -23,6 +23,10 @@ class CustomerTicketCreate extends App.ControllerAppContent
 
     @navupdate '#customer_ticket_new'
 
+    # WCL customization: placeholder while the form data loads, then the form fades in.
+    @html App.view('wcl_form_skeleton')()
+    @wclFormEnter = true
+
     @ajax(
       type: 'GET'
       url:  "#{@apiPath}/ticket_create"
@@ -57,6 +61,9 @@ class CustomerTicketCreate extends App.ControllerAppContent
       form_id: @form_id
       svg: App.WclEmployeeHome.svg
     )
+    if @wclFormEnter
+      @wclFormEnter = false
+      @$('.newTicket').addClass('wcl-form-enter')
 
     pre_top     = { ticket_duplicate_detection: { name: 'ticket_duplicate_detection', display: 'ticket_duplicate_detection', tag: 'ticket_duplicate_detection', label_class: 'hidden', renderTarget: '.ticket-form-top', null: true } }
     top         = App.Ticket.attributesGet('create_top', attributes = false, noDefaultAttributes = true, className = undefined, renderTarget = '.ticket-form-top')

@@ -104,6 +104,9 @@ class App.TicketCreate extends App.Controller
     if params.init && initCreate
       fetchSuccess(initCreate)
     else
+      # WCL customization: placeholder while the form data loads, then the form fades in.
+      @html App.view('wcl_form_skeleton')()
+      @wclFormEnter = true
       @ajax(
         type: 'GET'
         url:  "#{@apiPath}/ticket_create"
@@ -503,6 +506,9 @@ class App.TicketCreate extends App.Controller
       form_id:         @formId
       shared_draft_id: template.shared_draft_id || params.shared_draft_id
     ))
+    if @wclFormEnter
+      @wclFormEnter = false
+      @$('.newTicket').addClass('wcl-form-enter')
 
     App.Ticket.configure_attributes.push {
       name: 'cc'
