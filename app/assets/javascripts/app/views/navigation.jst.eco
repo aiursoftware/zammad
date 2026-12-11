@@ -2,11 +2,8 @@
   <% if @employee: %>
     <%# WCL customization: brand header for employees (customer role, no agent role). %>
     <a class="wcl-nav-brand" href="#employee_home">
-      <img src="<%= @logoUrl %>" alt="" aria-hidden="true">
-      <span class="wcl-nav-brand-text">
-        <strong><%- @T('WorldCraft Logistics') %></strong>
-        <span><%= @C('product_name') %></span>
-      </span>
+      <img src="<%= @logoUrl %>" alt="<%= @T('WorldCraft Logistics') %>">
+      <span class="wcl-nav-brand-text"><%= @C('product_name') %></span>
     </a>
   <% end %>
   <div class="search">

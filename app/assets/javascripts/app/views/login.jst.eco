@@ -4,8 +4,7 @@
     <img class="wcl-login-brand-photo" src="/assets/images/wcl-hero.jpg" srcset="/assets/images/wcl-hero-sm.jpg 960w, /assets/images/wcl-hero.jpg 1672w" sizes="(max-width: 960px) 100vw, 50vw" alt="" aria-hidden="true">
     <div class="wcl-login-brand-inner">
       <div class="wcl-login-wordmark">
-        <img src="<%= @logoUrl %>" alt="" aria-hidden="true">
-        <span><%- @T('WorldCraft Logistics') %></span>
+        <img src="<%= @logoUrl %>" alt="<%= @T('WorldCraft Logistics') %>">
       </div>
       <div class="wcl-login-eyebrow"><%= @C('product_name') %></div>
       <h1 class="wcl-login-brand-title"><%- @T('Get help with anything at work,') %> <span><%- @T('in one place.') %></span></h1>
@@ -45,8 +44,7 @@
 
       <div class="hero-unit">
         <div class="wcl-login-card-brand">
-          <img class="company-logo" src="<%= @logoUrl %>" alt="<%= @C('product_name') %>">
-          <span><%- @T('WorldCraft Logistics') %></span>
+          <img class="company-logo" src="<%= @logoUrl %>" alt="<%= @T('WorldCraft Logistics') %>">
         </div>
         <h2 class="wcl-login-heading"><%- @T('Welcome back') %></h2>
         <p class="wcl-login-sub"><%- @T('Sign in to your %s', @C('product_name')) %></p>

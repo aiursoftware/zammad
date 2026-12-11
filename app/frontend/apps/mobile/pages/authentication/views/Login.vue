@@ -105,7 +105,6 @@ const showError = (error: UserError) => {
         </button>
         <div :class="$style.wordmark">
           <CommonLogo :class="$style.logo" />
-          <span>{{ $t('WorldCraft Logistics') }}</span>
         </div>
         <p :class="$style.product">{{ $c.product_name }}</p>
         <p v-if="loginFlow.state === 'credentials'" :class="$style.tagline">
@@ -243,11 +242,11 @@ const showError = (error: UserError) => {
 }
 
 .logo {
-  width: 40px !important;
-  height: 40px !important;
-  max-width: 40px !important;
-  padding: 2px;
-  border-radius: 50%;
+  width: auto !important;
+  height: 60px !important;
+  max-width: min(260px, 100%) !important;
+  padding: 3px 8px;
+  border-radius: 12px;
   object-fit: contain;
   background: #fff;
 }
@@ -258,7 +257,7 @@ const showError = (error: UserError) => {
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  color: #008db9;
+  color: #00617f; /* Primary Teal: 6:1 or more on the light header photo */
 }
 
 .tagline {

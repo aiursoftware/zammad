@@ -23,11 +23,13 @@
     linear-gradient(180deg, #003c50 0%, var(--wcl-navy-deep) 70%);
 }
 
+/* The logo is a wordmark (globe + company name), often wide: give it the full row. */
 .wcl-nav-brand {
   display: flex;
   flex: none;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
   padding: 20px 18px 14px;
   color: #fff;
   text-decoration: none;
@@ -41,35 +43,23 @@
 
 .wcl-nav-brand img {
   flex: none;
-  width: 42px;
-  height: 42px;
-  padding: 3px;
+  width: auto;
+  max-width: 100%;
+  height: 52px;
+  padding: 4px 8px;
   box-sizing: border-box;
-  border-radius: 50%;
+  border-radius: 10px;
   object-fit: contain;
   background: #fff;
 }
 
 .wcl-nav-brand-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.25;
-}
-
-.wcl-nav-brand-text strong {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.wcl-nav-brand-text span {
   overflow: hidden;
-  color: #a9cbd6;
-  font-size: 12.5px;
-  font-weight: 500;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
+  color: #d5e7ee;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 /* Search: a rounded field instead of the bar with the Zammad logo. */
@@ -251,7 +241,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--wcl-accent);
+  color: var(--wcl-link);
   font-size: 14px;
   font-weight: 600;
 }
@@ -413,7 +403,7 @@
 }
 
 .wcl-stat--total .wcl-stat-icon {
-  color: var(--wcl-accent);
+  color: var(--wcl-link);
 }
 
 .wcl-stat--open {
@@ -523,7 +513,7 @@
 }
 
 .wcl-col-id a {
-  color: var(--wcl-accent);
+  color: var(--wcl-link);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -700,7 +690,7 @@
 }
 
 .wcl-action > .wcl-ico:first-child {
-  color: var(--wcl-accent);
+  color: var(--wcl-link);
 }
 
 .wcl-action-chevron {
@@ -737,7 +727,7 @@
 }
 
 .wcl-breadcrumb a {
-  color: var(--wcl-accent);
+  color: var(--wcl-link);
 }
 
 .wcl-breadcrumb .wcl-ico {
@@ -765,7 +755,7 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  color: var(--wcl-accent);
+  color: var(--wcl-link);
   background: var(--wcl-info-tint);
 }
 
@@ -820,7 +810,7 @@
 .wcl-form-section-title .wcl-ico {
   width: 20px;
   height: 20px;
-  color: var(--wcl-accent);
+  color: var(--wcl-link);
 }
 
 /* Zammad's grey inset block becomes plain sections. */
@@ -917,7 +907,7 @@
 .wcl-new-request .attachmentPlaceholder-label:hover,
 .wcl-new-request .attachmentPlaceholder-inputHolder input:focus-visible + .attachmentPlaceholder-label {
   border-color: var(--wcl-accent);
-  color: var(--wcl-accent);
+  color: var(--wcl-link);
 }
 
 .wcl-form-section--details.hide {
@@ -949,7 +939,7 @@
 
 .wcl-new-request .wcl-form-cancel.btn:hover {
   border-color: var(--wcl-accent);
-  color: var(--wcl-accent);
+  color: var(--wcl-link);
 }
 
 .wcl-new-request .wcl-form-submit.btn {
@@ -1007,7 +997,7 @@
   width: 18px;
   height: 18px;
   margin-top: 1px;
-  color: var(--wcl-accent);
+  color: var(--wcl-link);
 }
 
 /* ========== Dark mode ========== */

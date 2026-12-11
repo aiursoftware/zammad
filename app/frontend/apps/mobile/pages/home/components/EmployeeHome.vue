@@ -104,11 +104,8 @@ const icons: Record<string, string> = {
   <div :class="$style.page">
     <header :class="$style.appBar">
       <CommonLink link="/" :class="$style.brand">
-        <img :src="logoUrl" alt="" aria-hidden="true" />
-        <span>
-          <strong>{{ $t('WorldCraft Logistics') }}</strong>
-          <small>{{ $c.product_name }}</small>
-        </span>
+        <img :src="logoUrl" :alt="$t('WorldCraft Logistics')" />
+        <span>{{ $c.product_name }}</span>
       </CommonLink>
       <CommonLink link="/notifications" :aria-label="$t('Notifications')" :class="$style.barButton">
         <!-- eslint-disable-next-line vue/no-v-html -->
@@ -304,30 +301,22 @@ const icons: Record<string, string> = {
 }
 
 .brand img {
-  width: 36px;
-  height: 36px;
-  padding: 2px;
-  border-radius: 50%;
+  flex: none;
+  width: auto;
+  max-width: 150px;
+  height: 42px;
+  padding: 2px 6px;
+  border-radius: 8px;
   object-fit: contain;
   background: #fff;
 }
 
 .brand span {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.2;
-}
-
-.brand strong {
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.brand small {
   overflow: hidden;
-  color: #a9cbd6;
-  font-size: 12px;
+  min-width: 0;
+  color: #d5e7ee;
+  font-size: 14px;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

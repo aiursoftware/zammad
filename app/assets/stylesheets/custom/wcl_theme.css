@@ -13,6 +13,7 @@
   --wcl-accent: #00617f; /* Primary Teal */
   --wcl-accent-strong: #004d66;
   --wcl-accent-bright: #008db9; /* Accent Blue */
+  --wcl-link: #00617f; /* blue text on light surfaces: 6.4:1 on white */
   --wcl-accent-tint: rgba(0, 141, 185, 0.1);
   --wcl-accent-ring: rgba(0, 141, 185, 0.28);
   --wcl-navy: #034; /* Dark Teal */
@@ -41,7 +42,7 @@
   --text-muted-alt: hsl(212, 12%, 55%);
   --text-link: var(--wcl-accent);
   --text-nav: var(--text-normal);
-  --highlight: var(--wcl-accent-bright);
+  --highlight: var(--wcl-accent); /* #008DB9 is only 3.6:1 on white: too light for text */
 
   /* buttons */
   --button-primary-background: var(--wcl-accent);
@@ -90,6 +91,7 @@
   --wcl-accent: #0a7fa3;
   --wcl-accent-strong: #006a8a;
   --wcl-accent-bright: #3fb6dc;
+  --wcl-link: #6cc8e6; /* blue text on dark surfaces: 8:1 or more */
   --wcl-accent-tint: hsla(199, 80%, 60%, 0.14);
   --wcl-accent-ring: hsla(199, 80%, 60%, 0.3);
   --wcl-navy: #0c2530;
@@ -324,7 +326,7 @@ body {
 .sidebar .nav-pills > li.active > a,
 .sidebar .nav-pills > li.active > a:hover,
 .sidebar .nav-pills > li.active > a:focus {
-  color: var(--wcl-accent);
+  color: var(--wcl-link);
   background: var(--wcl-accent-tint);
   font-weight: 600;
 }

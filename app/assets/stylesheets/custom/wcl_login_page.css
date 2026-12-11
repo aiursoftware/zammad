@@ -64,9 +64,12 @@
   letter-spacing: -0.01em;
 }
 
+/* The logo carries the company name, so it stands alone and large enough to read. */
 .wcl-login-wordmark img {
-  width: 44px;
-  height: 44px;
+  width: auto;
+  max-width: min(300px, 100%);
+  height: 64px;
+  border-radius: 12px;
   object-fit: contain;
 }
 
@@ -75,7 +78,7 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 16px;
-  color: var(--wcl-accent);
+  color: var(--wcl-link);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -101,7 +104,7 @@
 }
 
 .wcl-login-brand-title span {
-  color: var(--wcl-accent-bright);
+  color: var(--wcl-link);
 }
 
 .login.wcl-login .wcl-login-brand-lead {
@@ -185,7 +188,9 @@
   width: 100%;
 }
 
+/* Zammad makes this inline-block, which stops margin:auto from centring the card in the panel. */
 .wcl-login-main .fullscreen-body {
+  display: block;
   box-sizing: border-box;
   width: 100%;
   max-width: 440px;
@@ -214,10 +219,11 @@
 }
 
 .login.wcl-login .wcl-login-card-brand .company-logo {
-  width: 40px;
-  max-width: 40px;
-  height: 40px;
-  max-height: 40px;
+  width: auto;
+  max-width: min(260px, 100%);
+  height: 56px;
+  max-height: 56px;
+  border-radius: 12px;
   margin: 0;
   object-fit: contain;
 }
@@ -303,7 +309,7 @@
 
 .wcl-login-reveal:hover,
 .wcl-login-reveal:focus-visible {
-  color: var(--wcl-accent);
+  color: var(--wcl-link);
   background: var(--wcl-accent-tint);
 }
 
@@ -335,7 +341,7 @@
 }
 
 .login.wcl-login .hero-unit .wcl-login-forgot {
-  color: var(--wcl-accent);
+  color: var(--wcl-link);
   font-size: 14px;
   font-weight: 600;
 }
@@ -445,7 +451,7 @@
 .wcl-login-app-text strong svg {
   width: 18px;
   height: 18px;
-  color: var(--wcl-accent);
+  color: var(--wcl-link);
 }
 
 .wcl-login-app-text > span {
@@ -461,7 +467,7 @@
   margin-top: 8px;
   border: 1px solid var(--wcl-accent);
   border-radius: var(--wcl-radius);
-  color: var(--wcl-accent);
+  color: var(--wcl-link);
   background: var(--background-secondary);
   font-weight: 600;
   box-shadow: none;
@@ -501,7 +507,7 @@
 }
 
 .login.wcl-login .hero-unit .wcl-login-app-download {
-  color: var(--wcl-accent);
+  color: var(--wcl-link);
   font-weight: 600;
 }
 
@@ -637,7 +643,7 @@
 [data-theme='dark'] .wcl-login-wordmark img,
 [data-theme='dark'] .login.wcl-login .wcl-login-card-brand .company-logo {
   box-sizing: border-box;
-  padding: 4px;
+  padding: 4px 10px;
   border-radius: 10px;
   background: #fff;
 }
@@ -677,8 +683,7 @@
   }
 
   .wcl-login-wordmark img {
-    width: 34px;
-    height: 34px;
+    height: 48px;
   }
 
   .wcl-login-eyebrow {
