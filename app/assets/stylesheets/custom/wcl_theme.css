@@ -292,11 +292,22 @@ body {
 /* ---------- Main menu (left bar) ---------- */
 
 .navigation {
-  background: linear-gradient(180deg, #003a4d 0%, var(--wcl-navy-deep) 100%);
+  /* the glowing globe rising from the bottom: public/assets/images/wcl-nav-globe.webp */
+  background:
+    url('/assets/images/wcl-nav-globe.webp') center bottom / 300px no-repeat,
+    linear-gradient(180deg, #003a4d 0%, var(--wcl-navy-deep) 100%);
 }
 
 [data-theme='dark'] .navigation {
-  background: linear-gradient(180deg, hsl(214, 30%, 11%) 0%, hsl(214, 34%, 6%) 100%);
+  background:
+    url('/assets/images/wcl-nav-globe.webp') center bottom / 300px no-repeat,
+    linear-gradient(180deg, hsl(214, 30%, 11%) 0%, hsl(214, 34%, 6%) 100%);
+}
+
+/* The open-tickets list fills the rest of the menu with its own solid colour, which would
+   hide the globe: let the menu background show through. */
+.navigation .tasks {
+  background: transparent;
 }
 
 .navigation .menu-item,

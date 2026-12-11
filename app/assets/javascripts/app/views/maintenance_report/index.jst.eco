@@ -1,33 +1,50 @@
-<div class="main flex wcl-report">
-  <div class="page-header">
-    <div class="page-header-title">
+<%# WCL customization: Maintenance Report (maintenance_report.coffee, wcl_maintenance_report.css). %>
+<div class="main flex wcl-rpt">
+  <nav class="wcl-rpt-crumbs" aria-label="<%- @Ti('Breadcrumb') %>">
+    <a href="#dashboard"><%- @T('Dashboard') %></a>
+    <span aria-hidden="true">/</span>
+    <a href="#report"><%- @T('Reports') %></a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page"><%- @T('Maintenance') %></span>
+  </nav>
+
+  <header class="wcl-rpt-head">
+    <div class="wcl-rpt-title">
       <h1><%- @T('Maintenance Report') %></h1>
+      <span class="wcl-rpt-live"><span class="wcl-rpt-live-dot"></span><%- @T('Live data') %></span>
     </div>
-  </div>
 
-  <form class="wcl-report-filters js-form">
-    <label class="wcl-report-field">
-      <span><%- @T('From') %></span>
-      <input type="date" name="from" class="form-control" value="<%= @from %>" required>
-    </label>
-    <label class="wcl-report-field">
-      <span><%- @T('To') %></span>
-      <input type="date" name="to" class="form-control" value="<%= @to %>" required>
-    </label>
-    <label class="wcl-report-field wcl-report-field--wide">
-      <span><%- @T('Group') %></span>
-      <select name="group_id" class="form-control">
-        <option value=""><%- @T('All my groups') %></option>
-        <% for group in @groups: %>
-          <option value="<%= group.id %>" <%= 'selected' if group.id is @selectedGroupId %>><%= group.name %></option>
-        <% end %>
-      </select>
-    </label>
-    <div class="wcl-report-actions">
-      <button type="submit" class="btn btn--primary"><%- @T('Show') %></button>
-      <button type="button" class="btn js-download"><%- @T('Download Excel') %></button>
-    </div>
-  </form>
+    <form class="wcl-rpt-filters js-form">
+      <div class="wcl-rpt-control wcl-rpt-range">
+        <%- @svg('calendar') %>
+        <label>
+          <span><%- @T('From') %>:</span>
+          <input type="date" name="from" value="<%= @from %>" required aria-label="<%- @Ti('From') %>">
+        </label>
+        <%- @svg('arrow', 'wcl-rpt-range-arrow') %>
+        <label>
+          <span><%- @T('To') %>:</span>
+          <input type="date" name="to" value="<%= @to %>" required aria-label="<%- @Ti('To') %>">
+        </label>
+      </div>
 
-  <div class="js-result" aria-live="polite"></div>
+      <label class="wcl-rpt-control wcl-rpt-group">
+        <%- @svg('folder') %>
+        <span><%- @T('Group') %>:</span>
+        <select name="group_id" aria-label="<%- @Ti('Group') %>">
+          <option value=""><%- @T('All my groups') %></option>
+          <% for group in @groups: %>
+            <option value="<%= group.id %>" <%= 'selected' if group.id is @selectedGroupId %>><%= group.name %></option>
+          <% end %>
+        </select>
+        <%- @svg('chevronDown', 'wcl-rpt-group-chevron') %>
+      </label>
+
+      <button type="submit" class="btn btn--primary wcl-rpt-show"><%- @svg('search') %><%- @T('Show Report') %></button>
+      <button type="button" class="btn wcl-rpt-btn js-download"><%- @svg('file') %><%- @T('Download Excel') %></button>
+      <button type="button" class="btn wcl-rpt-btn wcl-rpt-icon-btn js-refresh" title="<%- @Ti('Refresh') %>" aria-label="<%- @Ti('Refresh') %>"><%- @svg('refresh') %></button>
+    </form>
+  </header>
+
+  <div class="wcl-rpt-result js-result" aria-live="polite"></div>
 </div>

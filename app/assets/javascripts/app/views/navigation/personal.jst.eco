@@ -20,8 +20,12 @@
       <ul class="dropdown-menu dropdown-menu--light" role="menu">
         <% if item.class is 'user' and App.User.current(): %>
           <%# WCL customization: who is signed in, and with which roles %>
-          <li class="wcl-whoami" role="none">
-            <span class="wcl-whoami-name"><%= App.User.current().displayName() %></span>
+          <li class="wcl-whoami wcl-whoami--menu" role="none">
+            <span class="wcl-whoami-avatar"><%- App.User.current().avatar(40, '', '', false, undefined, 'personal') %></span>
+            <span class="wcl-whoami-text">
+              <span class="wcl-whoami-name"><%= App.User.current().displayName() %></span>
+              <% if App.User.current().email: %><span class="wcl-whoami-email"><%= App.User.current().email %></span><% end %>
+            </span>
             <span class="wcl-roles">
               <% for role in App.WclUserRoles.names(): %><span class="wcl-role"><%= role %></span><% end %>
             </span>

@@ -36,25 +36,137 @@
   color: var(--text-muted);
 }
 
-.dropdown-menu > li.wcl-whoami {
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 10px 15px 8px;
+/* ---------- Avatar menu: a card header, then roomy rounded rows ---------- */
+
+.dropdown-menu > li.wcl-whoami--menu {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 12px;
+  height: auto;
+  min-height: 0;
+  margin: -6px -6px 6px;
+  padding: 16px 16px 14px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(135deg, hsla(199, 80%, 45%, 0.1), transparent 70%);
+  line-height: 1.35;
   cursor: default;
 }
 
-.dropdown-menu > li.wcl-whoami .wcl-whoami-name {
-  font-size: 14px;
+.dropdown-menu > li.wcl-whoami--menu:hover {
+  background: linear-gradient(135deg, hsla(199, 80%, 45%, 0.1), transparent 70%);
 }
 
-.dropdown-menu > li.wcl-whoami,
-.dropdown-menu > li.wcl-whoami .wcl-roles {
+.wcl-whoami-avatar {
+  grid-row: span 2;
+  line-height: 0;
+}
+
+.wcl-whoami-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dropdown-menu > li.wcl-whoami--menu .wcl-whoami-name {
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wcl-whoami-email {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown-menu > li.wcl-whoami--menu .wcl-roles {
+  grid-column: 2;
   height: auto;
   min-height: 0;
+  margin-top: 4px;
   line-height: 1.4;
 }
 
-/* On the light avatar menu the bright accent is 2.3:1; the strong one is above 6:1. */
 .dropdown-menu .wcl-role {
-  color: var(--wcl-accent-strong, var(--text-link));
+  padding: 1px 8px;
+  border: 1px solid hsla(199, 80%, 40%, 0.3);
+  border-radius: 999px;
+  color: var(--wcl-accent-strong, var(--text-link)); /* 6:1 or more on the light menu */
+  background: hsla(199, 80%, 45%, 0.1);
+  font-size: 11.5px;
+}
+
+[data-theme='dark'] .dropdown-menu .wcl-role {
+  border-color: hsla(199, 80%, 60%, 0.35);
+  color: #8fdcf5; /* the strong accent was dark teal on dark: unreadable */
+  background: hsla(199, 80%, 60%, 0.14);
+}
+
+/* The menu itself */
+.user-menu .dropdown-menu {
+  min-width: 270px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow:
+    0 24px 48px -12px hsla(212, 60%, 5%, 0.45),
+    0 4px 12px hsla(212, 60%, 5%, 0.12);
+}
+
+.user-menu .dropdown-menu > li:not(.wcl-whoami, .divider, .dropdown-header) > a,
+.user-menu .dropdown-menu > li:not(.wcl-whoami, .divider, .dropdown-header) > div {
+  height: auto;
+  min-height: 38px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.35;
+  transition: background-color 120ms ease;
+}
+
+.user-menu .dropdown-menu > li:not(.wcl-whoami, .divider, .dropdown-header) > a:hover,
+.user-menu .dropdown-menu > li:not(.wcl-whoami, .divider, .dropdown-header) > div:hover {
+  background: hsla(199, 80%, 45%, 0.12);
+}
+
+.user-menu .dropdown-menu > li > a .icon {
+  opacity: 0.7;
+}
+
+.user-menu .dropdown-menu > li.divider {
+  height: 1px;
+  margin: 6px;
+  background: var(--border);
+}
+
+.user-menu .dropdown-menu > li.dropdown-header {
+  height: auto;
+  min-height: 0;
+  padding: 8px 12px 4px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* Sign out reads as the exit */
+.user-menu .dropdown-menu a[href='#logout']:hover {
+  color: var(--danger-color);
+  background: color-mix(in sRGB, var(--danger-color) 10%, transparent);
+}
+
+.user-menu .dropdown-menu a[href='#logout'] .icon {
+  fill: currentColor;
+}
+
+/* The Dark Mode row carries its own side padding; line it up with the other rows. */
+.user-menu .dropdown-menu > li.dropdown-menu-item {
+  padding: 0;
 }

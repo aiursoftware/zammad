@@ -1,75 +1,106 @@
-<section class="wcl-report-overview">
-  <p class="wcl-report-lead"><%= @lead.text %></p>
+<%# WCL customization: Maintenance Report results (maintenance_report.coffee builds the data). %>
+<section class="wcl-rpt-card wcl-rpt-summary">
+  <div class="wcl-rpt-summary-lead">
+    <span class="wcl-rpt-summary-icon"><%- @svg('file') %></span>
+    <p><%= @lead %></p>
+  </div>
 
-  <% if @lead.submitted > 0: %>
-    <div class="wcl-flow" role="img" aria-label="<%= @flowLabel %>">
-      <% for part in @flow when part.value > 0: %>
-        <span class="wcl-flow-part wcl-flow-part--<%= part.key %>" style="flex-grow: <%= part.value %>"></span>
-      <% end %>
-    </div>
-    <ul class="wcl-flow-legend">
+  <div class="wcl-rpt-summary-flow">
+    <ul class="wcl-rpt-legend">
       <% for part in @flow: %>
-        <li class="wcl-flow-legend-item wcl-flow-legend-item--<%= part.key %>">
-          <span class="wcl-flow-swatch"></span>
-          <%= part.label %> <strong><%= part.value %></strong>
-          <span class="wcl-muted">(<%= part.percent %>%)</span>
+        <li class="wcl-rpt-tone--<%= part.tone %>">
+          <span class="wcl-rpt-dot"></span>
+          <%= part.label %>: <strong><%= part.value %></strong> <span class="wcl-rpt-muted">(<%= part.percent %>%)</span>
         </li>
       <% end %>
     </ul>
-  <% end %>
-
-  <dl class="wcl-kpis">
-    <% for kpi in @kpis: %>
-      <div class="wcl-kpi">
-        <dt><%= kpi.label %></dt>
-        <dd>
-          <span class="wcl-kpi-value"><%= kpi.value %></span>
-          <% if kpi.link: %>
-            <a class="wcl-kpi-note" href="<%= kpi.link %>" title="<%= kpi.note %>"><%= kpi.note %></a>
-          <% else if kpi.note: %>
-            <span class="wcl-kpi-note"><%= kpi.note %></span>
-          <% end %>
-        </dd>
-      </div>
-    <% end %>
-  </dl>
+    <div class="wcl-rpt-flow" role="img" aria-label="<%= @flowLabel %>">
+      <% for part in @flow when part.value > 0: %>
+        <span class="wcl-rpt-flow-part wcl-rpt-tone--<%= part.tone %>" style="flex-grow: <%= part.value %>"></span>
+      <% end %>
+    </div>
+    <div class="wcl-rpt-chips">
+      <% for chip in @chips: %>
+        <span class="wcl-rpt-chip"><%= chip %></span>
+      <% end %>
+    </div>
+  </div>
 </section>
 
-<% renderTable = (table) => %>
-  <section class="wcl-panel <%= table.className or '' %>">
-    <header class="wcl-panel-head">
-      <h2><%= table.title %></h2>
-      <% if table.hint: %><p class="wcl-muted"><%= table.hint %></p><% end %>
+<section class="wcl-rpt-kpis" aria-label="<%- @Ti('Key numbers') %>">
+  <% for kpi in @kpis: %>
+    <div class="wcl-rpt-card wcl-rpt-kpi wcl-rpt-tone--<%= kpi.tone %>">
+      <span class="wcl-rpt-kpi-icon"><%- @svg(kpi.icon) %></span>
+      <span class="wcl-rpt-kpi-label"><%= kpi.label %></span>
+      <span class="wcl-rpt-kpi-value"><%= kpi.value %></span>
+      <span class="wcl-rpt-kpi-foot">
+        <% if kpi.link: %>
+          <a class="wcl-rpt-kpi-note" href="<%= kpi.link %>" title="<%= kpi.note %>"><%= kpi.note %></a>
+        <% else: %>
+          <span class="wcl-rpt-kpi-note"><%= kpi.note %></span>
+        <% end %>
+        <% if kpi.badge: %><span class="wcl-rpt-badge"><%= kpi.badge %></span><% end %>
+      </span>
+    </div>
+  <% end %>
+</section>
+
+<% renderPanel = (panel) => %>
+  <section class="wcl-rpt-card wcl-rpt-panel <%= panel.className or '' %>">
+    <header class="wcl-rpt-panel-head">
+      <h2><%- @svg(panel.icon) %><%= panel.title %></h2>
+      <span class="wcl-rpt-count"><%= panel.rows.length %></span>
+      <% if panel.hint: %><p class="wcl-rpt-muted"><%= panel.hint %></p><% end %>
     </header>
-    <% if table.rows.length is 0: %>
-      <p class="wcl-empty"><%= table.empty %></p>
+
+    <% if panel.rows.length is 0: %>
+      <% if panel.emptyState: %>
+        <div class="wcl-rpt-empty">
+          <svg class="wcl-rpt-empty-art" viewBox="0 0 72 64" aria-hidden="true">
+            <circle cx="14" cy="14" r="8" class="wcl-rpt-empty-node"/>
+            <path d="M22 14h18a10 10 0 0 1 0 20H26a10 10 0 0 0 0 20h14" class="wcl-rpt-empty-line"/>
+            <circle cx="30" cy="34" r="3" class="wcl-rpt-empty-node"/>
+            <circle cx="54" cy="50" r="10" class="wcl-rpt-empty-check-bg"/>
+            <path d="m49 50 4 4 7-8" class="wcl-rpt-empty-check"/>
+          </svg>
+          <div>
+            <h3><%= panel.emptyState.title %></h3>
+            <p class="wcl-rpt-muted"><%= panel.emptyState.text %></p>
+            <span class="wcl-rpt-chip"><%= panel.emptyState.chip %></span>
+          </div>
+        </div>
+      <% else: %>
+        <p class="wcl-rpt-none"><%= panel.empty %></p>
+      <% end %>
     <% else: %>
-      <div class="wcl-table-wrap">
-        <table class="wcl-table">
+      <div class="wcl-rpt-table-wrap">
+        <table class="wcl-rpt-table">
           <thead>
             <tr>
-              <% for column in table.columns: %>
-                <th class="<%= 'is-number' if column.numeric %>" scope="col"><%= column.label %></th>
+              <th scope="col"><%= panel.first %></th>
+              <% for header in panel.headers: %>
+                <th scope="col" class="<%= if header.text then 'is-text' else 'is-number' %>"><%= header.label %></th>
               <% end %>
             </tr>
           </thead>
           <tbody>
-            <% for row in table.rows: %>
+            <% for row in panel.rows: %>
               <tr>
-                <% for column, index in table.columns: %>
-                  <% value = row[column.key] %>
-                  <% if index is 0: %>
-                    <th scope="row" class="<%= 'is-unset' if value is '(none)' or value is '(unassigned)' %>">
-                      <%= if value is '(none)' then @T('Not set') else if value is '(unassigned)' then @T('Unassigned') else value %>
-                    </th>
-                  <% else if column.bar: %>
-                    <td class="is-number is-bar">
-                      <span class="wcl-bar" style="width: <%= if table.max[column.key] then Math.round((value or 0) / table.max[column.key] * 100) else 0 %>%"></span>
-                      <span class="wcl-bar-value"><%= value %></span>
-                    </td>
-                  <% else: %>
-                    <td class="<%= 'is-number' if column.numeric %>"><%= if value? then value else '–' %></td>
-                  <% end %>
+                <th scope="row">
+                  <span class="wcl-rpt-name">
+                    <% if row.initials: %><span class="wcl-rpt-avatar"><%= row.initials %></span><% end %>
+                    <span class="wcl-rpt-name-text">
+                      <span class="<%= 'is-unset' if row.unset %>"><%= row.name %></span>
+                      <% if row.sub: %><span class="wcl-rpt-sub"><%= row.sub %></span><% end %>
+                      <span class="wcl-rpt-meter">
+                        <span class="wcl-rpt-bar"><span style="width: <%= row.bar %>%"></span></span>
+                        <% if row.barText: %><span class="wcl-rpt-bar-text"><%= row.barText %></span><% end %>
+                      </span>
+                    </span>
+                  </span>
+                </th>
+                <% for value, index in row.values: %>
+                  <td class="<%= if panel.headers[index].text then 'is-text' else 'is-number' %>"><%= if value? and value isnt '' then value else '–' %></td>
                 <% end %>
               </tr>
             <% end %>
@@ -80,12 +111,12 @@
   </section>
 <% end %>
 
-<% if _.every(@tables, (table) -> table.rows.length is 0): %>
-  <p class="wcl-report-nothing"><%- @T('Nothing to break down for this period. Try a wider date range or another group.') %></p>
-<% else: %>
-  <div class="wcl-report-grid">
-    <% for table in @tables: %>
-      <%- renderTable(table) %>
-    <% end %>
-  </div>
-<% end %>
+<div class="wcl-rpt-grid wcl-rpt-grid--three">
+  <% for panel in @panels.breakdown: %><%- renderPanel(panel) %><% end %>
+</div>
+
+<%- renderPanel(@panels.repeats) %>
+
+<div class="wcl-rpt-grid wcl-rpt-grid--two">
+  <% for panel in @panels.periods: %><%- renderPanel(panel) %><% end %>
+</div>

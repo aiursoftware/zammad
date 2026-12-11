@@ -19,6 +19,7 @@
 
 .wcl-employee .navigation {
   background:
+    url('/assets/images/wcl-nav-globe.webp') center bottom / 300px no-repeat,
     radial-gradient(420px 360px at 0% 100%, rgba(0, 141, 185, 0.22), transparent 70%),
     linear-gradient(180deg, #003c50 0%, var(--wcl-navy-deep) 70%);
 }

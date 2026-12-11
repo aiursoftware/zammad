@@ -3,6 +3,7 @@ class MaintenanceReport extends App.ControllerAppContent
   @requiredPermission: 'report'
   events:
     'submit .js-form':    'show'
+    'click .js-refresh':  'show'
     'click .js-download': 'download'
 
   constructor: ->
@@ -23,6 +24,7 @@ class MaintenanceReport extends App.ControllerAppContent
       to:              iso(today)
       groups:          groups
       selectedGroupId: maintenance?.id
+      svg:             App.WclEmployeeHome.svg
     )
 
   query: ->
@@ -47,17 +49,13 @@ class MaintenanceReport extends App.ControllerAppContent
       id:      'maintenance_report'
       type:    'GET'
       url:     "#{@apiPath}/wcl/reports/maintenance?#{@query()}"
-      success: (data) => @renderResult(data)
+      success: (data) =>
+        @$('.js-result').removeClass('is-loading')
+        @renderResult(data)
+      error: =>
+        @$('.js-result').removeClass('is-loading')
     )
-
-  column: (key, label, options = {}) ->
-    _.extend({ key: key, label: App.i18n.translateInline(label) }, options)
-
-  table: (title, rows, columns, options = {}) ->
-    max = {}
-    for column in columns when column.bar
-      max[column.key] = _.max(_.map(rows, (row) -> row[column.key] or 0)) or 0
-    _.extend({ title: App.i18n.translateInline(title), rows: rows or [], columns: columns, max: max, empty: App.i18n.translateInline('Nothing in this period.') }, options)
+    @$('.js-result').addClass('is-loading')
 
   # Under a day reads better in hours ("5 hours" rather than "0.2 days").
   formatDuration: (days) ->
@@ -70,61 +68,145 @@ class MaintenanceReport extends App.ControllerAppContent
   formatDate: (iso) ->
     App.i18n.translateDate(iso)
 
+  # plain text: the views escape it
+  t: (text, args...) -> App.i18n.translatePlain(text, args...)
+
+  # '(none)' and '(unassigned)' come from the server for empty values.
+  displayName: (value) ->
+    return { name: @t(__('Not set')), unset: true } if value is '(none)'
+    return { name: @t(__('Unassigned')), unset: true } if value is '(unassigned)'
+    { name: value }
+
+  initials: (name) ->
+    words = String(name || '').trim().split(/\s+/).filter((word) -> word)
+    (words[0]?[0] || '').concat(words[1]?[0] || '').toUpperCase()
+
+  percentOf: (value, total) ->
+    return 0 if !total
+    Math.round((value or 0) * 100 / total)
+
+  averageText: (days) ->
+    return if !days?
+    @t(__('Avg. %s'), @formatDuration(days))
+
+  # One breakdown panel: name (+ small second line), a bar, then numbers.
+  panel: (options) ->
+    _.extend({ rows: [], headers: [], empty: @t(__('Nothing in this period.')) }, options)
+
   renderResult: (data) ->
-    average   = @column('average_days', __('Avg. days'), numeric: true)
-    submitted = @column('submitted', __('Submitted'), numeric: true, bar: true)
-    completed = @column('completed', __('Completed'), numeric: true)
-    stillOpen = @column('still_open', __('Still open'), numeric: true)
-    breakdown = (label) => [@column('name', label), submitted, completed, stillOpen, average]
-    period    = (label) => [@column('period', label), submitted, completed, average]
+    summary = data.summary or {}
+    outcome = summary.outcome or { completed: 0, rejected: 0, open: 0 }
+    total   = summary.submitted or 0
+    pct     = (value) => @percentOf(value, total)
 
-    tables = [
-      @table(__('By location'), data.by_location, breakdown(__('Location')))
-      @table(__('By category'), data.by_category, breakdown(__('Category')))
-      @table(__('By person'), data.by_person, [@column('name', __('Person')), @column('completed', __('Completed'), numeric: true, bar: true), @column('open_now', __('Open now'), numeric: true), average])
-      @table(__('Repeat issues'), data.repeats, [@column('location', __('Location')), @column('category', __('Category')), @column('count', __('Tickets'), numeric: true, bar: true), @column('still_open', __('Still open'), numeric: true), @column('tickets', __('Ticket numbers'))],
-        className: "wcl-panel--wide #{if data.repeats?.length then 'wcl-panel--alert' else ''}"
-        hint:      App.i18n.translateInline('The same category reported at the same location more than once.')
-        empty:     App.i18n.translateInline('No repeat issues in this period.')
-      )
-      @table(__('By week'), data.by_week, period(__('Week')))
-      @table(__('By month'), data.by_month, period(__('Month')))
-    ]
-
-    summary  = data.summary
-    outcome  = summary.outcome or { completed: 0, rejected: 0, open: 0 }
-    total    = summary.submitted or 0
-    percent  = (value) -> if total then Math.round(value * 100 / total) else 0
     flow = [
-      { key: 'completed', label: App.i18n.translateInline('Completed'), value: outcome.completed, percent: percent(outcome.completed) }
-      { key: 'rejected', label: App.i18n.translateInline('Rejected'), value: outcome.rejected, percent: percent(outcome.rejected) }
-      { key: 'open', label: App.i18n.translateInline('Still open'), value: outcome.open, percent: percent(outcome.open) }
+      { tone: 'green', label: @t(__('Completed')),  value: outcome.completed, percent: pct(outcome.completed) }
+      { tone: 'red',   label: @t(__('Rejected')),   value: outcome.rejected,  percent: pct(outcome.rejected) }
+      { tone: 'amber', label: @t(__('Still open')), value: outcome.open,      percent: pct(outcome.open) }
+    ]
+    chips = [
+      @t(__('%s% completion rate'), pct(outcome.completed))
+      @t(__('%s pending'), outcome.open)
+      @t(__('%s rejections'), outcome.rejected)
     ]
 
-    groups = if data.groups?.length then data.groups.join(', ') else App.i18n.translateInline('your groups')
+    groups = if data.groups?.length then data.groups.join(', ') else @t(__('your groups'))
     from   = @formatDate(data.period.from)
     to     = @formatDate(data.period.to)
-    text   = if total is 0
+    lead = if total is 0
       App.i18n.translatePlain('No requests were submitted between %s and %s in %s.', from, to, groups)
+    else if total is 1
+      App.i18n.translatePlain('1 request submitted between %s and %s in %s.', from, to, groups)
     else
       App.i18n.translatePlain('%s requests submitted between %s and %s in %s.', total, from, to, groups)
 
+    average = summary.average_days
+    speed = if !average? then null
+    else if average <= 2 then @t(__('Fast response'))
+    else if average <= 7 then @t(__('On track'))
+    else @t(__('Slow'))
+
     oldest = data.oldest_open
     kpis = [
-      { label: App.i18n.translateInline('Submitted'), value: total }
-      { label: App.i18n.translateInline('Completed'), value: summary.completed, note: App.i18n.translateInline('closed in this period') }
-      { label: App.i18n.translateInline('Rejected'), value: summary.rejected }
-      { label: App.i18n.translateInline('Outstanding now'), value: summary.outstanding_now, note: App.i18n.translateInline('open today, any date') }
-      { label: App.i18n.translateInline('Avg. completion'), value: @formatDuration(summary.average_days) }
-      { label: App.i18n.translateInline('Oldest open'), value: (if oldest then @formatDuration(Math.max(oldest.days_open, 1)) else '–'), note: (if oldest then "##{oldest.number} #{oldest.title}"), link: (if oldest then "#ticket/zoom/#{oldest.id}") }
+      { tone: 'blue',   icon: 'inbox',    label: @t(__('Submitted')),       value: total, note: (if total is 1 then @t(__('Total request')) else @t(__('Total requests'))) }
+      { tone: 'green',  icon: 'check',    label: @t(__('Completed')),       value: summary.completed or 0, note: @t(__('Closed in period')), badge: (@t(__('%s% closed'), pct(summary.completed)) if total) }
+      { tone: 'red',    icon: 'shieldX',  label: @t(__('Rejected')),        value: summary.rejected or 0, note: (if summary.rejected then @t(__('%s% of requests'), pct(summary.rejected)) else @t(__('No rejections'))) }
+      { tone: 'amber',  icon: 'clock',    label: @t(__('Outstanding now')), value: summary.outstanding_now or 0, note: @t(__('Open today, any date')), badge: (@t(__('All clear')) if !summary.outstanding_now) }
+      { tone: 'cyan',   icon: 'timer',    label: @t(__('Avg. completion')), value: @formatDuration(average), note: @t(__('Submission to close')), badge: speed }
+      { tone: 'purple', icon: 'calendar', label: @t(__('Oldest open')),     value: (if oldest then @formatDuration(Math.max(oldest.days_open, 1)) else '—'), note: (if oldest then "##{oldest.number} #{oldest.title}" else @t(__('No pending items'))), link: (if oldest then "#ticket/zoom/#{oldest.id}"), badge: (@t(__('None')) if !oldest) }
     ]
 
+    breakdownRows = (rows) =>
+      for row in (rows or [])
+        _.extend(@displayName(row.name), {
+          sub:     @averageText(row.average_days)
+          bar:     pct(row.submitted)
+          barText: "#{pct(row.submitted)}%"
+          values:  [row.submitted, row.completed, row.still_open]
+        })
+    breakdownHeaders = [{ label: @t(__('Submitted')) }, { label: @t(__('Completed')) }, { label: @t(__('Still open')) }]
+
+    completedByPeople = _.reduce(data.by_person or [], ((sum, row) -> sum + (row.completed or 0)), 0)
+    personRows = for row in (data.by_person or [])
+      name = @displayName(row.name)
+      _.extend(name, {
+        initials: (@initials(row.name) if !name.unset)
+        sub:      @averageText(row.average_days)
+        bar:      @percentOf(row.completed, completedByPeople)
+        values:   [row.completed, row.open_now]
+      })
+
+    maxRepeat  = _.max(_.map(data.repeats or [], (row) -> row.count)) or 0
+    repeatRows = for row in (data.repeats or [])
+      _.extend(@displayName(row.location), {
+        sub:    row.category
+        bar:    @percentOf(row.count, maxRepeat)
+        values: [row.count, row.still_open, row.tickets]
+      })
+
+    periodRows = (rows) =>
+      max = _.max(_.map(rows or [], (row) -> row.submitted)) or 0
+      for row in (rows or [])
+        {
+          name:   row.period
+          sub:    @averageText(row.average_days)
+          bar:    @percentOf(row.submitted, max)
+          values: [row.submitted, row.completed]
+        }
+    periodHeaders = [{ label: @t(__('Submitted')) }, { label: @t(__('Completed')) }]
+
+    panels =
+      breakdown: [
+        @panel(title: @t(__('By location')), icon: 'pin',  first: @t(__('Location')), rows: breakdownRows(data.by_location), headers: breakdownHeaders)
+        @panel(title: @t(__('By category')), icon: 'tag',  first: @t(__('Category')), rows: breakdownRows(data.by_category), headers: breakdownHeaders)
+        @panel(title: @t(__('By person')),   icon: 'user', first: @t(__('Person')),   rows: personRows, headers: [{ label: @t(__('Completed')) }, { label: @t(__('Open now')) }])
+      ]
+      repeats: @panel(
+        title:     @t(__('Repeat issues'))
+        icon:      'repeat'
+        hint:      @t(__('The same category reported at the same location more than once.'))
+        className: "wcl-rpt-panel--wide #{if repeatRows.length then 'wcl-rpt-panel--alert' else ''}"
+        first:     @t(__('Location'))
+        rows:      repeatRows
+        headers:   [{ label: @t(__('Reported')) }, { label: @t(__('Still open')) }, { label: @t(__('Tickets')), text: true }]
+        emptyState:
+          title: @t(__('No repeat issues in this period'))
+          text:  @t(__('All reported issues are unique; no recurring patterns found.'))
+          chip:  @t(__('0 repeat issues'))
+      )
+      periods: [
+        @panel(title: @t(__('By week')),  icon: 'calendar', first: @t(__('Week')),  rows: periodRows(data.by_week),  headers: periodHeaders)
+        @panel(title: @t(__('By month')), icon: 'calendar', first: @t(__('Month')), rows: periodRows(data.by_month), headers: periodHeaders)
+      ]
+
     @$('.js-result').html App.view('maintenance_report/result')(
-      lead:      { text: text, submitted: total }
+      lead:      lead
       flow:      flow
       flowLabel: _.map(flow, (part) -> "#{part.label} #{part.value}").join(', ')
+      chips:     chips
       kpis:      kpis
-      tables:    tables
+      panels:    panels
+      svg:       App.WclEmployeeHome.svg
     )
 
   download: (e) =>
