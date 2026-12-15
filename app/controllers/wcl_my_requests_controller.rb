@@ -22,16 +22,11 @@ class WclMyRequestsController < ApplicationController
     counts = GROUPS.transform_values { |types| types.sum { |type| by_type[type].to_i } }
     counts[:total] = by_type.values.sum
 
-    render json: { counts: counts, recent: recent(tickets) }
+    render json: { counts: counts, recent: self.class.recent(tickets) }
   end
 
-  private
-
-  def listed_state_ids
-    Ticket::State.joins(:state_type).where.not(ticket_state_types: { name: %w[merged removed] }).pluck(:id)
-  end
-
-  def recent(tickets)
+  # The latest requests as rows for a "Recent" table; also used by WclTeamStatsController.
+  def self.recent(tickets)
     tickets.reorder(updated_at: :desc).limit(RECENT_LIMIT).includes(:group, :priority, state: :state_type).map do |ticket|
       {
         id:         ticket.id,
@@ -45,5 +40,11 @@ class WclMyRequestsController < ApplicationController
         updated_at: ticket.updated_at,
       }
     end
+  end
+
+  private
+
+  def listed_state_ids
+    Ticket::State.joins(:state_type).where.not(ticket_state_types: { name: %w[merged removed] }).pluck(:id)
   end
 end

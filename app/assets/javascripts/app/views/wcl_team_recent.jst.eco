@@ -1,0 +1,37 @@
+<%# WCL customization: "Recent tickets" on the agent dashboard (dashboard.coffee), same table as the employee Overview. %>
+<% if @failed: %>
+  <div class="wcl-empty">
+    <p class="wcl-empty-text"><%- @T('The tickets could not be loaded. Please reload the page.') %></p>
+  </div>
+<% else if !@rows.length: %>
+  <div class="wcl-empty">
+    <p class="wcl-empty-text"><%- @T('No tickets in your teams yet.') %></p>
+  </div>
+<% else: %>
+  <div class="wcl-table-wrap">
+    <table class="wcl-table">
+      <thead>
+        <tr>
+          <th scope="col"><%- @T('Ticket') %></th>
+          <th scope="col"><%- @T('Title') %></th>
+          <th scope="col" class="wcl-col-team"><%- @T('Team') %></th>
+          <th scope="col" class="wcl-col-priority"><%- @T('Priority') %></th>
+          <th scope="col"><%- @T('Status') %></th>
+          <th scope="col" class="wcl-col-date"><%- @T('Updated') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for row in @rows: %>
+          <tr>
+            <td class="wcl-col-id"><a href="#ticket/zoom/<%= row.id %>">#<%= row.number %></a></td>
+            <td class="wcl-col-title"><a href="#ticket/zoom/<%= row.id %>" title="<%= row.title %>"><%= row.title %></a></td>
+            <td class="wcl-col-team"><%= row.group %></td>
+            <td class="wcl-col-priority"><span class="wcl-priority wcl-priority--<%= row.priorityKey %>"><%- @T(row.priority) %></span></td>
+            <td><span class="wcl-status wcl-status--<%= row.group_key %>"><%- @T(row.state) %></span></td>
+            <td class="wcl-col-date"><%- @humanTime(row.updated_at) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

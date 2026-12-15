@@ -56,6 +56,7 @@ class App.Dashboard extends App.Controller
       activityStream: activityStream
       firstSteps:     firstSteps
       teamStats:      @teamStatsCards()
+      quickActions:   @quickActions()
     ) )
 
     if stats
@@ -83,11 +84,22 @@ class App.Dashboard extends App.Controller
   teamStatsCards: =>
     return if !@permissionCheck('ticket.agent')
     [
-      { key: 'total',       label: __('Total tickets'), caption: __('Across your teams') }
-      { key: 'open',        label: __('Open'),          caption: __('New, not started yet') }
-      { key: 'in_progress', label: __('In progress'),   caption: __('Being worked on or pending') }
-      { key: 'resolved',    label: __('Resolved'),      caption: __('Closed') }
+      { key: 'total',       label: __('Total tickets'), icon: 'layers' }
+      { key: 'open',        label: __('Open'),          icon: 'folder' }
+      { key: 'in_progress', label: __('In progress'),   icon: 'refresh' }
+      { key: 'resolved',    label: __('Resolved'),      icon: 'check' }
     ]
+
+  # WCL customization: the same Quick Actions card as the employee Overview, with agent destinations.
+  quickActions: =>
+    actions = [
+      { link: '#ticket/create', icon: 'plus',   label: __('New Ticket') }
+      { link: '#ticket/view',   icon: 'ticket', label: __('Ticket Overviews') }
+      { link: '#search',        icon: 'search', label: __('Search') }
+    ]
+    if @permissionCheck('report')
+      actions.push { link: '#maintenance_report', icon: 'file', label: __('Maintenance Report') }
+    actions
 
   loadTeamStats: =>
     return if !@el.find('.js-wclTeamCount').length
@@ -103,12 +115,16 @@ class App.Dashboard extends App.Controller
         @el.find('.js-wclTeamShare').each (_, el) ->
           key = $(el).data('key')
           if key is 'total'
-            $(el).text(App.i18n.translateInline('All open and closed tickets'))
+            $(el).text(App.i18n.translateInline('Open and closed'))
           else
             percent = if total then Math.round((counts[key] || 0) * 100 / total) else 0
             $(el).text(App.i18n.translateInline('%s% of all tickets', percent))
+        @el.find('.js-wclTeamRecent').html App.view('wcl_team_recent')(
+          rows: App.WclEmployeeHome.rows(data?.recent)
+        )
       error: =>
         @el.find('.js-wclTeamCount').text('–')
+        @el.find('.js-wclTeamRecent').html App.view('wcl_team_recent')(failed: true, rows: [])
     )
 
   active: (state) =>

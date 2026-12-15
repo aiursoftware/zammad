@@ -141,7 +141,13 @@ const { forceDesktop } = useForceDesktop()
         icon-bg="bg-orange"
         @click="forceDesktop"
       >
-        {{ $t('Continue to desktop') }}
+        <!-- WCL customization: say why, so agents know the desktop version has more. -->
+        <span class="flex flex-col py-2">
+          <span>{{ $t('Continue to desktop') }}</span>
+          <span class="text-xs/snug text-white/60">
+            {{ $t('More tools: reports, bulk actions, macros and admin settings.') }}
+          </span>
+        </span>
       </CommonSectionMenuLink>
     </CommonSectionMenu>
 

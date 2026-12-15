@@ -26,22 +26,45 @@
     <div class="wcl-home-hero-photo" aria-hidden="true"></div>
   </section>
   <% if @teamStats: %>
-  <%# WCL customization: team-wide counts (every ticket in the agent's groups), filled by dashboard.coffee. %>
+  <%# WCL customization: team counts, latest tickets and quick actions in the employee Overview's cards; filled by dashboard.coffee. %>
   <section class="wcl-dashboard-team">
     <h2 class="wcl-dashboard-team-title"><%- @T('Your teams') %></h2>
-    <div class="wcl-team-widgets">
+    <div class="wcl-home-stats">
       <% for card in @teamStats: %>
-        <a class="stat-widget vertical wcl-team-widget wcl-team-widget--<%= card.key %>" href="#ticket/view">
-          <div class="stat-title"><%- @T(card.label) %></div>
-          <div class="stat-graphic">
-            <span class="wcl-team-count js-wclTeamCount" data-key="<%= card.key %>"><span class="wcl-skeleton"></span></span>
-          </div>
-          <div class="stat-label"><%- @T(card.caption) %></div>
-          <div class="stat-detail js-wclTeamShare" data-key="<%= card.key %>">&nbsp;</div>
+        <a class="wcl-stat wcl-stat--<%= card.key %>" href="#ticket/view">
+          <span class="wcl-stat-icon"><%- App.WclEmployeeHome.svg(card.icon) %></span>
+          <span class="wcl-stat-text">
+            <span class="wcl-stat-label"><%- @T(card.label) %></span>
+            <span class="wcl-stat-count js-wclTeamCount" data-key="<%= card.key %>"><span class="wcl-skeleton"></span></span>
+            <span class="wcl-stat-note js-wclTeamShare" data-key="<%= card.key %>">&nbsp;</span>
+          </span>
         </a>
       <% end %>
     </div>
   </section>
+
+  <div class="wcl-home-grid wcl-dashboard-grid">
+    <section class="wcl-card wcl-home-recent">
+      <div class="wcl-card-head">
+        <h3><%- @T('Recent tickets') %></h3>
+        <a class="wcl-card-link" href="#ticket/view"><%- @T('View all') %><%- App.WclEmployeeHome.svg('arrow') %></a>
+      </div>
+      <div class="js-wclTeamRecent">
+        <div class="wcl-home-loading"><%- @Icon('loading') %></div>
+      </div>
+    </section>
+
+    <aside class="wcl-card wcl-home-actions">
+      <div class="wcl-card-head">
+        <h3><%- @T('Quick Actions') %></h3>
+      </div>
+      <nav class="wcl-actions" aria-label="<%- @Ti('Quick Actions') %>">
+        <% for action in @quickActions: %>
+          <a class="wcl-action" href="<%= action.link %>"><%- App.WclEmployeeHome.svg(action.icon) %><span><%- @T(action.label) %></span><%- App.WclEmployeeHome.svg('chevron', 'wcl-action-chevron') %></a>
+        <% end %>
+      </nav>
+    </aside>
+  </div>
   <% end %>
   <% end %>
   <% if @stats and !@firstSteps: %>

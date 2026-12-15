@@ -1155,110 +1155,70 @@
   font-weight: 700;
 }
 
-/* Same card as Zammad's "My Stats" widgets (stat-widget), four in a row, each with its
-   number in a coloured circle. */
-.dashboard .wcl-team-widgets {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+/* Team cards reuse the employee Overview's summary cards (.wcl-stat); a small share line
+   sits under each number. */
+.wcl-stat-note {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
 }
 
-.dashboard .wcl-team-widgets .stat-widget {
-  height: auto;
-  margin: 0;
-  padding: 12px 10px;
-  color: var(--text-normal);
-  text-decoration: none;
-  transition:
-    transform 200ms var(--wcl-ease),
-    box-shadow 200ms var(--wcl-ease);
+.dashboard .wcl-dashboard-grid {
+  flex: none;
+  align-self: stretch;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  margin-bottom: 20px;
 }
 
-.dashboard .wcl-team-widgets .stat-widget:hover,
-.dashboard .wcl-team-widgets .stat-widget:focus-visible {
-  transform: translateY(-2px);
-  text-decoration: none;
+/* The dashboard's column is narrower (Activity Stream on the right): slimmer fixed columns so
+   the ticket title keeps most of the row. */
+.dashboard .wcl-table th:nth-child(1) {
+  width: 84px;
 }
 
-.wcl-team-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 52px;
-  height: 52px;
-  margin: 2px 0 8px;
-  padding: 0 10px;
-  box-sizing: border-box;
-  border: 4px solid var(--wcl-team-ring);
-  border-radius: 26px;
-  color: #fff;
-  background: var(--wcl-team-color);
-  font-size: 21px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+.dashboard .wcl-table th.wcl-col-team {
+  width: 120px;
 }
 
-.wcl-team-count .wcl-skeleton {
-  width: 20px;
-  opacity: 0.6;
+.dashboard .wcl-table th.wcl-col-priority,
+.dashboard .wcl-table th:nth-child(5) {
+  width: 88px;
 }
 
-.wcl-team-widget--total {
-  --wcl-team-color: #00617f;
-  --wcl-team-ring: #cfe4ec;
+.dashboard .wcl-table th.wcl-col-date {
+  width: 96px;
 }
 
-.wcl-team-widget--open {
-  --wcl-team-color: #c27803;
-  --wcl-team-ring: #f6e7c8;
+.dashboard .wcl-table th,
+.dashboard .wcl-table td {
+  padding-right: 10px;
+  padding-left: 10px;
 }
 
-.wcl-team-widget--in_progress {
-  --wcl-team-color: #2563eb;
-  --wcl-team-ring: #d6e2fb;
+.dashboard .wcl-table th:first-child,
+.dashboard .wcl-table td:first-child {
+  padding-left: 22px;
 }
 
-.wcl-team-widget--resolved {
-  --wcl-team-color: #16a34a;
-  --wcl-team-ring: #d3efdc;
-}
-
-[data-theme='dark'] .wcl-team-widget--total {
-  --wcl-team-ring: #123744;
-}
-
-[data-theme='dark'] .wcl-team-widget--open {
-  --wcl-team-ring: #3d2f12;
-}
-
-[data-theme='dark'] .wcl-team-widget--in_progress {
-  --wcl-team-ring: #1b2c52;
-}
-
-[data-theme='dark'] .wcl-team-widget--resolved {
-  --wcl-team-ring: #143823;
+.dashboard .wcl-table th:last-child,
+.dashboard .wcl-table td:last-child {
+  padding-right: 22px;
 }
 
 @media (max-width: 1100px) {
-  .dashboard .wcl-team-widgets {
+  .dashboard .wcl-home-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-@media (max-width: 600px) {
-  .dashboard .wcl-team-widgets {
+  .dashboard .wcl-dashboard-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-.dashboard .wcl-team-widgets .stat-title {
-  margin: 0 0 8px;
-}
-
-.dashboard .wcl-team-widgets .stat-label,
-.dashboard .wcl-team-widgets .stat-detail {
-  font-size: 13px;
-  line-height: 18px;
+@media (max-width: 600px) {
+  .dashboard .wcl-home-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---------- Agent dashboard: everything on one screen ---------- */
@@ -1302,28 +1262,45 @@
   align-self: stretch;
 }
 
-/* Zammad's "My Stats" widgets: shorter cards, graphics scaled down to fit. */
+/* Zammad's "My Stats" widgets, dressed as the same cards (.wcl-card): border, soft shadow,
+   a sentence-case title on the left; the graphics are scaled down to fit. */
 .dashboard .stat-widgets {
-  margin: -6px -6px 16px;
+  margin: -8px -8px 16px;
 }
 
 .dashboard .stat-widgets .stat-widget {
-  height: 150px;
-  margin: 6px;
-  padding: 10px 10px 8px;
+  height: 156px;
+  margin: 8px;
+  padding: 14px 16px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--wcl-radius-lg);
+  background: var(--background-secondary);
+  box-shadow: 0 1px 2px rgba(0, 43, 57, 0.04), 0 8px 24px -16px rgba(0, 43, 57, 0.18);
 }
 
 .dashboard .stat-widgets .stat-title {
   margin-bottom: 2px;
+  color: var(--header-primary);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
 }
 
 .dashboard .stat-widgets .stat-graphic {
   zoom: 0.68;
 }
 
-.dashboard .stat-widgets .stat-label,
-.dashboard .stat-widgets .stat-detail {
+.dashboard .stat-widgets .stat-label {
+  color: var(--text-normal);
   font-size: 13px;
   line-height: 18px;
+}
+
+.dashboard .stat-widgets .stat-detail {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 17px;
 }
 

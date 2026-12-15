@@ -24,6 +24,10 @@ RSpec.describe 'WCL team stats', type: :request do
     it 'counts every ticket they may see, not only their own, without merged ones' do
       expect(json_response['counts']).to eq('total' => 4, 'open' => 1, 'in_progress' => 2, 'resolved' => 1)
     end
+
+    it 'lists the latest of those tickets, without merged ones' do
+      expect(json_response['recent'].pluck('state_type')).to contain_exactly('new', 'open', 'pending reminder', 'closed')
+    end
   end
 
   context 'when a customer' do

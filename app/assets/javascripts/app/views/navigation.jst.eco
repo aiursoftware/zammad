@@ -1,7 +1,7 @@
 <div id="navigation" class="navigation vertical">
-  <% if @employee: %>
-    <%# WCL customization: brand header for employees (customer role, no agent role). %>
-    <a class="wcl-nav-brand" href="#employee_home">
+  <% if @user: %>
+    <%# WCL customization: the company logo on top, for every role (employees go to their Overview). %>
+    <a class="wcl-nav-brand" href="<%= if @employee then '#employee_home' else '#dashboard' %>">
       <img src="<%= @logoUrl %>" alt="<%= @T('WorldCraft Logistics') %>">
       <span class="wcl-nav-brand-text"><%= @C('product_name') %></span>
     </a>

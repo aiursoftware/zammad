@@ -111,7 +111,11 @@ class App.WclEmployeeHome extends App.ControllerAppContent
     ]
 
   recentRows: =>
-    for ticket in (@data?.recent || [])
+    App.WclEmployeeHome.rows(@data?.recent)
+
+  # Rows for a "Recent" table from /wcl/my_requests or /wcl/team_stats (also the agent dashboard).
+  @rows: (tickets) ->
+    for ticket in (tickets || [])
       priority = (ticket.priority || '').replace(/^\d+\s+/, '')
       {
         id:       ticket.id
