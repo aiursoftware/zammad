@@ -471,7 +471,7 @@
 
 .wcl-table {
   width: 100%;
-  min-width: 640px;
+  min-width: 720px;
   table-layout: fixed;
   border-collapse: collapse;
   font-size: 14px;
@@ -499,9 +499,12 @@
 }
 
 .wcl-table td {
+  overflow: hidden;
   padding: 12px 14px;
   border-bottom: 1px solid var(--border);
   color: var(--text-normal);
+  text-overflow: ellipsis;
+  white-space: nowrap;
   vertical-align: middle;
 }
 
@@ -521,7 +524,8 @@
 }
 
 .wcl-table th:nth-child(1) {
-  width: 92px;
+  /* room for a full ticket number (#20261203910001) */
+  width: 160px;
 }
 
 .wcl-table th.wcl-col-team {
@@ -1170,23 +1174,68 @@
   margin-bottom: 20px;
 }
 
-/* The dashboard's column is narrower (Activity Stream on the right): slimmer fixed columns so
-   the ticket title keeps most of the row. */
-.dashboard .wcl-table th:nth-child(1) {
-  width: 84px;
+/* Dashboard "Recent tickets" (wcl_team_recent.jst.eco): the title takes the free width, with the
+   ticket number and team on a small line under it, so long ticket numbers never overlap the
+   title and the table fits the card instead of scrolling sideways. */
+.dashboard .wcl-table {
+  min-width: 0;
 }
 
-.dashboard .wcl-table th.wcl-col-team {
-  width: 120px;
+.dashboard .wcl-table th.wcl-col-ticket {
+  width: auto;
 }
 
-.dashboard .wcl-table th.wcl-col-priority,
-.dashboard .wcl-table th:nth-child(5) {
-  width: 88px;
+.dashboard .wcl-table th.wcl-col-priority {
+  width: 96px;
+}
+
+.dashboard .wcl-table th.wcl-col-status {
+  width: 116px;
 }
 
 .dashboard .wcl-table th.wcl-col-date {
-  width: 96px;
+  width: 112px;
+}
+
+/* Beside Quick Actions on a laptop screen the card is narrow: the title needs the room more than
+   Priority does. Below 1101px Quick Actions move under the table and Priority comes back. */
+@media (min-width: 1101px) and (max-width: 1440px) {
+  .dashboard .wcl-col-priority {
+    display: none;
+  }
+}
+
+.dashboard .wcl-table td {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.dashboard .wcl-col-ticket .wcl-ticket-title {
+  display: block;
+  overflow: hidden;
+  color: var(--header-primary);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard .wcl-col-ticket .wcl-ticket-meta {
+  overflow: hidden;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard .wcl-col-ticket .wcl-ticket-meta a {
+  color: var(--wcl-link);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard .wcl-col-date {
+  font-size: 13px;
 }
 
 .dashboard .wcl-table th,
