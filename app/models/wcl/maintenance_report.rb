@@ -2,11 +2,16 @@
 
 # WCL customization: the Maintenance report (Reporting > Maintenance Report, and its Excel
 # download). For a period and a set of groups it counts tickets submitted, completed, rejected and
-# still open, the average completion time (created -> closed), and breaks that down by week,
+# still open, the average completion time (created -> closed, in working days), and breaks that down by week,
 # month, location, category and person (the ticket's main owner). It also lists repeat
 # issues (the same category at the same location more than once) and the oldest open ticket.
 #
 # Only tickets the user may read are counted (TicketPolicy::ReadScope).
+#
+# Completion times count working time only: the business hours and public holidays of the default
+# calendar (Admin > Calendars), so nights, weekends and holidays don't count. One working day is
+# that calendar's average working hours per day (e.g. 8 hours for Mon-Fri 09:00-17:00). Without a
+# usable calendar, completion times fall back to calendar days (data[:working_time] is then nil).
 class Wcl::MaintenanceReport
   CONTENT_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'.freeze
 
@@ -24,17 +29,25 @@ class Wcl::MaintenanceReport
   # Everything the page shows, as plain data.
   def data
     @data ||= {
-      period:      { from: from.iso8601, to: to.iso8601 },
-      groups:      Group.where(id: scope_group_ids).reorder(:name).pluck(:name),
-      summary:     summary,
-      by_week:     by_period(:week),
-      by_month:    by_period(:month),
-      by_location: breakdown { |ticket| location_name(ticket) },
-      by_category: breakdown { |ticket| category_name(ticket) },
-      by_person:   by_person,
-      repeats:     repeats,
-      oldest_open: oldest_open,
+      period:       { from: from.iso8601, to: to.iso8601 },
+      groups:       Group.where(id: scope_group_ids).reorder(:name).pluck(:name),
+      summary:      summary,
+      by_week:      by_period(:week),
+      by_month:     by_period(:month),
+      by_location:  breakdown { |ticket| location_name(ticket) },
+      by_category:  breakdown { |ticket| category_name(ticket) },
+      by_person:    by_person,
+      repeats:      repeats,
+      oldest_open:  oldest_open,
+      working_time: working_time,
     }
+  end
+
+  # { calendar: 'Name', hours_per_day: 8.0 }, or nil when completion times are in calendar days.
+  def working_time
+    return if !schedule
+
+    { calendar: calendar.name, hours_per_day: working_day_hours }
   end
 
   # "#123 Title (7 days, Owner)", or '' when nothing is open.
@@ -126,10 +139,44 @@ class Wcl::MaintenanceReport
     @outstanding ||= scope.where(state_id: open_state_ids).includes(:owner).to_a
   end
 
+  # Working days from submission to close (calendar days without a usable calendar).
   def days_to_complete(ticket)
     return if ticket.close_at.blank?
+    return ((ticket.close_at - ticket.created_at) / 1.day).round(2) if !schedule
+    return 0.0 if ticket.close_at <= ticket.created_at
 
-    ((ticket.close_at - ticket.created_at) / 1.day).round(2)
+    seconds = schedule.within(ticket.created_at, ticket.close_at).in_seconds
+    (seconds / 1.hour.to_f / working_day_hours).round(2)
+  end
+
+  def calendar
+    return @calendar if defined?(@calendar)
+
+    @calendar = Calendar.find_by(default: true) || Calendar.reorder(:id).first
+  end
+
+  # The calendar's business hours and holidays (Biz::Schedule), or nil without a usable calendar.
+  def schedule
+    return @schedule if defined?(@schedule)
+
+    @schedule = calendar && working_day_hours.to_f.positive? ? calendar.biz : nil
+  rescue => e
+    Rails.logger.warn "Maintenance report: calendar #{calendar&.id} can't be used, counting calendar days (#{e.message})"
+    @schedule = nil
+  end
+
+  # Average working hours per working day, e.g. 8.0 for Mon-Fri 09:00-17:00.
+  def working_day_hours
+    @working_day_hours ||= begin
+      days    = calendar.business_hours_to_hash
+      minutes = days.values.sum { |frames| frames.sum { |from, to| clock_minutes(to) - clock_minutes(from) } }
+      days.empty? ? 0.0 : (minutes / 60.0 / days.size).round(2)
+    end
+  end
+
+  def clock_minutes(time)
+    hours, minutes = time.to_s.split(':').map(&:to_i)
+    (hours * 60) + minutes.to_i
   end
 
   def average_days(tickets)
@@ -246,6 +293,17 @@ class Wcl::MaintenanceReport
     ticket.category.to_s.split('::').last
   end
 
+  def working_days?
+    data[:working_time].present?
+  end
+
+  # How completion times are counted, for the Excel summary.
+  def working_days_note
+    return __('Not used: no calendar with business hours, times are calendar days') if !working_days?
+
+    format(__('Business hours and holidays of the calendar "%s", one working day = %s hours'), data[:working_time][:calendar], data[:working_time][:hours_per_day])
+  end
+
   def local(time)
     time&.in_time_zone(zone)&.strftime('%Y-%m-%d %H:%M')
   end
@@ -280,7 +338,8 @@ class Wcl::MaintenanceReport
       [__('Completed in period'), data[:summary][:completed]],
       [__('Rejected in period'), data[:summary][:rejected]],
       [__('Outstanding now'), data[:summary][:outstanding_now]],
-      [__('Average completion time (days)'), data[:summary][:average_days]],
+      [working_days? ? __('Average completion time (working days)') : __('Average completion time (days)'), data[:summary][:average_days]],
+      [__('Working days'), working_days_note],
       [__('Submitted in period and completed (%)'), data[:summary][:completion_rate_pct]],
       [__('Oldest open ticket'), oldest_open_text],
       ['Generated', "#{local(Time.current)} (#{timezone})"],
@@ -292,7 +351,7 @@ class Wcl::MaintenanceReport
   end
 
   def write_table(sheet, formats, headers, rows, keys)
-    headers += [__('Average completion (days)')]
+    headers += [working_days? ? __('Average completion (working days)') : __('Average completion (days)')]
     sheet.set_column(0, 0, 32)
     sheet.set_column(1, headers.size - 1, 16)
     headers.each_with_index { |header, column| sheet.write(0, column, header, formats[:header]) }
@@ -318,7 +377,7 @@ class Wcl::MaintenanceReport
   end
 
   def write_tickets(sheet, formats) # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
-    headers = ['Number', 'Title', 'Group', 'Category', 'Location', 'Priority', 'State', 'Requester', 'Owner', 'Created', 'Completed', __('Days to complete')]
+    headers = ['Number', 'Title', 'Group', 'Category', 'Location', 'Priority', 'State', 'Requester', 'Owner', 'Created', 'Completed', working_days? ? __('Working days to complete') : __('Days to complete')]
     headers.each_with_index { |header, column| sheet.write(0, column, header, formats[:header]) }
     sheet.set_column(1, 1, 40)
     sheet.set_column(2, 10, 18)

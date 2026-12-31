@@ -77,6 +77,17 @@ class MaintenanceReport extends App.ControllerAppContent
       return if hours is 1 then App.i18n.translatePlain('1 hour') else App.i18n.translatePlain('%s hours', hours)
     if days is 1 then App.i18n.translatePlain('1 day') else App.i18n.translatePlain('%s days', days)
 
+  # Completion times: working days of the calendar (data.working_time), so nights, weekends and
+  #   holidays don't count; under one working day they show as working hours. Without a calendar
+  #   the server sends calendar days.
+  formatWorkTime: (days) ->
+    return @formatDuration(days) if !@workingTime
+    return '–' if !days?
+    if days < 1
+      hours = Math.max(1, Math.round(days * @workingTime.hours_per_day))
+      return if hours is 1 then App.i18n.translatePlain('1 working hour') else App.i18n.translatePlain('%s working hours', hours)
+    if days is 1 then App.i18n.translatePlain('1 working day') else App.i18n.translatePlain('%s working days', days)
+
   formatDate: (iso) ->
     App.i18n.translateDate(iso)
 
@@ -99,13 +110,14 @@ class MaintenanceReport extends App.ControllerAppContent
 
   averageText: (days) ->
     return if !days?
-    @t(__('Avg. %s'), @formatDuration(days))
+    @t(__('Avg. %s'), @formatWorkTime(days))
 
   # One breakdown panel: name (+ small second line), a bar, then numbers.
   panel: (options) ->
     _.extend({ rows: [], headers: [], empty: @t(__('Nothing in this period.')) }, options)
 
   renderResult: (data) ->
+    @workingTime = data.working_time
     summary = data.summary or {}
     outcome = summary.outcome or { completed: 0, rejected: 0, open: 0 }
     total   = summary.submitted or 0
@@ -144,7 +156,7 @@ class MaintenanceReport extends App.ControllerAppContent
       { tone: 'green',  icon: 'check',    label: @t(__('Completed')),       value: summary.completed or 0, note: @t(__('Closed in period')), badge: (@t(__('%s% closed'), pct(summary.completed)) if total) }
       { tone: 'red',    icon: 'shieldX',  label: @t(__('Rejected')),        value: summary.rejected or 0, note: (if summary.rejected then @t(__('%s% of requests'), pct(summary.rejected)) else @t(__('No rejections'))) }
       { tone: 'amber',  icon: 'clock',    label: @t(__('Outstanding now')), value: summary.outstanding_now or 0, note: @t(__('Open today, any date')), badge: (@t(__('All clear')) if !summary.outstanding_now) }
-      { tone: 'cyan',   icon: 'timer',    label: @t(__('Avg. completion')), value: @formatDuration(average), note: @t(__('Submission to close')), badge: speed }
+      { tone: 'cyan',   icon: 'timer',    label: @t(__('Avg. completion')), value: @formatWorkTime(average), note: (if @workingTime then @t(__('Submission to close, working days only')) else @t(__('Submission to close'))), badge: speed }
       { tone: 'purple', icon: 'calendar', label: @t(__('Oldest open')),     value: (if oldest then @formatDuration(Math.max(oldest.days_open, 1)) else '—'), note: (if oldest then "##{oldest.number} #{oldest.title}" else @t(__('No pending items'))), link: (if oldest then "#ticket/zoom/#{oldest.id}"), badge: (@t(__('None')) if !oldest) }
     ]
 

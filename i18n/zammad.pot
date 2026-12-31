@@ -370,7 +370,7 @@ msgstr ""
 msgid "%s of my tickets escalated"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:121
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:133
 msgid "%s pending"
 msgstr ""
 
@@ -394,11 +394,11 @@ msgstr ""
 msgid "%s records cannot be found by search. Click \"Fix now\" to add them."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:122
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:134
 msgid "%s rejections"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:133
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:145
 msgid "%s requests submitted between %s and %s in %s."
 msgstr ""
 
@@ -542,6 +542,14 @@ msgstr ""
 msgid "%s weeks ago"
 msgstr ""
 
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:89
+msgid "%s working days"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:88
+msgid "%s working hours"
+msgstr ""
+
 #: app/frontend/shared/i18n/dates.ts:82
 msgid "%s years ago"
 msgstr ""
@@ -550,11 +558,11 @@ msgstr ""
 msgid "%s% are currently in process"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:144
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:156
 msgid "%s% closed"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:120
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:132
 msgid "%s% completion rate"
 msgstr ""
 
@@ -566,7 +574,7 @@ msgstr ""
 msgid "%s% of all tickets"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:145
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:157
 msgid "%s% of requests"
 msgstr ""
 
@@ -614,7 +622,7 @@ msgstr ""
 msgid "+ %s more"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:207
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:219
 msgid "0 repeat issues"
 msgstr ""
 
@@ -654,7 +662,7 @@ msgstr ""
 msgid "1 record cannot be found by search. Click \"Fix now\" to add it."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:131
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:143
 msgid "1 request submitted between %s and %s in %s."
 msgstr ""
 
@@ -668,6 +676,14 @@ msgstr ""
 
 #: app/frontend/shared/i18n/dates.ts:95
 msgid "1 week ago"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:89
+msgid "1 working day"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:88
+msgid "1 working hour"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_manage/dashboard.coffee:48
@@ -1884,7 +1900,7 @@ msgstr ""
 msgid "All chats have been answered."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:146
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:158
 msgid "All clear"
 msgstr ""
 
@@ -1926,7 +1942,7 @@ msgstr ""
 msgid "All priorities will be considered for prioritizing tickets."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:206
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:218
 msgid "All reported issues are unique; no recurring patterns found."
 msgstr ""
 
@@ -2976,12 +2992,20 @@ msgstr ""
 msgid "Avatar with initials %s"
 msgstr ""
 
-#: app/models/wcl/maintenance_report.rb:281
+#: app/models/wcl/maintenance_report.rb:335
 msgid "Average completion (days)"
 msgstr ""
 
-#: app/models/wcl/maintenance_report.rb:269
+#: app/models/wcl/maintenance_report.rb:335
+msgid "Average completion (working days)"
+msgstr ""
+
+#: app/models/wcl/maintenance_report.rb:322
 msgid "Average completion time (days)"
+msgstr ""
+
+#: app/models/wcl/maintenance_report.rb:322
+msgid "Average completion time (working days)"
 msgstr ""
 
 #: app/assets/javascripts/app/views/dashboard/stats/ticket_load_measure.jst.eco:19
@@ -2997,16 +3021,20 @@ msgstr ""
 msgid "Average: %s%"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:102
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:113
 msgid "Avg. %s"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:147
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:159
 msgid "Avg. completion"
 msgstr ""
 
-#: app/models/wcl/manager_summary.rb:67
+#: app/models/wcl/manager_summary.rb:68
 msgid "Avg. completion (days)"
+msgstr ""
+
+#: app/models/wcl/manager_summary.rb:68
+msgid "Avg. completion (working days)"
 msgstr ""
 
 #: app/assets/javascripts/app/lib/app_post/ai_provider/azure_ai.coffee:3
@@ -3310,6 +3338,10 @@ msgstr ""
 msgid "Business Hours"
 msgstr ""
 
+#: app/models/wcl/maintenance_report.rb:286
+msgid "Business hours and holidays of the calendar \"%s\", one working day = %s hours"
+msgstr ""
+
 #: app/frontend/apps/desktop/pages/cti/utils/callerLog.ts:49
 msgid "Busy"
 msgstr ""
@@ -3318,8 +3350,8 @@ msgstr ""
 msgid "But it's only available in these languages:"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:193
-#: app/models/wcl/maintenance_report.rb:252
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:205
+#: app/models/wcl/maintenance_report.rb:305
 msgid "By category"
 msgstr ""
 
@@ -3327,8 +3359,8 @@ msgstr ""
 msgid "By default, the follow-up check is done via the subject of an email. This setting lets you add more fields for which the follow-up check will be executed."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:192
-#: app/models/wcl/maintenance_report.rb:251
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:204
+#: app/models/wcl/maintenance_report.rb:304
 msgid "By location"
 msgstr ""
 
@@ -3340,18 +3372,18 @@ msgstr ""
 msgid "By mapping your agents' sipgate users to their Zammad user accounts, Zammad can support your agents by opening either a new ticket dialogue or the user profile upon picking up a new call."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:211
-#: app/models/wcl/maintenance_report.rb:249
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:223
+#: app/models/wcl/maintenance_report.rb:302
 msgid "By month"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:194
-#: app/models/wcl/maintenance_report.rb:253
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:206
+#: app/models/wcl/maintenance_report.rb:306
 msgid "By person"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:210
-#: app/models/wcl/maintenance_report.rb:248
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:222
+#: app/models/wcl/maintenance_report.rb:301
 msgid "By week"
 msgstr ""
 
@@ -3653,7 +3685,7 @@ msgstr ""
 msgid "Categories"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:193
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:205
 #: app/assets/javascripts/app/models/knowledge_base_answer.coffee:51
 #: app/assets/javascripts/app/views/popover/kb_generic.jst.eco:36
 #: app/assets/javascripts/app/views/ticket_zoom/knowledge_base_ai_draft_modal.jst.eco:78
@@ -4351,7 +4383,7 @@ msgstr ""
 msgid "Closed Tickets"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:144
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:156
 msgid "Closed in period"
 msgstr ""
 
@@ -4439,7 +4471,7 @@ msgstr ""
 msgid "Complete translations"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:115
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:127
 msgid "Completed"
 msgstr ""
 
@@ -4447,7 +4479,7 @@ msgstr ""
 msgid "Completed Tasks"
 msgstr ""
 
-#: app/models/wcl/maintenance_report.rb:266
+#: app/models/wcl/maintenance_report.rb:319
 msgid "Completed in period"
 msgstr ""
 
@@ -5628,7 +5660,7 @@ msgstr ""
 msgid "Days"
 msgstr ""
 
-#: app/models/wcl/maintenance_report.rb:307
+#: app/models/wcl/maintenance_report.rb:361
 msgid "Days to complete"
 msgstr ""
 
@@ -8664,7 +8696,7 @@ msgstr ""
 msgid "Fast & simple"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:137
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:149
 msgid "Fast response"
 msgstr ""
 
@@ -11753,7 +11785,7 @@ msgstr ""
 msgid "Localization of execution changes"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:192
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:204
 #: app/assets/javascripts/app/views/generic/calender_preview.jst.eco:6
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:13
 #: app/assets/javascripts/app/views/session.jst.eco:10
@@ -11910,7 +11942,7 @@ msgstr ""
 msgid "Maintenance mode enabled!"
 msgstr ""
 
-#: app/models/wcl/maintenance_report.rb:261
+#: app/models/wcl/maintenance_report.rb:314
 msgid "Maintenance report"
 msgstr ""
 
@@ -12729,7 +12761,7 @@ msgstr ""
 msgid "Monitoring Token"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:211
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:223
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:3
 #: app/frontend/apps/desktop/components/Form/fields/FieldDate/FieldDateInput.vue:87
 msgid "Month"
@@ -13641,7 +13673,7 @@ msgstr ""
 msgid "No overviews"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:148
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:160
 msgid "No pending items"
 msgstr ""
 
@@ -13662,7 +13694,7 @@ msgstr ""
 msgid "No recent searches"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:145
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:157
 msgid "No rejections"
 msgstr ""
 
@@ -13678,11 +13710,11 @@ msgstr ""
 msgid "No related knowledge base answer links."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:205
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:217
 msgid "No repeat issues in this period"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:129
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:141
 msgid "No requests were submitted between %s and %s in %s."
 msgstr ""
 
@@ -13863,7 +13895,7 @@ msgid "No, thanks"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/knowledge_base/permissions_dialog.coffee:9
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:148
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:160
 #: app/assets/javascripts/app/controllers/ticket_zoom/time_unit.coffee:55
 #: app/assets/javascripts/app/views/data_privacy/tasks.jst.eco:65
 #: app/frontend/apps/desktop/components/Form/fields/FieldKnowledgeBasePermissions/FieldKnowledgeBasePermissionsInput.vue:60
@@ -13963,12 +13995,16 @@ msgstr ""
 msgid "Not saved – currently: %s"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:88
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:99
 msgid "Not set"
 msgstr ""
 
 #: app/frontend/apps/desktop/pages/ticket/components/TicketDetailView/ArticleBubble/ArticleBubbleBody.vue:348
 msgid "Not translated due to your preferences."
+msgstr ""
+
+#: app/models/wcl/maintenance_report.rb:284
+msgid "Not used: no calendar with business hours, times are calendar days"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ui_element/_application_action.coffee:81
@@ -14029,7 +14065,7 @@ msgstr ""
 msgid "Notes are visible to agents only, never to customers."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:106
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:117
 msgid "Nothing in this period."
 msgstr ""
 
@@ -14276,12 +14312,12 @@ msgstr ""
 msgid "Older activities are deleted automatically once a day. Tickets and their history are not affected."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:148
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:160
 msgid "Oldest open"
 msgstr ""
 
-#: app/models/wcl/maintenance_report.rb:271
-#: app/models/wcl/manager_summary.rb:68
+#: app/models/wcl/maintenance_report.rb:325
+#: app/models/wcl/manager_summary.rb:69
 msgid "Oldest open ticket"
 msgstr ""
 
@@ -14308,7 +14344,7 @@ msgstr ""
 msgid "On ticket summary sidebar activation"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:138
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:150
 msgid "On track"
 msgstr ""
 
@@ -14518,8 +14554,8 @@ msgstr ""
 msgid "Open note box"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:194
-#: app/models/wcl/maintenance_report.rb:253
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:206
+#: app/models/wcl/maintenance_report.rb:306
 msgid "Open now"
 msgstr ""
 
@@ -14563,7 +14599,7 @@ msgstr ""
 msgid "Open tickets"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:146
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:158
 msgid "Open today, any date"
 msgstr ""
 
@@ -14863,9 +14899,9 @@ msgstr ""
 msgid "Outdent text"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:146
-#: app/models/wcl/maintenance_report.rb:268
-#: app/models/wcl/manager_summary.rb:66
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:158
+#: app/models/wcl/maintenance_report.rb:321
+#: app/models/wcl/manager_summary.rb:67
 msgid "Outstanding now"
 msgstr ""
 
@@ -15243,7 +15279,7 @@ msgstr ""
 msgid "Persistent Node.js (V8)"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:194
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:206
 msgid "Person"
 msgstr ""
 
@@ -16229,12 +16265,12 @@ msgstr ""
 msgid "Registration successful!"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:116
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:128
 #: app/frontend/apps/mobile/components/Ticket/employeeStateLabel.ts:14
 msgid "Rejected"
 msgstr ""
 
-#: app/models/wcl/maintenance_report.rb:267
+#: app/models/wcl/maintenance_report.rb:320
 msgid "Rejected in period"
 msgstr ""
 
@@ -16527,8 +16563,8 @@ msgstr ""
 msgid "Reorder"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:197
-#: app/models/wcl/maintenance_report.rb:254
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:209
+#: app/models/wcl/maintenance_report.rb:307
 msgid "Repeat issues"
 msgstr ""
 
@@ -16590,7 +16626,7 @@ msgstr ""
 msgid "Report Profiles"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:203
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:215
 msgid "Reported"
 msgstr ""
 
@@ -18749,7 +18785,7 @@ msgstr ""
 msgid "Slack Notifications"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:139
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:151
 msgid "Slow"
 msgstr ""
 
@@ -19105,8 +19141,8 @@ msgstr ""
 msgid "Sticker file"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:117
-#: app/models/wcl/maintenance_report.rb:251
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:129
+#: app/models/wcl/maintenance_report.rb:304
 msgid "Still open"
 msgstr ""
 
@@ -19177,8 +19213,12 @@ msgstr ""
 msgid "Subject & References - Additional search for same article subject and same message ID in references header if no follow-up was recognized using default settings."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:147
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:159
 msgid "Submission to close"
+msgstr ""
+
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:159
+msgid "Submission to close, working days only"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ai/ai_agent.coffee:412
@@ -19232,15 +19272,15 @@ msgstr ""
 msgid "Submit your changes"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:143
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:155
 msgid "Submitted"
 msgstr ""
 
-#: app/models/wcl/maintenance_report.rb:265
+#: app/models/wcl/maintenance_report.rb:318
 msgid "Submitted in period"
 msgstr ""
 
-#: app/models/wcl/maintenance_report.rb:270
+#: app/models/wcl/maintenance_report.rb:324
 msgid "Submitted in period and completed (%)"
 msgstr ""
 
@@ -20998,7 +21038,7 @@ msgstr ""
 msgid "The rules instruct the AI agent on when to generate new tags and when to prefer tags from existing tags list."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:199
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:211
 msgid "The same category reported at the same location more than once."
 msgstr ""
 
@@ -22396,7 +22436,7 @@ msgstr ""
 msgid "Ticket number or title"
 msgstr ""
 
-#: app/models/wcl/maintenance_report.rb:296
+#: app/models/wcl/maintenance_report.rb:350
 msgid "Ticket numbers"
 msgstr ""
 
@@ -22512,7 +22552,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_dashboard/activity_stream.coffee:127
 #: app/assets/javascripts/app/controllers/_plugin/keyboard_shortcuts.coffee:456
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:203
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:215
 #: app/assets/javascripts/app/controllers/wcl_search_index.coffee:12
 #: app/assets/javascripts/app/controllers/widget/user.coffee:87
 #: app/assets/javascripts/app/views/import/freshdesk.jst.eco:94
@@ -22888,11 +22928,11 @@ msgstr ""
 msgid "Total display of the number of objects in a grouping."
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:143
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:155
 msgid "Total request"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:143
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:155
 #: app/assets/javascripts/app/controllers/wcl_employee_home.coffee:107
 #: app/frontend/apps/mobile/pages/home/components/EmployeeHome.vue:54
 msgid "Total requests"
@@ -23303,7 +23343,7 @@ msgstr ""
 msgid "Unassign owner & move to group"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:89
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:100
 msgid "Unassigned"
 msgstr ""
 
@@ -24469,7 +24509,7 @@ msgstr ""
 msgid "Wednesday"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:210
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:222
 #: app/assets/javascripts/app/views/report/time_range_picker.jst.eco:4
 msgid "Week"
 msgstr ""
@@ -24720,6 +24760,14 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/core_workflow.coffee:24
 msgid "Workflows"
+msgstr ""
+
+#: app/models/wcl/maintenance_report.rb:323
+msgid "Working days"
+msgstr ""
+
+#: app/models/wcl/maintenance_report.rb:361
+msgid "Working days to complete"
 msgstr ""
 
 #: app/assets/javascripts/app/views/login.jst.eco:7
@@ -27131,7 +27179,7 @@ msgstr ""
 msgid "yes"
 msgstr ""
 
-#: app/assets/javascripts/app/controllers/maintenance_report.coffee:125
+#: app/assets/javascripts/app/controllers/maintenance_report.coffee:137
 msgid "your groups"
 msgstr ""
 

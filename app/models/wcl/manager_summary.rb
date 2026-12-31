@@ -60,13 +60,14 @@ class Wcl::ManagerSummary
   def body # rubocop:disable Metrics/AbcSize
     data    = report.data
     summary = data[:summary]
+    working = data[:working_time].present?
     rows = [
       ['Submitted',                summary[:submitted]],
       ['Completed',                summary[:completed]],
       ['Rejected',                 summary[:rejected]],
-      [__('Outstanding now'),          summary[:outstanding_now]],
-      [__('Avg. completion (days)'),   summary[:average_days] || '-'],
-      [__('Oldest open ticket'),       report.oldest_open_text.presence || '-'],
+      [__('Outstanding now'), summary[:outstanding_now]],
+      [working ? __('Avg. completion (working days)') : __('Avg. completion (days)'), summary[:average_days] || '-'],
+      [__('Oldest open ticket'), report.oldest_open_text.presence || '-'],
     ]
 
     <<~HTML
@@ -74,7 +75,7 @@ class Wcl::ManagerSummary
         <p>Hello #{h(user.firstname.presence || user.fullname)},</p>
         <p>Tickets for <b>#{h(data[:groups].join(', '))}</b>, #{h(report.from.strftime('%a %d %b'))} to #{h(report.to.strftime('%a %d %b %Y'))}:</p>
         #{table(%w[Measure Value], rows)}
-        #{section(__('Per person'), ['Person', 'Completed', __('Open now'), __('Avg. days')], data[:by_person].map { |row| [row[:name], row[:completed], row[:open_now], row[:average_days] || '-'] })}
+        #{section(__('Per person'), ['Person', 'Completed', __('Open now'), working ? __('Avg. working days') : __('Avg. days')], data[:by_person].map { |row| [row[:name], row[:completed], row[:open_now], row[:average_days] || '-'] })}
         #{section(__('Repeat issues (same category at the same location)'), %w[Location Category Tickets Numbers], data[:repeats].map { |row| [row[:location], row[:category], row[:count], row[:tickets]] })}
         <p>The full report is attached (Excel). Any period: <a href="#{h(report_url)}">Maintenance Report</a>.</p>
         <p style="color: #888; font-size: 12px;">Sent every Monday to managers. An admin can switch it off in Admin &gt; Settings &gt; Ticket &gt; Base.</p>
